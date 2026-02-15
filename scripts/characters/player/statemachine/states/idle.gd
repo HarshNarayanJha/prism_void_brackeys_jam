@@ -11,5 +11,7 @@ func process_physics(delta: float) -> State:
 		return fall
 	elif not input.input_dir.is_zero_approx():
 		return run
+	elif input.cast_held:
+		return cast
 
 	return null

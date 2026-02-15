@@ -27,3 +27,5 @@ func _ready() -> void:
 	main_camera.set_look_at_target(spawn.cam_target)
 
 	self.get_parent().add_child.call_deferred(spawn)
+
+	spawn.input.enable_inputs()

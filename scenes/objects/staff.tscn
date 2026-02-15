@@ -3,9 +3,10 @@
 [ext_resource type="Script" uid="uid://dq51digennggm" path="res://scripts/objects/staff.gd" id="1_48283"]
 [ext_resource type="Texture2D" uid="uid://b6at1ldbsba8n" path="res://assets/art/sprites/objects/Staff6.png" id="1_l2d8r"]
 
-[node name="Staff" type="Node3D" unique_id=841258857 node_paths=PackedStringArray("sprite")]
+[node name="Staff" type="Node3D" unique_id=841258857 node_paths=PackedStringArray("sprite", "light")]
 script = ExtResource("1_48283")
 sprite = NodePath("StaffSprite3D")
+light = NodePath("OmniLight3D")
 
 [node name="StaffSprite3D" type="Sprite3D" parent="." unique_id=606898185]
 transform = Transform3D(0.9999996, 0, 0, 0, 0.999998, 0, 0, 0, 0.9999945, 0, 0.559356, 0)
@@ -13,3 +14,10 @@ shaded = true
 texture_filter = 0
 render_priority = 1
 texture = ExtResource("1_l2d8r")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=1953716998]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2101811, 0)
+light_color = Color(0.53333336, 0.2509804, 0.5568628, 1)
+light_energy = 5.0
+light_size = 1.0
+shadow_enabled = true

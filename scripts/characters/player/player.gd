@@ -26,12 +26,12 @@ var direction := Vector2.RIGHT:
 
 		if direction.x < 0:
 			sprite.flip_h = true
-			staff_socket.global_rotation_degrees = Vector3(0, 180, 0)
-			staff.flip_h(true)
+			staff_socket.rotation_degrees = Vector3(0, 180, 0)
+			staff_socket.position.z = -0.01
 		elif direction.x > 0:
 			sprite.flip_h = false
-			staff_socket.global_rotation_degrees = Vector3.ZERO
-			staff.flip_h(false)
+			staff_socket.rotation_degrees = Vector3.ZERO
+			staff_socket.position.z = 0.01
 
 func _init() -> void:
 	pass

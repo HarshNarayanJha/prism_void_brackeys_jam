@@ -11,6 +11,7 @@
 [ext_resource type="Script" uid="uid://bf1st6yqnugid" path="res://scripts/characters/player/statemachine/states/idle.gd" id="6_6eyoc"]
 [ext_resource type="Script" uid="uid://dna555xtjkj8h" path="res://scripts/characters/player/statemachine/states/run.gd" id="7_eojnx"]
 [ext_resource type="Script" uid="uid://cq13oyjley0b7" path="res://scripts/characters/player/statemachine/states/fall.gd" id="8_qgnko"]
+[ext_resource type="Script" uid="uid://b7l5rs7l0qpo0" path="res://scripts/characters/player/statemachine/states/cast.gd" id="11_jk2m4"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_vkt2s"]
 atlas = ExtResource("1_76oj4")
@@ -445,6 +446,57 @@ _data = {
 }
 
 [sub_resource type="Animation" id="Animation_k4v7y"]
+length = 0.66667086
+loop_mode = 1
+step = 0.041666668
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite3D/StaffSocket/Staff:position")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.16666667, 0.33333334, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0.65201825, 1.035148, 0.0053710947), Vector3(0.725, 1.035, 0.005), Vector3(0.681, 1.035, 0.005), Vector3(0.608, 1.035, 0.005)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite3D:frame_coords")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.125, 0.25, 0.375, 0.5, 0.625),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Vector2i(0, 0), Vector2i(1, 0), Vector2i(2, 0), Vector2i(9, 0), Vector2i(10, 0), Vector2i(11, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sprite3D:texture")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("1_rp718")]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Sprite3D:hframes")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [18]
+}
 
 [sub_resource type="Animation" id="Animation_xhtjm"]
 length = 0.16667084
@@ -681,7 +733,7 @@ hframes = 19
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.9, -0.01)
 
 [node name="Staff" parent="Sprite3D/StaffSocket" unique_id=841258857 instance=ExtResource("5_jk2m4")]
-transform = Transform3D(0.90340155, 0.42873728, 0.006978194, -0.42874607, 0.90293705, 0.029666273, 0.0064181625, -0.0297924, 0.99953645, 0.6449613, 1.2102749, 0.0053710947)
+transform = Transform3D(0.9034017, 0.42873725, 0.006978194, -0.42874613, 0.902937, 0.029666273, 0.006418163, -0.029792398, 0.99953645, 0.6449613, 1.2102749, 0.0053710947)
 
 [node name="AnimatedSprite3D" type="AnimatedSprite3D" parent="." unique_id=1378807204]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.9, 0)
@@ -702,26 +754,37 @@ shape = SubResource("CapsuleShape3D_76oj4")
 script = ExtResource("5_kqtwu")
 starting_state = NodePath("Idle")
 
-[node name="Idle" type="Node" parent="StateMachine" unique_id=663532728 node_paths=PackedStringArray("idle", "run", "fall")]
+[node name="Idle" type="Node" parent="StateMachine" unique_id=663532728 node_paths=PackedStringArray("idle", "run", "fall", "cast")]
 script = ExtResource("6_6eyoc")
 animation_name = &"idle"
 idle = NodePath(".")
 run = NodePath("../Run")
 fall = NodePath("../Fall")
+cast = NodePath("../Cast")
 
-[node name="Run" type="Node" parent="StateMachine" unique_id=1076477983 node_paths=PackedStringArray("idle", "run", "fall")]
+[node name="Run" type="Node" parent="StateMachine" unique_id=1076477983 node_paths=PackedStringArray("idle", "run", "fall", "cast")]
 script = ExtResource("7_eojnx")
 animation_name = &"run"
 idle = NodePath("../Idle")
 run = NodePath(".")
 fall = NodePath("../Fall")
+cast = NodePath("../Cast")
 
-[node name="Fall" type="Node" parent="StateMachine" unique_id=372417468 node_paths=PackedStringArray("idle", "run", "fall")]
+[node name="Fall" type="Node" parent="StateMachine" unique_id=372417468 node_paths=PackedStringArray("idle", "run", "fall", "cast")]
 script = ExtResource("8_qgnko")
 animation_name = &"fall"
 idle = NodePath("../Idle")
 run = NodePath("../Run")
 fall = NodePath(".")
+cast = NodePath("../Cast")
+
+[node name="Cast" type="Node" parent="StateMachine" unique_id=287019648 node_paths=PackedStringArray("idle", "run", "fall", "cast")]
+script = ExtResource("11_jk2m4")
+animation_name = &"cast"
+idle = NodePath("../Idle")
+run = NodePath("../Run")
+fall = NodePath("../Fall")
+cast = NodePath(".")
 
 [node name="InputHandler" type="Node" parent="." unique_id=834165419]
 script = ExtResource("5_atpat")

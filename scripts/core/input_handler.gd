@@ -2,16 +2,26 @@ class_name InputHandler
 extends Node
 
 @export var debug := false
-# @export_category("Mouse Settings")
-# @export var initial_mouse_mode := Input.MouseMode.MOUSE_MODE_CAPTURED
-# @export var mouse_sensitivity := 0.005
+
+var active := false
 
 var input_dir := Vector2.ZERO
+var cast_held := false
 
 const TAG := "InputHandler"
 
 func update() -> void:
-	input_dir = Input.get_vector(&"move_left", &"move_right", &"move_up", &"move_down")
+	if not active:
+		return
 
+	input_dir = Input.get_vector(&"move_left", &"move_right", &"move_up", &"move_down")
 	if debug and input_dir:
 		CLogger.d(TAG, "Input Dir: %s" % str(input_dir))
+
+	cast_held = Input.is_action_pressed("cast")
+
+func enable_inputs() -> void:
+	active = true
+
+func disable_inputs() -> void:
+	active = false

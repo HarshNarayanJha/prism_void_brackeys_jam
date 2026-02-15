@@ -7,6 +7,7 @@ extends Node
 @export var idle: State
 @export var run: State
 @export var fall: State
+@export var cast: State
 
 var parent: Player
 var fsm: StateMachine
@@ -59,6 +60,11 @@ func accelerate(delta: float, dir: Vector2) -> void:
 		mult *= parent.player_data.AIR_DECELERATION_MULTIPLIER if fsm.current_state == fall else 1.0
 
 	var max_s := parent.player_data.MAX_SPEED
+	match fsm.current_state:
+		cast:
+			max_s *= parent.player_data.CAST_SPEED_MULTIPLER
+		_:
+			pass
 
 	if direction:
 		parent.velocity.x = move_toward(parent.velocity.x, max_s * direction.x, parent.player_data.ACCELERATION * mult * delta)

@@ -12,8 +12,11 @@ func process_physics(delta: float) -> State:
 		return fall
 	elif input.input_dir.is_zero_approx():
 		return idle
+	if input.cast_held:
+		return cast
 
 	return null
 
 func exit() -> void:
+	super()
 	parent.staff.enable()

@@ -22,6 +22,9 @@ extends Resource
 ## Maximum Movement Speed
 @export var MAX_SPEED := 5.0
 
+## Maximum Cast Speed
+@export var CAST_SPEED_MULTIPLER := 0.4
+
 ## Maximum Dash Speed
 @export var DASH_SPEED_MULTIPLIER := 3.5
 

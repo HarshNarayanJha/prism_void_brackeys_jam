@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://bsfaw4jn13orm"]
+
+[ext_resource type="Script" uid="uid://dq51digennggm" path="res://scripts/objects/staff.gd" id="1_48283"]
+[ext_resource type="Texture2D" uid="uid://b6at1ldbsba8n" path="res://assets/art/sprites/objects/Staff6.png" id="1_l2d8r"]
+
+[node name="Staff" type="Node3D" unique_id=841258857 node_paths=PackedStringArray("sprite")]
+script = ExtResource("1_48283")
+sprite = NodePath("StaffSprite3D")
+
+[node name="StaffSprite3D" type="Sprite3D" parent="." unique_id=606898185]
+transform = Transform3D(0.9999996, 0, 0, 0, 0.999998, 0, 0, 0, 0.9999945, 0, 0.559356, 0)
+shaded = true
+texture_filter = 0
+render_priority = 1
+texture = ExtResource("1_l2d8r")

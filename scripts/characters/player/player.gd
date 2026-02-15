@@ -1,0 +1,71 @@
+class_name Player
+extends CharacterBody3D
+
+# @export var animated_sprite: AnimatedSprite3D
+@export var sprite: Sprite3D
+@export var animation_player: AnimationPlayer
+@export var input: InputHandler
+@export var state_machine: StateMachine
+@export var player_data: PlayerData
+@export_range(0, 89.9) var tilt_angle: float = 25.0
+@export_range(0, 29.9) var extra_tilt_angle: float = 15.0
+
+@export var staff_socket: Node3D
+@export var staff: Staff
+
+@export var cam_target: Marker3D
+
+var main_camera: PhantomCamera3D	# set by the spawn_manager
+
+## direction currently facing.
+var direction := Vector2.RIGHT:
+	get: return direction
+	set(value):
+		if value == direction: return
+		direction = value
+
+		if direction.x < 0:
+			sprite.flip_h = true
+			staff_socket.global_rotation_degrees = Vector3(0, 180, 0)
+			staff.flip_h(true)
+		elif direction.x > 0:
+			sprite.flip_h = false
+			staff_socket.global_rotation_degrees = Vector3.ZERO
+			staff.flip_h(false)
+
+func _init() -> void:
+	pass
+
+func _ready() -> void:
+	state_machine.init(self)
+
+func _unhandled_input(event: InputEvent) -> void:
+	state_machine.process_input(event)
+
+func _process(delta: float) -> void:
+	input.update()
+	state_machine.process_frame(delta)
+
+func _physics_process(delta: float) -> void:
+	state_machine.process_physics(delta)
+
+## Update's the sprite's tilt angle to better portray the direction it's moving in.
+func update_tilt(dir: Vector2) -> void:
+	if dir == Vector2.ZERO:
+		sprite.set_rotation_degrees(Vector3.ZERO)
+		return
+
+	if dir.y == 0:
+		# reset rotation in this case
+		sprite.set_rotation_degrees(Vector3.ZERO)
+		return
+
+	if dir.x < 0:
+		# set rotation based on movement direction (up or down)
+		sprite.set_rotation_degrees(Vector3(0, tilt_angle if dir.y > 0 else -tilt_angle, 0))
+	elif dir.x > 0:
+		sprite.set_rotation_degrees(Vector3(0, -tilt_angle if dir.y > 0 else tilt_angle, 0))
+	else:
+		# face RIGHT when just moving up or down
+		direction = Vector2.RIGHT
+		sprite.set_rotation_degrees(Vector3(0, -tilt_angle - extra_tilt_angle if dir.y > 0 else tilt_angle + extra_tilt_angle, 0))

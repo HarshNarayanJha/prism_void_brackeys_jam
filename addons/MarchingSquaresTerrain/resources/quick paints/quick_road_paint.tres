@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="MarchingSquaresQuickPaint" format=3 uid="uid://vgc1kq25ea3o"]
+
+[ext_resource type="Script" uid="uid://mtlf02qfkqp5" path="res://addons/MarchingSquaresTerrain/editor/tools/scripts/marching_squares_quick_paint.gd" id="1_qa50l"]
+
+[resource]
+script = ExtResource("1_qa50l")
+paint_name = "Road"
+has_grass = false
+wall_texture_slot = 5
+ground_texture_slot = 6
+metadata/_custom_type_script = "uid://mtlf02qfkqp5"

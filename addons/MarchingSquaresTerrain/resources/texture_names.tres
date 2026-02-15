@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="MarchingSquaresTextureNames" format=3 uid="uid://dd7fens03aosa"]
+
+[ext_resource type="Script" uid="uid://dqeuj3gddfm65" path="res://addons/MarchingSquaresTerrain/editor/tools/scripts/marching_squares_texture_names.gd" id="1_vxqys"]
+
+[resource]
+script = ExtResource("1_vxqys")
+texture_names = Array[String](["Base Grass", "Grass Light 2 (g)", "Grass Dark 3 (g)", "Grass Med 4 (g)", "Grass Darker 5 (g)", "Grass Dead 6 (g)", "Road", "Texture 8", "Texture 9", "Texture 10", "Texture 11", "Texture 12", "Texture 13", "Texture 14", "Texture 15", "Void"])
+metadata/_custom_type_script = "uid://dqeuj3gddfm65"

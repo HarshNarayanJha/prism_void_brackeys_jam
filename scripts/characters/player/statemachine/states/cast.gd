@@ -4,6 +4,7 @@ func enter() -> void:
 	super()
 	play(animation_name)
 	parent.staff.enter_cast()
+	parent.sprite.set_rotation_degrees(Vector3.ZERO)
 
 func process_physics(delta: float) -> State:
 	move(delta, false, false, false)

@@ -580,7 +580,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 0.041666668, 0.083333336, 0.125, 0.16666667, 0.20833334, 0.25, 0.2916667, 0.33333334, 0.375, 0.4166667, 0.45833334, 0.5, 0.5416667, 0.5833334, 0.625, 0.6666667),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
 "update": 0,
-"values": [Vector3(0.6449613, 1.2102749, 0.0053710947), Vector3(0.6449613, 1.2102749, 0.0053710947), Vector3(0.722, 1.16, 0.005), Vector3(0.813, 1.103, 0.005), Vector3(0.813, 1.103, 0.005), Vector3(0.97688437, 1.0594819, 0.005), Vector3(1.0453444, 1.0234618, 0.005), Vector3(1.009, 1.08, 0.005), Vector3(0.903, 1.138, 0.005), Vector3(0.821, 1.179, 0.005), Vector3(0.75178564, 1.1582395, 0.005), Vector3(0.577, 1.223, 0.005), Vector3(0.577, 1.223, 0.005), Vector3(0.68773496, 1.1607187, 0.005), Vector3(0.7926904, 1.0466989, 0.005), Vector3(0.8161112, 0.9748137, 0.005), Vector3(0.7519573, 1.0421613, 0.005)]
+"values": [Vector3(0.645, 1.21, 0), Vector3(0.645, 1.21, 0), Vector3(0.722, 1.16, 0), Vector3(0.813, 1.103, 0), Vector3(0.813, 1.103, 0), Vector3(0.977, 1.059, 0), Vector3(1.045, 1.023, 0), Vector3(1.009, 1.08, 0), Vector3(0.903, 1.138, 0), Vector3(0.821, 1.179, 0), Vector3(0.752, 1.158, 0), Vector3(0.577, 1.223, 0), Vector3(0.577, 1.223, 0), Vector3(0.688, 1.161, 0), Vector3(0.793, 1.047, 0), Vector3(0.816, 0.975, 0), Vector3(0.752, 1.042, 0)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -732,8 +732,9 @@ hframes = 19
 [node name="StaffSocket" type="Marker3D" parent="Sprite3D" unique_id=1419954498]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.9, -0.01)
 
-[node name="Staff" parent="Sprite3D/StaffSocket" unique_id=841258857 instance=ExtResource("5_jk2m4")]
-transform = Transform3D(0.9034017, 0.42873725, 0.006978194, -0.42874613, 0.902937, 0.029666273, 0.006418163, -0.029792398, 0.99953645, 0.6449613, 1.2102749, 0.0053710947)
+[node name="Staff" parent="Sprite3D/StaffSocket" unique_id=841258857 node_paths=PackedStringArray("input_handler") instance=ExtResource("5_jk2m4")]
+transform = Transform3D(0.90340126, 0.42873716, 0.006978195, -0.42874593, 0.9029369, 0.029666277, 0.00641816, -0.029792393, 0.9995366, 0.6449613, 1.2102749, 0.0053710947)
+input_handler = NodePath("../../../InputHandler")
 
 [node name="AnimatedSprite3D" type="AnimatedSprite3D" parent="." unique_id=1378807204]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.9, 0)

@@ -39,15 +39,15 @@ func _init() -> void:
 func _ready() -> void:
 	state_machine.init(self)
 
-func _unhandled_input(event: InputEvent) -> void:
-	state_machine.process_input(event)
+# func _unhandled_input(event: InputEvent) -> void:
+# 	state_machine.process_input(event)
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	input.update()
-	state_machine.process_frame(delta)
+	# state_machine.process_frame(delta)
 
-func _physics_process(delta: float) -> void:
-	state_machine.process_physics(delta)
+# func _physics_process(delta: float) -> void:
+# 	state_machine.process_physics(delta)
 
 ## Update's the sprite's tilt angle to better portray the direction it's moving in.
 func update_tilt(dir: Vector2) -> void:

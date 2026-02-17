@@ -7,11 +7,11 @@
 [ext_resource type="Texture2D" uid="uid://cu1jku3b50cin" path="res://assets/art/sprites/characters/run-sheet-fixed.png" id="2_yewv4"]
 [ext_resource type="Script" uid="uid://c6rf41ej8ppq4" path="res://scripts/core/input_handler.gd" id="5_atpat"]
 [ext_resource type="PackedScene" uid="uid://bsfaw4jn13orm" path="res://scenes/objects/staff.tscn" id="5_jk2m4"]
-[ext_resource type="Script" uid="uid://cfbokwy1er784" path="res://scripts/characters/player/statemachine/state_machine.gd" id="5_kqtwu"]
-[ext_resource type="Script" uid="uid://bf1st6yqnugid" path="res://scripts/characters/player/statemachine/states/idle.gd" id="6_6eyoc"]
-[ext_resource type="Script" uid="uid://dna555xtjkj8h" path="res://scripts/characters/player/statemachine/states/run.gd" id="7_eojnx"]
-[ext_resource type="Script" uid="uid://cq13oyjley0b7" path="res://scripts/characters/player/statemachine/states/fall.gd" id="8_qgnko"]
-[ext_resource type="Script" uid="uid://b7l5rs7l0qpo0" path="res://scripts/characters/player/statemachine/states/cast.gd" id="11_jk2m4"]
+[ext_resource type="Script" uid="uid://c8p0kggmw4dqs" path="res://scripts/core/fsm/state_machine.gd" id="7_jk2m4"]
+[ext_resource type="Script" uid="uid://d2nnwmflt1kcy" path="res://scripts/characters/player/fsm/states/player_idle_state.gd" id="8_xhtjm"]
+[ext_resource type="Script" uid="uid://cj00s63fvkg0n" path="res://scripts/characters/player/fsm/states/player_run_state.gd" id="9_k4v7y"]
+[ext_resource type="Script" uid="uid://o8nxg8qeti54" path="res://scripts/characters/player/fsm/states/player_fall_state.gd" id="10_xrqxk"]
+[ext_resource type="Script" uid="uid://bbnmxpxb31la4" path="res://scripts/characters/player/fsm/states/player_cast_state.gd" id="11_g66nw"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_vkt2s"]
 atlas = ExtResource("1_76oj4")
@@ -751,41 +751,21 @@ autoplay = "idle"
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5518799, 0)
 shape = SubResource("CapsuleShape3D_76oj4")
 
-[node name="StateMachine" type="Node" parent="." unique_id=500465215 node_paths=PackedStringArray("starting_state")]
-script = ExtResource("5_kqtwu")
-starting_state = NodePath("Idle")
+[node name="StateMachine" type="Node" parent="." unique_id=500465215 node_paths=PackedStringArray("initial_state")]
+script = ExtResource("7_jk2m4")
+initial_state = NodePath("Idle")
 
-[node name="Idle" type="Node" parent="StateMachine" unique_id=663532728 node_paths=PackedStringArray("idle", "run", "fall", "cast")]
-script = ExtResource("6_6eyoc")
-animation_name = &"idle"
-idle = NodePath(".")
-run = NodePath("../Run")
-fall = NodePath("../Fall")
-cast = NodePath("../Cast")
+[node name="Idle" type="Node" parent="StateMachine" unique_id=429412208]
+script = ExtResource("8_xhtjm")
 
-[node name="Run" type="Node" parent="StateMachine" unique_id=1076477983 node_paths=PackedStringArray("idle", "run", "fall", "cast")]
-script = ExtResource("7_eojnx")
-animation_name = &"run"
-idle = NodePath("../Idle")
-run = NodePath(".")
-fall = NodePath("../Fall")
-cast = NodePath("../Cast")
+[node name="Run" type="Node" parent="StateMachine" unique_id=1349566038]
+script = ExtResource("9_k4v7y")
 
-[node name="Fall" type="Node" parent="StateMachine" unique_id=372417468 node_paths=PackedStringArray("idle", "run", "fall", "cast")]
-script = ExtResource("8_qgnko")
-animation_name = &"fall"
-idle = NodePath("../Idle")
-run = NodePath("../Run")
-fall = NodePath(".")
-cast = NodePath("../Cast")
+[node name="Fall" type="Node" parent="StateMachine" unique_id=596733339]
+script = ExtResource("10_xrqxk")
 
-[node name="Cast" type="Node" parent="StateMachine" unique_id=287019648 node_paths=PackedStringArray("idle", "run", "fall", "cast")]
-script = ExtResource("11_jk2m4")
-animation_name = &"cast"
-idle = NodePath("../Idle")
-run = NodePath("../Run")
-fall = NodePath("../Fall")
-cast = NodePath(".")
+[node name="Cast" type="Node" parent="StateMachine" unique_id=162602328]
+script = ExtResource("11_g66nw")
 
 [node name="InputHandler" type="Node" parent="." unique_id=834165419]
 script = ExtResource("5_atpat")

@@ -9,6 +9,8 @@ extends Node
 @export var player_anchor: PlayerAnchor
 
 func _ready() -> void:
+	await owner.ready
+
 	if not player_scene:
 		assert(false, "Player Scene not set")
 	if not spawn_position:
@@ -21,14 +23,14 @@ func _ready() -> void:
 
 	var spawn: Player = player_scene.instantiate()
 
-	spawn.main_camera = main_camera
-	spawn.global_position = spawn_position.global_position
-	spawn.cam_target.global_rotation = spawn_position.global_rotation
+	owner.add_child.call_deferred(spawn)
 
 	main_camera.set_follow_target(spawn.cam_target)
 	main_camera.set_look_at_target(spawn.cam_target)
 
-	self.get_parent().add_child.call_deferred(spawn)
+	spawn.main_camera = main_camera
+	spawn.global_position = spawn_position.global_position
+	spawn.cam_target.global_rotation = spawn_position.global_rotation
 
 	if player_anchor:
 		player_anchor.set_current(spawn)

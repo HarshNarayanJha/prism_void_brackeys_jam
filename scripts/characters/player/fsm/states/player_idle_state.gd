@@ -1,13 +1,13 @@
-extends State
+extends PlayerBaseState
 
 func enter() -> void:
 	super()
 	play(animation_name)
 
-func process_physics(delta: float) -> State:
+func physics_update(delta: float) -> State:
 	move(delta)
 
-	if not parent.is_on_floor():
+	if not player.is_on_floor():
 		return fall
 	elif not input.input_dir.is_zero_approx():
 		return run

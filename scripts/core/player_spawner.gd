@@ -6,6 +6,8 @@ extends Node
 
 @export var placeholder_sprite: Sprite3D
 
+@export var player_anchor: PlayerAnchor
+
 func _ready() -> void:
 	if not player_scene:
 		assert(false, "Player Scene not set")
@@ -27,5 +29,8 @@ func _ready() -> void:
 	main_camera.set_look_at_target(spawn.cam_target)
 
 	self.get_parent().add_child.call_deferred(spawn)
+
+	if player_anchor:
+		player_anchor.set_current(spawn)
 
 	spawn.input.enable_inputs()

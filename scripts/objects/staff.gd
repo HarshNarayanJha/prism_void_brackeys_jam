@@ -16,6 +16,9 @@ extends Node3D
 @export_category("Attack")
 @export var spell_speed: float = 1.0
 
+@export_category("Anchors")
+@export var player_anchor: PlayerAnchor
+
 var disabled := false
 var is_casting := false
 
@@ -40,26 +43,35 @@ func _process(delta: float) -> void:
 
 ## Aims the staff at the mouse
 func aim_staff(delta: float) -> void:
-	var mouse : Vector2 = get_viewport().get_mouse_position()
-	var mouse2d := Vector2(mouse.x, mouse.y)
+	var mouse2d : Vector2 = get_viewport().get_mouse_position()
 
-	var self_pos := get_viewport().get_camera_3d().unproject_position(global_position)
-	var self2d := Vector2(self_pos.x, self_pos.y)
+	var self_pos_3d := get_viewport().get_camera_3d().unproject_position(global_position)
+	var self_pos := Vector2(self_pos_3d.x, self_pos_3d.y)
 
-	var angle := self2d.angle_to_point(mouse2d)
+	var dir_vec := mouse2d - self_pos
+	var angle := dir_vec.angle()
 	var adjusted_angle: float
 
-	# if mouse2d.x > self2d.x:
-	if (input_handler.get_parent() as Player).sprite.flip_h == false:
+	if not player_anchor.current.sprite.flip_h:
+		# Facing Right, Y UP is -ve, DOWN is +ve
+		# Clamp -High (Up) and Low (Down)
 		angle = clamp(angle, deg_to_rad(-angle_limit_high), deg_to_rad(angle_limit_low))
 
 		# add 90 and negate to account for staff's initial rotation and rotational direction
-		adjusted_angle = -( angle + deg_to_rad(90) )
+		adjusted_angle = -( angle + PI / 2 )
 	else:
-		# angle += PI
-		angle = clamp(angle, -PI, -(PI - deg_to_rad(angle_limit_high)))
+		# Facing Left, get angle relative to left (-1, 0) to reflect the seam to the right
+		var angle_relative := Vector2.LEFT.angle_to(dir_vec)
+
+		# Clamp in this relative space, UP is +ve and DOWN is -ve
+		# -low (DOWN) and +high (UP)
+		angle_relative = clamp(angle_relative, deg_to_rad(-angle_limit_low), deg_to_rad(angle_limit_high))
+
+		# convert back to world global rotation
+		angle = PI + angle_relative
+
 		# add 90 to account for staff's initial rotation and rotational direction
-		adjusted_angle = angle + deg_to_rad(90)
+		adjusted_angle = angle + PI / 2
 
 
 	if debug:

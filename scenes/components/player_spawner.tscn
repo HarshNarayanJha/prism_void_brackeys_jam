@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bcyggn2galjjf" path="res://scripts/core/player_spawner.gd" id="1_orx7d"]
 [ext_resource type="PackedScene" uid="uid://dr8c6ovny8hqo" path="res://scenes/characters/player.tscn" id="2_v6hjw"]
+[ext_resource type="Resource" uid="uid://cgum0lc051ex4" path="res://resourses/anchors/player_anchor.tres" id="3_f4cao"]
 [ext_resource type="Texture2D" uid="uid://rghrkoqrm2ig" path="res://addons/phantom_camera/icons/viewfinder/Select.svg" id="3_v6hjw"]
 
 [node name="PlayerSpawner" type="Node" unique_id=905120332 node_paths=PackedStringArray("spawn_position", "placeholder_sprite")]
@@ -9,6 +10,7 @@ script = ExtResource("1_orx7d")
 player_scene = ExtResource("2_v6hjw")
 spawn_position = NodePath("Marker3D")
 placeholder_sprite = NodePath("Marker3D/Sprite3D")
+player_anchor = ExtResource("3_f4cao")
 
 [node name="Marker3D" type="Marker3D" parent="." unique_id=2091184890]
 

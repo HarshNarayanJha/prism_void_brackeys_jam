@@ -1,8 +1,15 @@
 [gd_scene format=3 uid="uid://bsfaw4jn13orm"]
 
-[ext_resource type="Script" uid="uid://dq51digennggm" path="res://scripts/objects/staff.gd" id="1_48283"]
+[ext_resource type="Script" uid="uid://dq51digennggm" path="res://scripts/objects/weapons/staff/staff.gd" id="1_48283"]
 [ext_resource type="Texture2D" uid="uid://b6at1ldbsba8n" path="res://assets/art/sprites/objects/Staff6.png" id="1_l2d8r"]
 [ext_resource type="Resource" uid="uid://cgum0lc051ex4" path="res://resourses/anchors/player_anchor.tres" id="2_uo2dy"]
+[ext_resource type="Script" uid="uid://bctti0ypedwtd" path="res://scripts/components/weapon_controller.gd" id="4_aj3bd"]
+[ext_resource type="Resource" uid="uid://c0jrga74chcek" path="res://resourses/weapons/mage_staff/mage_staff.tres" id="5_mux17"]
+[ext_resource type="Script" uid="uid://c8p0kggmw4dqs" path="res://scripts/core/fsm/state_machine.gd" id="6_lme6f"]
+[ext_resource type="Script" uid="uid://dykyapti38gbi" path="res://scripts/objects/weapons/staff/fsm/staff_default_state.gd" id="7_gfwwa"]
+[ext_resource type="Script" uid="uid://b8misupnu4cpk" path="res://scripts/objects/weapons/staff/fsm/staff_cast_state.gd" id="8_njpd5"]
+[ext_resource type="Script" uid="uid://cndapo0u40hbw" path="res://scripts/objects/weapons/staff/fsm/staff_spell_state.gd" id="9_vslra"]
+[ext_resource type="Script" uid="uid://bi54gssj7e5b8" path="res://scripts/objects/weapons/staff/fsm/staff_cooldown_state.gd" id="10_10kpx"]
 
 [sub_resource type="Animation" id="Animation_mux17"]
 length = 0.001
@@ -72,59 +79,6 @@ _data = {
 &"RESET": SubResource("Animation_mux17")
 }
 
-[sub_resource type="Animation" id="Animation_aj3bd"]
-resource_name = "base"
-length = 0.041670833
-step = 0.041666668
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("StaffSprite3D:position")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector3(0, 0.559356, 0)]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("OmniLight3D:light_color")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Color(0.53333336, 0.2509804, 0.5568628, 1)]
-}
-tracks/2/type = "value"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath("OmniLight3D:light_energy")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [1.0]
-}
-tracks/3/type = "value"
-tracks/3/imported = false
-tracks/3/enabled = true
-tracks/3/path = NodePath("OmniLight3D:position")
-tracks/3/interp = 1
-tracks/3/loop_wrap = true
-tracks/3/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector3(0.039559722, 1.2101811, 0)]
-}
-
 [sub_resource type="Animation" id="Animation_48283"]
 length = 0.041670833
 step = 0.041666668
@@ -189,7 +143,113 @@ tracks/4/keys = {
 "values": [Vector3(0, 1.2141876, 0)]
 }
 
+[sub_resource type="Animation" id="Animation_njpd5"]
+resource_name = "cooldown"
+step = 0.041666668
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("OmniLight3D:light_color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(0.53333336, 0.2509804, 0.5568628, 1), Color(0.53333336, 0.2509804, 0.5568628, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("OmniLight3D:light_energy")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [3.0, 1.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("OmniLight3D:light_size")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [1.0, 0.8]
+}
+
+[sub_resource type="Animation" id="Animation_aj3bd"]
+resource_name = "default"
+length = 0.041670833
+step = 0.041666668
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("StaffSprite3D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0.559356, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("OmniLight3D:light_color")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0.53333336, 0.2509804, 0.5568628, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("OmniLight3D:light_energy")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("OmniLight3D:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0.039559722, 1.2101811, 0)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("OmniLight3D:light_size")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.8]
+}
+
 [sub_resource type="Animation" id="Animation_uo2dy"]
+resource_name = "spell"
 length = 1.0000042
 step = 0.041666668
 tracks/0/type = "value"
@@ -255,7 +315,7 @@ tracks/4/keys = {
 tracks/5/type = "method"
 tracks/5/imported = false
 tracks/5/enabled = true
-tracks/5/path = NodePath(".")
+tracks/5/path = NodePath("StateMachine/Spell")
 tracks/5/interp = 1
 tracks/5/loop_wrap = true
 tracks/5/keys = {
@@ -263,23 +323,26 @@ tracks/5/keys = {
 "transitions": PackedFloat32Array(1),
 "values": [{
 "args": [],
-"method": &"_spell_completed_callback"
+"method": &"_on_spell_animation_finished"
 }]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_48283"]
 _data = {
-&"base": SubResource("Animation_aj3bd"),
 &"cast": SubResource("Animation_48283"),
-&"fire": SubResource("Animation_uo2dy")
+&"cooldown": SubResource("Animation_njpd5"),
+&"default": SubResource("Animation_aj3bd"),
+&"spell": SubResource("Animation_uo2dy")
 }
 
-[node name="Staff" type="Node3D" unique_id=841258857 node_paths=PackedStringArray("animation_player", "sprite", "light")]
+[node name="Staff" type="Node3D" unique_id=841258857 node_paths=PackedStringArray("animation_player", "sprite", "light", "state_machine", "weapon_controller", "projectile_spawn_point")]
 script = ExtResource("1_48283")
-debug = true
 animation_player = NodePath("AnimationPlayer")
 sprite = NodePath("StaffSprite3D")
 light = NodePath("OmniLight3D")
+state_machine = NodePath("StateMachine")
+weapon_controller = NodePath("WeaponController")
+projectile_spawn_point = NodePath("StaffSprite3D/ProjectileSpawn")
 player_anchor = ExtResource("2_uo2dy")
 
 [node name="StaffSprite3D" type="Sprite3D" parent="." unique_id=606898185]
@@ -288,6 +351,9 @@ shaded = true
 texture_filter = 0
 render_priority = 1
 texture = ExtResource("1_l2d8r")
+
+[node name="ProjectileSpawn" type="Marker3D" parent="StaffSprite3D" unique_id=419869046]
+transform = Transform3D(1.0000005, 0, 0, 0, 1.000002, 0, 0, 0, 1.0000055, 0.04222324, 0.65507364, 0)
 
 [node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=1953716998]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2101811, 0)
@@ -298,4 +364,30 @@ shadow_enabled = true
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=655181495]
 libraries/ = SubResource("AnimationLibrary_lme6f")
 libraries/staff = SubResource("AnimationLibrary_48283")
-autoplay = &"staff/base"
+autoplay = &"staff/default"
+
+[node name="WeaponController" type="Node" parent="." unique_id=1854172487]
+script = ExtResource("4_aj3bd")
+weapon_data = ExtResource("5_mux17")
+metadata/_custom_type_script = "uid://bctti0ypedwtd"
+
+[node name="StateMachine" type="Node" parent="." unique_id=286667421 node_paths=PackedStringArray("initial_state")]
+script = ExtResource("6_lme6f")
+initial_state = NodePath("Default")
+metadata/_custom_type_script = "uid://c8p0kggmw4dqs"
+
+[node name="Default" type="Node" parent="StateMachine" unique_id=1929856514]
+script = ExtResource("7_gfwwa")
+
+[node name="Cast" type="Node" parent="StateMachine" unique_id=764368759]
+script = ExtResource("8_njpd5")
+
+[node name="Spell" type="Node" parent="StateMachine" unique_id=1793143840]
+script = ExtResource("9_vslra")
+
+[node name="Cooldown" type="Node" parent="StateMachine" unique_id=1435937598 node_paths=PackedStringArray("cooldown_timer")]
+script = ExtResource("10_10kpx")
+cooldown_timer = NodePath("Timer")
+
+[node name="Timer" type="Timer" parent="StateMachine/Cooldown" unique_id=393636478]
+one_shot = true

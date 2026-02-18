@@ -22,15 +22,19 @@ func init(_entity: Node) -> void:
 	if TAG.is_empty():
 		TAG = get_parent().name + "StateMachine"
 
+	CLogger.l(TAG, "Init")
+
 	for child in get_children():
 		if child is State:
 			var schild := child as State
-			states[child.sname] = schild
+
 			schild.entity = entity
 			schild.fsm = self
 
 			schild.init()
+			states[child.sname] = schild
 
+	if debug: CLogger.d(TAG, "Initialized with " + str(states.size()) + " states")
 	change_state(null, initial_state)
 
 func _process(delta: float) -> void:
@@ -58,6 +62,8 @@ func change_state(state: State, new_state: State) -> void:
 
 	if current_state == new_state:
 		return
+
+	if debug: CLogger.d(TAG, "Changing State %s -> %s" % [current_state.sname if current_state else "null", new_state.sname])
 
 	if current_state:
 		current_state.exit()

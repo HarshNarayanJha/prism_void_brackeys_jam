@@ -7,39 +7,28 @@ extends Node3D
 @export var input_handler: InputHandler
 @export var sprite: Sprite3D
 @export var light: Light3D
+@export var state_machine: StateMachine
+@export var weapon_controller: WeaponController
+
+@export var projectile_spawn_point: Marker3D
 
 @export_category("Casting")
 @export var angle_limit_low: float = 10.0
 @export var angle_limit_high: float = 75.0
 @export var aim_speed: float = 4.0
 
-@export_category("Attack")
-@export var spell_speed: float = 1.0
-
 @export_category("Anchors")
 @export var player_anchor: PlayerAnchor
 
 var disabled := false
-var is_casting := false
-
 const TAG := "STAFF"
+
+
+func _ready() -> void:
+	state_machine.init(self)
 
 func get_forward_vector() -> Vector3:
 	return self.global_basis.y
-
-func _ready() -> void:
-	animation_player.play(&"staff/base")
-
-func _process(delta: float) -> void:
-	# staff functions only if casting
-	if is_casting:
-		# aim only if not firing right now
-		if animation_player.current_animation != &"staff/fire":
-			aim_staff(delta)
-
-		# start the spell fire
-		if input_handler.spell_primary_just_pressed:
-			start_spell()
 
 ## Aims the staff at the mouse
 func aim_staff(delta: float) -> void:
@@ -76,7 +65,6 @@ func aim_staff(delta: float) -> void:
 
 	if debug:
 		# CLogger.d("ANGLE", str(rad_to_deg(angle)))
-
 		var dir := get_forward_vector()
 		dir = Vector3.RIGHT.rotated(Vector3.FORWARD, angle)
 		var mouse3d := global_position + dir * 8.0
@@ -87,39 +75,13 @@ func aim_staff(delta: float) -> void:
 
 	self.rotation.z = lerp_angle(self.rotation.z, adjusted_angle, aim_speed * delta)
 
-## Plays the fire animation
-func start_spell() -> void:
-	if animation_player.current_animation == &"staff/fire":
-		if debug: CLogger.d(TAG, "Already playing fire animation")
-		return
-
-	if debug: CLogger.d(TAG, "Starting Spell Animation")
-	animation_player.speed_scale = spell_speed
-	animation_player.play(&"staff/fire")
-
-func _spell_completed_callback() -> void:
-	if not is_casting:
-		if debug: CLogger.d(TAG, "Not casting, cannot complete spell")
-		return
-
-	animation_player.play(&"staff/cast")
-	CLogger.l(TAG, "Fire Animation Completed!")
-
-## Enters the casting state, does nothing if currently firing.
+## Stub method, does nothing
 func enter_cast() -> void:
-	if animation_player.current_animation == &"staff/fire":
-		if debug: CLogger.d(TAG, "Cannot enter cast, play fire right now")
-		return
+	pass
 
-	if debug: CLogger.d(TAG, "Entering Cast Mode")
-	is_casting = true
-	animation_player.play(&"staff/cast")
-
-## Exits casting and returns to the base animation
+## Stub method, does nothing
 func exit_cast() -> void:
-	if debug: CLogger.d(TAG, "Exiting Cast Mode, discarding any fire animation or callbacks")
-	is_casting = false
-	animation_player.play(&"staff/base")
+	pass
 
 func disable() -> void:
 	disabled = true

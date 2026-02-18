@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="AttackData" format=3 uid="uid://cjhgfr1g842jh"]
+
+[ext_resource type="Script" uid="uid://dfuoiuby0ulfm" path="res://scripts/resourses/weapons/attack_data.gd" id="1_0ilro"]
+[ext_resource type="PackedScene" uid="uid://dyyjdgegoank8" path="res://scenes/objects/projectile.tscn" id="2_pxxw3"]
+
+[resource]
+script = ExtResource("1_0ilro")
+attack_name = "Basic Concentrated Mana"
+charge_speed = 5.0
+cooldown_multiplier = 0.1
+base_damage = 1
+projectile_spell_scene = ExtResource("2_pxxw3")
+projectile_speed = 50
+projectile_lifetime = 3
+metadata/_custom_type_script = "uid://dfuoiuby0ulfm"

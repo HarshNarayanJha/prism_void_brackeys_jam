@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3 uid="uid://c0jrga74chcek"]
+
+[ext_resource type="Script" uid="uid://dfuoiuby0ulfm" path="res://scripts/resourses/weapons/attack_data.gd" id="1_tkeum"]
+[ext_resource type="Script" uid="uid://b2ah1tafubhdg" path="res://scripts/resourses/weapons/weapon_data.gd" id="2_4jr8e"]
+[ext_resource type="Resource" uid="uid://cjhgfr1g842jh" path="res://resourses/weapons/mage_staff/attacks/basic_mana_balls.tres" id="2_hwkcm"]
+[ext_resource type="Resource" uid="uid://ba0nmy7jmi3ci" path="res://resourses/weapons/mage_staff/attacks/basic_mana_beam.tres" id="4_hwkcm"]
+
+[resource]
+script = ExtResource("2_4jr8e")
+weapon_name = "Basic Staff"
+spells = Array[ExtResource("1_tkeum")]([ExtResource("2_hwkcm"), ExtResource("4_hwkcm")])
+metadata/_custom_type_script = "uid://b2ah1tafubhdg"

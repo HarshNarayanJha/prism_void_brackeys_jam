@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="AttackData" format=3 uid="uid://ba0nmy7jmi3ci"]
+
+[ext_resource type="PackedScene" uid="uid://c2dld60428yhc" path="res://scenes/objects/beam.tscn" id="1_1nlb2"]
+[ext_resource type="Script" uid="uid://dfuoiuby0ulfm" path="res://scripts/resourses/weapons/attack_data.gd" id="1_n3bqq"]
+
+[resource]
+script = ExtResource("1_n3bqq")
+attack_name = "Basic Mana Beam"
+attack_type = 1
+charge_speed = 0.5
+base_damage = 5
+beam_spell_scene = ExtResource("1_1nlb2")
+beam_width = 5
+beam_duration = 3.0
+metadata/_custom_type_script = "uid://dfuoiuby0ulfm"

@@ -118,6 +118,8 @@ primary={
 3d_physics/layer_8="interactable"
 3d_physics/layer_9="terrain"
 3d_physics/layer_10="sensor"
+3d_physics/layer_12="hitbox"
+3d_physics/layer_13="hurtbox"
 
 [physics]
 

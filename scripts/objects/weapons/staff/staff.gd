@@ -17,8 +17,9 @@ extends Node3D
 @export var angle_limit_high: float = 75.0
 @export var aim_speed: float = 4.0
 
-@export_category("Anchors")
+@export_category("References")
 @export var player_anchor: PlayerAnchor
+@export var mana_data: ManaData
 
 var disabled := false
 const TAG := "Staff"

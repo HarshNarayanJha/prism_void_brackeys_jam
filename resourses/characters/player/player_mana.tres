@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="ManaData" format=3 uid="uid://8dmhw23giaj0"]
+
+[ext_resource type="Script" uid="uid://dcpe8lmjiraa8" path="res://scripts/resourses/mana_data.gd" id="1_wje52"]
+
+[resource]
+script = ExtResource("1_wje52")
+metadata/_custom_type_script = "uid://dcpe8lmjiraa8"

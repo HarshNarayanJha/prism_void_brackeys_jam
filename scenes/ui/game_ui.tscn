@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://dw8x5iokathnw"]
+
+[ext_resource type="Script" uid="uid://pesa833788x1" path="res://scripts/ui/game_ui.gd" id="1_gwk6t"]
+[ext_resource type="Resource" uid="uid://8dmhw23giaj0" path="res://resourses/characters/player/player_mana.tres" id="2_xjfbv"]
+
+[node name="GameUI" type="Control" unique_id=140005011 node_paths=PackedStringArray("mana_progress")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_gwk6t")
+mana_data = ExtResource("2_xjfbv")
+mana_progress = NodePath("MarginContainer/VBoxContainer/HBoxContainer/ProgressBar")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=768140996]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=332687595]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=841096100]
+layout_mode = 2
+
+[node name="ProgressBar" type="ProgressBar" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=76757151]
+layout_mode = 2
+size_flags_horizontal = 3

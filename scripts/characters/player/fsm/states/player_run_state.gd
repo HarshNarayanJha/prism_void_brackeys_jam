@@ -6,7 +6,7 @@ func enter() -> void:
 	player.staff.disable()
 
 func physics_update(delta: float) -> State:
-	move(delta)
+	move(delta, true)
 
 	if not player.is_on_floor():
 		return fall

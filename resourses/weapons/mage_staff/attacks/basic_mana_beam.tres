@@ -7,6 +7,7 @@
 script = ExtResource("1_n3bqq")
 attack_name = "Basic Mana Beam"
 attack_type = 1
+mana_cost = 20
 charge_speed = 0.5
 base_damage = 5
 beam_spell_scene = ExtResource("1_1nlb2")

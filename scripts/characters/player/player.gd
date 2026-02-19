@@ -6,6 +6,7 @@ extends CharacterBody3D
 @export var animation_player: AnimationPlayer
 @export var input: InputHandler
 @export var state_machine: StateMachine
+@export var mana_controller: ManaController
 @export var player_data: PlayerData
 @export_range(0, 89.9) var tilt_angle: float = 25.0
 @export_range(0, 29.9) var extra_tilt_angle: float = 15.0

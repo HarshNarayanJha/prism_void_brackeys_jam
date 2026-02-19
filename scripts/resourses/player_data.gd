@@ -34,6 +34,9 @@ extends Resource
 ## Maximum Movement Speed
 @export var MAX_SPEED := 5.0
 
+## Fall Speed Multiplier
+@export var FALL_SPEED_MULTIPLIER := 0.7
+
 ## Maximum Cast Speed
 @export var CAST_SPEED_MULTIPLER := 0.2
 

@@ -373,6 +373,7 @@ metadata/_custom_type_script = "uid://bctti0ypedwtd"
 
 [node name="StateMachine" type="Node" parent="." unique_id=286667421 node_paths=PackedStringArray("initial_state")]
 script = ExtResource("6_lme6f")
+debug = true
 initial_state = NodePath("Default")
 metadata/_custom_type_script = "uid://c8p0kggmw4dqs"
 

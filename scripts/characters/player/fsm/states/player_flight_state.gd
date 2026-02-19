@@ -17,6 +17,10 @@ extends PlayerBaseState
 @export var min_shadow_scale: float = 0.3
 @export var shadow_fade_height: float = 15.0
 
+@export_category("Mana")
+## Mana Cost per second
+@export var flight_mana_cost: float = 10.0
+
 var bob_s: float
 var bob_a: float
 
@@ -88,6 +92,9 @@ func physics_update(delta: float) -> State:
 		move(delta, false)
 	else:
 		move(delta, false, false, false)
+
+	if not player.mana_controller.consume_continuous(flight_mana_cost, delta):
+		return fall
 
 	if input.vertical_input:
 		apply_vertical_movement(delta)

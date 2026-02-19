@@ -6,6 +6,7 @@
 [resource]
 script = ExtResource("1_0ilro")
 attack_name = "Basic Concentrated Mana"
+mana_cost = 2
 charge_speed = 5.0
 cooldown_multiplier = 0.1
 base_damage = 1

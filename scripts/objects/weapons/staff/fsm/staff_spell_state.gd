@@ -6,20 +6,26 @@ var spell_completed := false
 func enter() -> void:
 	super()
 
-	play(animation_name, weapon_controller.current_spell.charge_speed)
+	var current_spell = weapon_controller.current_spell
+	play(animation_name, current_spell.charge_speed)
 
 func update(_delta: float) -> State:
 	if spell_completed:
 		return cooldown
 
+	if staff.player_anchor.current.mana_controller.is_fully_depleted():
+		if staff.is_casting:
+			return cast
+		else:
+			return default
+
 	# if player let's go of the casting key, return to default
-	# if not player_input.cast_held:
-	# 	return default
 	if not staff.is_casting:
 		return default
+
 	# if player let's go of the beam spell key and current attack was beam, return to previous states
-	if not player_input.spell_secondary_held and weapon_controller.current_spell.attack_type == AttackData.AttackType.BEAM:
-		if player_input.cast_held:
+	elif not player_input.spell_secondary_held and weapon_controller.current_spell.attack_type == AttackData.AttackType.BEAM:
+		if staff.is_casting:
 			return cast
 		else:
 			return default
@@ -43,6 +49,7 @@ func _on_spell_animation_finished() -> void:
 	else:
 		assert(false, "Unimplemented attack type %s" % str(weapon_controller.current_spell.attack_type))
 
+	staff.player_anchor.current.mana_controller.consume(weapon_controller.current_spell.mana_cost)
 	spell_completed = true
 
 func do_projectile(attack_data: AttackData, spawn_position: Vector3):

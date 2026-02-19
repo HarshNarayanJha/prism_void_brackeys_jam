@@ -86,8 +86,16 @@ func accelerate(delta: float, dir: Vector2) -> void:
 
 func apply_gravity(delta: float) -> void:
 	var g := player.get_gravity().y * player.player_data.BASE_GRAVITY_MULTIPLIER * player.player_data.BASE_GRAVITY_MULTIPLIER * state_gravity_mult
+
+	# If gravity is pushing UP (positive), terminal velocity must be UP (positive).
+	# If gravity is pulling DOWN (negative), terminal velocity must be DOWN (negative).
 	var t := player.player_data.TERMINAL_VELOCITY
-	player.velocity.y = move_toward(player.velocity.y, t, g * delta)
+	t = abs(t) * sign(g)
+
+	if g == 0.0:
+		t = 0.0
+
+	player.velocity.y = move_toward(player.velocity.y, t, abs(g) * delta)
 
 func apply_vertical_movement(delta: float, v_dir: float = input.vertical_input) -> void:
 	var max_v_speed := player.player_data.MAX_SPEED * state_speed_mult

@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://ofly783xdkhs"]
+
+[ext_resource type="Script" uid="uid://c012srhwu2u7g" path="res://scripts/objects/flight_pad.gd" id="1_1dcqy"]
+[ext_resource type="PackedScene" uid="uid://cs8866oesn6gb" path="res://assets/art/models/world/asian_pack/models/platform.gltf" id="1_me5my"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_1dcqy"]
+height = 6.625
+radius = 3.0
+
+[node name="FlightPad" type="Area3D" unique_id=1408977995]
+collision_layer = 512
+collision_mask = 4
+monitorable = false
+gravity_space_override = 3
+gravity_point = true
+gravity_point_center = Vector3(0, 1, 0)
+gravity_direction = Vector3(0, 1, 0)
+script = ExtResource("1_1dcqy")
+flight_force = 5.0
+
+[node name="platform2" parent="." unique_id=913280881 instance=ExtResource("1_me5my")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1179056727]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.3125, 0)
+shape = SubResource("CylinderShape3D_1dcqy")
+debug_color = Color(9.62615e-08, 0.6418389, 0.33287334, 0.41960785)

@@ -5,7 +5,9 @@ func enter() -> void:
 	play(animation_name)
 
 func update(_delta: float) -> State:
-	if player_input.cast_held:
+	if staff.is_casting:
 		return cast
+	# if player_input.cast_held:
+	# 	return cast
 
 	return null

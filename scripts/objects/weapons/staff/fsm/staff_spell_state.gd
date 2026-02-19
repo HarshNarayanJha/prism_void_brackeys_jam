@@ -13,10 +13,12 @@ func update(_delta: float) -> State:
 		return cooldown
 
 	# if player let's go of the casting key, return to default
-	if not player_input.cast_held:
+	# if not player_input.cast_held:
+	# 	return default
+	if not staff.is_casting:
 		return default
 	# if player let's go of the beam spell key and current attack was beam, return to previous states
-	elif not player_input.spell_secondary_held and weapon_controller.current_spell.attack_type == AttackData.AttackType.BEAM:
+	if not player_input.spell_secondary_held and weapon_controller.current_spell.attack_type == AttackData.AttackType.BEAM:
 		if player_input.cast_held:
 			return cast
 		else:

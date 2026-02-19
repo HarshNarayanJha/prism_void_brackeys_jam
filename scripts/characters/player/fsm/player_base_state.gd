@@ -30,16 +30,21 @@ var state_decel_mult: float = 1.0
 var state_speed_mult: float = 1.0
 var state_gravity_mult: float = 1.0
 
+
 func init() -> void:
 	super()
 	if animation_name.is_empty():
 		animation_name = sname
 
 func enter() -> void:
-	pass
+	super()
 
 func exit() -> void:
-	pass
+	super()
+	state_accel_mult = 1.0
+	state_decel_mult = 1.0
+	state_speed_mult = 1.0
+	state_gravity_mult = 1.0
 
 func play(anim_name: StringName, speed_multipler: float = 1.0, anim_group: StringName = "player") -> void:
 	anim_player.play("%s/%s" % [anim_group, anim_name], -1, speed_multipler)
@@ -69,12 +74,13 @@ func accelerate(delta: float, dir: Vector2) -> void:
 		direction = (player.transform.basis * Vector3(dir.x, 0, dir.y)).normalized()
 
 	var max_s := player.player_data.MAX_SPEED * state_speed_mult
+	var accel := player.player_data.ACCELERATION * player.player_data.BASE_ACCELERATION_MULTIPLIER * state_accel_mult
+	var decel := player.player_data.DECELERATION * player.player_data.BASE_ACCELERATION_MULTIPLIER * state_decel_mult
+
 	if direction:
-		var accel := player.player_data.ACCELERATION * player.player_data.BASE_ACCELERATION_MULTIPLIER * state_accel_mult
 		player.velocity.x = move_toward(player.velocity.x, max_s * direction.x, accel * delta)
 		player.velocity.z = move_toward(player.velocity.z, max_s * direction.z, accel * delta)
 	else:
-		var decel := player.player_data.DECELERATION * player.player_data.BASE_ACCELERATION_MULTIPLIER * state_decel_mult
 		player.velocity.x = move_toward(player.velocity.x, 0, decel * delta)
 		player.velocity.z = move_toward(player.velocity.z, 0, decel * delta)
 

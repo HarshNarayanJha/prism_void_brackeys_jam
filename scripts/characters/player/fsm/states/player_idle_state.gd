@@ -4,11 +4,6 @@ func enter() -> void:
 	super()
 	play(animation_name)
 
-	state_accel_mult = 1.0
-	state_decel_mult = 1.0
-	state_speed_mult = 1.0
-	state_gravity_mult = 1.0
-
 func physics_update(delta: float) -> State:
 	move(delta)
 

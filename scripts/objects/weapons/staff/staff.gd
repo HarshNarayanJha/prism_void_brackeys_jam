@@ -21,8 +21,9 @@ extends Node3D
 @export var player_anchor: PlayerAnchor
 
 var disabled := false
-const TAG := "STAFF"
+const TAG := "Staff"
 
+var is_casting := false
 
 func _ready() -> void:
 	state_machine.init(self)
@@ -77,11 +78,11 @@ func aim_staff(delta: float) -> void:
 
 ## Stub method, does nothing
 func enter_cast() -> void:
-	pass
+	is_casting = true
 
 ## Stub method, does nothing
 func exit_cast() -> void:
-	pass
+	is_casting = false
 
 func disable() -> void:
 	disabled = true

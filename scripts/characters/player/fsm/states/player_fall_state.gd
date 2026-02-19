@@ -13,6 +13,9 @@ func physics_update(delta: float) -> State:
 
 	if input.spell_flight_pressed:
 		return flight
+	# ???
+	# elif input.cast_held:
+	# 	return flight
 	elif player.is_on_floor():
 		return idle
 
@@ -20,7 +23,3 @@ func physics_update(delta: float) -> State:
 
 func exit() -> void:
 	super()
-
-	state_accel_mult = 1.0
-	state_decel_mult = 1.0
-	state_gravity_mult = 1.0

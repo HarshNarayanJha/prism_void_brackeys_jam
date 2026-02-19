@@ -5,6 +5,9 @@ extends PlayerBaseState
 @export var bob_speed: float = 2.0
 @export var bob_amplitude: float = 1.2
 
+@export var bob_speed_casting: float = 1.0
+@export var bob_amplitude_casting: float = 0.6
+
 @export_category("Ground Raycast")
 @export var ground_raycast: RayCast3D
 @export var ground_swirl: Decal
@@ -14,7 +17,29 @@ extends PlayerBaseState
 @export var min_shadow_scale: float = 0.3
 @export var shadow_fade_height: float = 15.0
 
+var bob_s: float
+var bob_a: float
+
 var float_time: float = 0.0
+var is_casting: bool = false
+
+var _last_casting_state := false
+
+func _casting_state_changed(value: bool) -> void:
+	if value:
+		play("cast", 0.75)
+		player.staff.enter_cast()
+		player.sprite.set_rotation_degrees(Vector3.ZERO)
+
+		state_accel_mult = player.player_data.CAST_ACCELERATION_MULTIPLIER
+		state_decel_mult = player.player_data.CAST_DECELERATION_MULTIPLIER
+		state_speed_mult = player.player_data.CAST_SPEED_MULTIPLER
+
+		bob_s = bob_speed_casting
+		bob_a = bob_amplitude_casting
+	else:
+		player.staff.exit_cast()
+		enter()
 
 func enter() -> void:
 	super()
@@ -29,8 +54,11 @@ func enter() -> void:
 
 	float_time = 0.0
 
+	bob_s = bob_speed
+	bob_a = bob_amplitude
+
 func update(_delta: float) -> State:
-	print(ground_raycast.get_collider())
+	# print(ground_raycast.get_collider())
 
 	if ground_raycast.is_colliding():
 		ground_swirl.show()
@@ -48,10 +76,18 @@ func update(_delta: float) -> State:
 	else:
 		ground_swirl.hide()
 
+	if input.cast_held != _last_casting_state:
+		is_casting = input.cast_held
+		_casting_state_changed(is_casting)
+		_last_casting_state = is_casting
+
 	return null
 
 func physics_update(delta: float) -> State:
-	move(delta, false)
+	if not is_casting:
+		move(delta, false)
+	else:
+		move(delta, false, false, false)
 
 	if input.vertical_input:
 		apply_vertical_movement(delta)
@@ -62,15 +98,10 @@ func physics_update(delta: float) -> State:
 
 	if input.spell_flight_pressed:
 		return fall
-	elif input.cast_held:
-		return cast
 
 	return null
 
 func exit() -> void:
-	super()
+	player.staff.exit_cast()
 
-	state_accel_mult = 1.0
-	state_decel_mult = 1.0
-	state_speed_mult = 1.0
-	state_gravity_mult = 1.0
+	super()

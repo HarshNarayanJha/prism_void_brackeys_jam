@@ -15,7 +15,8 @@ func update(delta: float) -> State:
 	staff.aim_staff(delta)
 
 	if cooldown_done:
-		if staff.input_handler.cast_held:
+		# if staff.input_handler.cast_held:
+		if staff.is_casting:
 			return cast
 		else:
 			return default

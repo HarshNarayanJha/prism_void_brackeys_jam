@@ -20,13 +20,18 @@ var anim_player: AnimationPlayer:
 @onready var run: State = $"../Run"
 @onready var fall: State = $"../Fall"
 @onready var cast: State = $"../Cast"
-# @onready var fly: State = $Fly
+@onready var flight: State = $"../Flight"
 # @onready var attack: State = $Attack
 # @onready var defend: State = $Defend
 
+# Child states will modify these values to change movement and physics properties.
+var state_accel_mult: float = 1.0
+var state_decel_mult: float = 1.0
+var state_speed_mult: float = 1.0
+var state_gravity_mult: float = 1.0
+
 func init() -> void:
 	super()
-
 	if animation_name.is_empty():
 		animation_name = sname
 
@@ -36,8 +41,8 @@ func enter() -> void:
 func exit() -> void:
 	pass
 
-func play(anim_name: StringName, anim_group: StringName = "player") -> void:
-	anim_player.play("%s/%s" % [anim_group, anim_name])
+func play(anim_name: StringName, speed_multipler: float = 1.0, anim_group: StringName = "player") -> void:
+	anim_player.play("%s/%s" % [anim_group, anim_name], -1, speed_multipler)
 
 func accelerate(delta: float, dir: Vector2) -> void:
 	# Determine movement direction using the camera's right/forward vectors so left/right
@@ -63,39 +68,26 @@ func accelerate(delta: float, dir: Vector2) -> void:
 		# Fallback to player orientation if no camera is available.
 		direction = (player.transform.basis * Vector3(dir.x, 0, dir.y)).normalized()
 
-	var mult := player.player_data.BASE_ACCELERATION_MULTIPLIER
+	var max_s := player.player_data.MAX_SPEED * state_speed_mult
 	if direction:
-		# accel
-		mult *= player.player_data.AIR_ACCELERATION_MULTIPLIER if fsm.current_state_name == "fall" else 1.0
+		var accel := player.player_data.ACCELERATION * player.player_data.BASE_ACCELERATION_MULTIPLIER * state_accel_mult
+		player.velocity.x = move_toward(player.velocity.x, max_s * direction.x, accel * delta)
+		player.velocity.z = move_toward(player.velocity.z, max_s * direction.z, accel * delta)
 	else:
-		# decel
-		mult *= player.player_data.AIR_DECELERATION_MULTIPLIER if fsm.current_state_name == "fall" else 1.0
-
-	var max_s := player.player_data.MAX_SPEED
-	match fsm.current_state_name:
-		"cast":
-			max_s *= player.player_data.CAST_SPEED_MULTIPLER
-		_:
-			pass
-
-	if direction:
-		player.velocity.x = move_toward(player.velocity.x, max_s * direction.x, player.player_data.ACCELERATION * mult * delta)
-		player.velocity.z = move_toward(player.velocity.z, max_s * direction.z, player.player_data.ACCELERATION * mult * delta)
-	else:
-		player.velocity.x = move_toward(player.velocity.x, 0, player.player_data.DECELERATION * mult * delta)
-		player.velocity.z = move_toward(player.velocity.z, 0, player.player_data.DECELERATION * mult * delta)
+		var decel := player.player_data.DECELERATION * player.player_data.BASE_ACCELERATION_MULTIPLIER * state_decel_mult
+		player.velocity.x = move_toward(player.velocity.x, 0, decel * delta)
+		player.velocity.z = move_toward(player.velocity.z, 0, decel * delta)
 
 func apply_gravity(delta: float) -> void:
-	var g := player.get_gravity().y * player.player_data.BASE_GRAVITY_MULTIPLIER
-	match fsm.current_state_name:
-		"fall":
-			g *= player.player_data.FALL_GRAVITY_MULTIPLIER
-		_:
-			pass
-
+	var g := player.get_gravity().y * player.player_data.BASE_GRAVITY_MULTIPLIER * player.player_data.BASE_GRAVITY_MULTIPLIER * state_gravity_mult
 	var t := player.player_data.TERMINAL_VELOCITY
-
 	player.velocity.y = move_toward(player.velocity.y, t, g * delta)
+
+func apply_vertical_movement(delta: float, v_dir: float = input.vertical_input) -> void:
+	var max_v_speed := player.player_data.MAX_SPEED * state_speed_mult
+	var accel := player.player_data.ACCELERATION * player.player_data.BASE_ACCELERATION_MULTIPLIER * state_accel_mult
+
+	player.velocity.y = move_toward(player.velocity.y, max_v_speed * -v_dir, accel * delta)
 
 func move(delta: float, apply_g: bool = false, update_direction: bool = true, update_tilt: bool = true, dir: Vector2 = input.input_dir) -> void:
 	accelerate(delta, dir)

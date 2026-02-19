@@ -12,4 +12,5 @@ base_damage = 5
 beam_spell_scene = ExtResource("1_1nlb2")
 beam_width = 5
 beam_duration = 3.0
+beam_range = 20.0
 metadata/_custom_type_script = "uid://dfuoiuby0ulfm"

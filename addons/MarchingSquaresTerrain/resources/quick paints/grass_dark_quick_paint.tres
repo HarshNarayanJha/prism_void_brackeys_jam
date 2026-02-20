@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="MarchingSquaresQuickPaint" format=3 uid="uid://r14cv1m8xphn"]
+
+[ext_resource type="Script" uid="uid://mtlf02qfkqp5" path="res://addons/MarchingSquaresTerrain/editor/tools/scripts/marching_squares_quick_paint.gd" id="1_aky3v"]
+
+[resource]
+script = ExtResource("1_aky3v")
+paint_name = "Grass Dark"
+wall_texture_slot = 5
+ground_texture_slot = 2
+metadata/_custom_type_script = "uid://mtlf02qfkqp5"

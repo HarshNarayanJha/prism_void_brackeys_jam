@@ -8,6 +8,9 @@
 [ext_resource type="Script" uid="uid://mtlf02qfkqp5" path="res://addons/MarchingSquaresTerrain/editor/tools/scripts/marching_squares_quick_paint.gd" id="6_uyytc"]
 [ext_resource type="Script" uid="uid://fvb3vi413siv" path="res://addons/MarchingSquaresTerrain/editor/tools/scripts/marching_squares_texture_preset.gd" id="7_7sywk"]
 [ext_resource type="Resource" uid="uid://vgc1kq25ea3o" path="res://addons/MarchingSquaresTerrain/resources/quick paints/quick_road_paint.tres" id="7_py6o0"]
+[ext_resource type="Resource" uid="uid://b1b6lysi7gch3" path="res://addons/MarchingSquaresTerrain/resources/quick paints/grass_med_quick_paint.tres" id="8_uqmxn"]
+[ext_resource type="Resource" uid="uid://r14cv1m8xphn" path="res://addons/MarchingSquaresTerrain/resources/quick paints/grass_dark_quick_paint.tres" id="9_q08cu"]
+[ext_resource type="Resource" uid="uid://b0s52lpp5vejm" path="res://addons/MarchingSquaresTerrain/resources/quick paints/grass_darker_quick_paint.tres" id="10_lterr"]
 
 [sub_resource type="Resource" id="Resource_wcle3"]
 script = ExtResource("1_xl5hj")
@@ -49,7 +52,7 @@ resource_name = ""
 [sub_resource type="Resource" id="Resource_xtnss"]
 script = ExtResource("3_uqmxn")
 terrain_textures = Array[Texture2D]([ExtResource("4_q08cu"), ExtResource("4_q08cu"), ExtResource("4_q08cu"), ExtResource("4_q08cu"), ExtResource("4_q08cu"), ExtResource("4_q08cu"), ExtResource("5_lterr"), SubResource("Texture2D_p1dug"), SubResource("Texture2D_38l2j"), SubResource("Texture2D_ta716"), SubResource("Texture2D_1nue7"), SubResource("Texture2D_iuhot"), SubResource("Texture2D_vk8tc"), SubResource("Texture2D_11ep3"), SubResource("Texture2D_fpfsv")])
-texture_scales = Array[float]([1.0, 1.2000000000000002, 1.0, 1.0, 0.7, 0.9, 1.1, 0.7, 1.3, 0.7999999999999999, 0.9, 0.7, 0.7999999999999999, 1.0, 1.0])
+texture_scales = Array[float]([1.0, 1.2000000000000002, 1.0, 1.0, 0.7, 1.0, 1.1, 0.7, 1.3, 0.7999999999999999, 0.9, 0.7, 0.7999999999999999, 1.0, 1.0])
 grass_colors = Array[Color]([Color(0.30302665, 0.5254902, 0.21568626, 1), Color(0.2828346, 0.6700592, 0.43394667, 1), Color(0.3029821, 0.3459015, 0.23695223, 1), Color(0.32941177, 0.5137255, 0.28235295, 1), Color(0.24705882, 0.4627451, 0.25490198, 1), Color(0.46219093, 0.46855164, 0.33497694, 1)])
 
 [resource]
@@ -57,4 +60,4 @@ script = ExtResource("7_7sywk")
 preset_name = "mage_texture_preset"
 new_tex_names = SubResource("Resource_wcle3")
 new_textures = SubResource("Resource_xtnss")
-quick_paints = Array[ExtResource("6_uyytc")]([ExtResource("7_py6o0")])
+quick_paints = Array[ExtResource("6_uyytc")]([ExtResource("7_py6o0"), ExtResource("8_uqmxn"), ExtResource("9_q08cu"), ExtResource("10_lterr")])

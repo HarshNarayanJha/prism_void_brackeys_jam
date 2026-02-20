@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="MarchingSquaresQuickPaint" format=3 uid="uid://b1b6lysi7gch3"]
+
+[ext_resource type="Script" uid="uid://mtlf02qfkqp5" path="res://addons/MarchingSquaresTerrain/editor/tools/scripts/marching_squares_quick_paint.gd" id="1_8ip3j"]
+
+[resource]
+script = ExtResource("1_8ip3j")
+paint_name = "Grass Med"
+wall_texture_slot = 5
+ground_texture_slot = 3
+metadata/_custom_type_script = "uid://mtlf02qfkqp5"

@@ -10,6 +10,12 @@ func enter() -> void:
 	state_decel_mult = player.player_data.CAST_DECELERATION_MULTIPLIER
 	state_speed_mult = player.player_data.CAST_SPEED_MULTIPLER
 
+func update(_delta: float) -> State:
+	if not GameState.unlocked_staff:
+		return null
+
+	return null
+
 func physics_update(delta: float) -> State:
 	move(delta, false, false, false)
 

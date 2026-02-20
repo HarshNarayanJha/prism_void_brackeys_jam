@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://c0hr67go6s7wi"]
+
+[ext_resource type="Texture2D" uid="uid://dlylhs0e246l3" path="res://icon.svg" id="1_dkigw"]
+[ext_resource type="PackedScene" uid="uid://bephn5pgaecbp" path="res://scenes/components/interaction_zone.tscn" id="2_egfe1"]
+[ext_resource type="Script" uid="uid://c2bltmwyb40ol" path="res://scripts/resourses/interaction/interaction_data.gd" id="3_gc527"]
+[ext_resource type="Resource" uid="uid://ddo1f1e0u0n6m" path="res://resourses/interaction/village1/npc2/1-text.tres" id="4_da4vh"]
+[ext_resource type="Resource" uid="uid://bhtxv4p0ifo38" path="res://resourses/interaction/village1/npc2/2-text.tres" id="5_da4vh"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_oh642"]
+size = Vector3(1, 1, 0.4)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_inili"]
+size = Vector3(1, 1, 0.8)
+
+[node name="Npc_2" type="StaticBody3D" unique_id=869739613]
+collision_layer = 2
+collision_mask = 0
+
+[node name="Sprite3D" type="Sprite3D" parent="." unique_id=1825123489]
+texture = ExtResource("1_dkigw")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1355899285]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.4901161e-08)
+shape = SubResource("BoxShape3D_oh642")
+
+[node name="InteractionZone" parent="." unique_id=145698856 instance=ExtResource("2_egfe1")]
+interaction_datas = Array[ExtResource("3_gc527")]([ExtResource("4_da4vh"), ExtResource("5_da4vh")])
+
+[node name="CollisionShape3D" parent="InteractionZone" index="0" unique_id=613528771]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.4)
+shape = SubResource("BoxShape3D_inili")
+
+[node name="Label3D" parent="InteractionZone/Sprite3D" parent_id_path=PackedInt32Array(145698856, 1567105713) index="0" unique_id=1805468338]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+
+[editable path="InteractionZone"]

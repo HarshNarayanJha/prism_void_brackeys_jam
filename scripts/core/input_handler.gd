@@ -5,6 +5,8 @@ extends Node
 
 var active := false
 
+var interact_just_pressed := false
+
 var input_dir := Vector2.ZERO
 var vertical_input := 0.0
 var cast_held := false
@@ -14,9 +16,16 @@ var spell_secondary_held := false
 var spell_defense_held := false
 var spell_flight_pressed := false
 
+signal interact_just_pressed_signal
+
 const TAG := "InputHandler"
 
 func update() -> void:
+	# Allow interact even if input disabled
+	interact_just_pressed = Input.is_action_just_pressed(&"action")
+	if interact_just_pressed:
+		interact_just_pressed_signal.emit()
+
 	if not active:
 		return
 
@@ -43,6 +52,8 @@ func enable_inputs() -> void:
 func disable_inputs() -> void:
 	CLogger.d(TAG, "Disabling Inputs")
 	active = false
+
+	interact_just_pressed = false
 
 	input_dir = Vector2.ZERO
 	cast_held = false

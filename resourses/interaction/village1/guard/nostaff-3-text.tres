@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="InteractionData" format=3 uid="uid://bg45uao4ju517"]
+
+[ext_resource type="Script" uid="uid://c2bltmwyb40ol" path="res://scripts/resourses/interaction/interaction_data.gd" id="1_s3a7a"]
+
+[resource]
+script = ExtResource("1_s3a7a")
+text_dialog = "Thanks to the increased monster activities"
+metadata/_custom_type_script = "uid://c2bltmwyb40ol"

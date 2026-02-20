@@ -24,6 +24,9 @@ func physics_update(delta: float) -> State:
 	_fall_time += delta
 
 	if input.spell_flight_pressed:
+		if not GameState.unlocked_flight:
+			return null
+
 		return flight
 	# ???
 	# elif input.cast_held:

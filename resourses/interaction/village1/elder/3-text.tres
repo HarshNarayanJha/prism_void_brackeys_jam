@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="InteractionData" format=3 uid="uid://rjcm0ynx6e1r"]
+
+[ext_resource type="Script" uid="uid://c2bltmwyb40ol" path="res://scripts/resourses/interaction/interaction_data.gd" id="1_ul36o"]
+
+[resource]
+script = ExtResource("1_ul36o")
+text_dialog = "It seems that you have a lot of mana inside you!?"
+metadata/_custom_type_script = "uid://c2bltmwyb40ol"

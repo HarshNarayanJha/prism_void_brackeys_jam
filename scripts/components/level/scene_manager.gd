@@ -13,6 +13,6 @@ func transition_to(data: TransitionData) -> void:
 	# await UIManager.fade_out()
 
 	CLogger.d(TAG, "Transitioning to scene: %s" % data.destination_scene)
-	get_tree().change_scene_to_file(data.destination_scene)
+	get_tree().call_deferred("change_scene_to_file", data.destination_scene)
 
 	# await UIManager.fade_in()

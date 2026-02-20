@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://bephn5pgaecbp"]
+
+[ext_resource type="Script" uid="uid://dkp6huw1dpaj1" path="res://scripts/components/interaction_zone.gd" id="1_juo8g"]
+[ext_resource type="Resource" uid="uid://cgum0lc051ex4" path="res://resourses/anchors/player_anchor.tres" id="2_usl8r"]
+
+[node name="InteractionZone" type="Area3D" unique_id=145698856 node_paths=PackedStringArray("text_label")]
+collision_layer = 128
+collision_mask = 4
+script = ExtResource("1_juo8g")
+player_anchor = ExtResource("2_usl8r")
+text_label = NodePath("Sprite3D/Label3D")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=613528771]
+debug_color = Color(0.72133327, 0.24000001, 1, 0.70980394)
+
+[node name="Sprite3D" type="Sprite3D" parent="." unique_id=1567105713]
+billboard = 1
+
+[node name="Label3D" type="Label3D" parent="Sprite3D" unique_id=1805468338]
+billboard = 1
+text = "Hello"
+font_size = 128
+outline_size = 32

@@ -14,6 +14,9 @@ extends CharacterBody3D
 @export var staff_socket: Node3D
 @export var staff: Staff
 
+@export var interaction_socket: Node3D
+@export var interaction_controller: InteractionController
+
 @export var cam_target: Marker3D
 
 var main_camera: PhantomCamera3D	# set by the spawn_manager
@@ -28,10 +31,12 @@ var direction := Vector2.RIGHT:
 		if direction.x < 0:
 			sprite.flip_h = true
 			staff_socket.rotation_degrees = Vector3(0, 180, 0)
+			interaction_socket.rotation_degrees = Vector3(0, 180, 0)
 			staff.sprite.position.z = -0.01
 		elif direction.x > 0:
 			sprite.flip_h = false
 			staff_socket.rotation_degrees = Vector3.ZERO
+			interaction_socket.rotation_degrees = Vector3.ZERO
 			staff_socket.position.z = 0.01
 
 var initial_direction := Vector2.ZERO

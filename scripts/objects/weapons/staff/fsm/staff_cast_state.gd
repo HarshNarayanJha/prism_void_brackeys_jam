@@ -13,6 +13,9 @@ func update(delta: float) -> State:
 		weapon_controller.set_next_spell(AttackData.AttackType.PROJECTILE)
 		return spell
 	elif player_input.spell_secondary_held:
+		if not GameState.unlocked_beam:
+			return null
+
 		weapon_controller.set_next_spell(AttackData.AttackType.BEAM)
 		return spell
 

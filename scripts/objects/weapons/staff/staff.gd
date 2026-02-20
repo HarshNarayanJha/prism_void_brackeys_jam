@@ -28,6 +28,13 @@ var is_casting := false
 
 func _ready() -> void:
 	state_machine.init(self)
+	if not GameState.unlocked_staff:
+		disable()
+
+	GameState.unlocked_a_thing.connect(func(thing: InteractionData.Unlockable):
+		if thing == InteractionData.Unlockable.STAFF:
+			enable()
+	)
 
 func get_forward_vector() -> Vector3:
 	return self.global_basis.y
@@ -90,5 +97,8 @@ func disable() -> void:
 	hide()
 
 func enable() -> void:
+	if not GameState.unlocked_staff:
+		return
+
 	disabled = false
 	show()

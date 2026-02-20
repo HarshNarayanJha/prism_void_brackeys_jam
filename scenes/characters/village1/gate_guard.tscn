@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://wt0doctvyanb"]
+
+[ext_resource type="Script" uid="uid://cllbevrh3wkr7" path="res://scripts/characters/gate_guard.gd" id="1_5kpse"]
+[ext_resource type="Texture2D" uid="uid://dlylhs0e246l3" path="res://icon.svg" id="1_7nfgp"]
+[ext_resource type="PackedScene" uid="uid://bephn5pgaecbp" path="res://scenes/components/interaction_zone.tscn" id="2_5kpse"]
+[ext_resource type="Resource" uid="uid://bg6jxlygs3h2r" path="res://resourses/interaction/village1/guard/nostaff-1-text.tres" id="3_dew74"]
+[ext_resource type="Script" uid="uid://c2bltmwyb40ol" path="res://scripts/resourses/interaction/interaction_data.gd" id="3_jsvvp"]
+[ext_resource type="Resource" uid="uid://dsknm2unxr4h8" path="res://resourses/interaction/village1/guard/nostaff-2-text.tres" id="4_7nfgp"]
+[ext_resource type="Resource" uid="uid://bg45uao4ju517" path="res://resourses/interaction/village1/guard/nostaff-3-text.tres" id="5_5kpse"]
+[ext_resource type="Resource" uid="uid://dyc3petu6vw5p" path="res://resourses/interaction/village1/guard/nostaff-4-text.tres" id="6_jsvvp"]
+[ext_resource type="Resource" uid="uid://4dxamuisvi25" path="res://resourses/interaction/village1/guard/staff-1-text.tres" id="7_jsvvp"]
+[ext_resource type="Resource" uid="uid://cfeltc76xpqkm" path="res://resourses/interaction/village1/guard/staff-2-text.tres" id="8_wluo0"]
+[ext_resource type="Resource" uid="uid://bb0rsephrirl3" path="res://resourses/interaction/village1/guard/staff-3-event_door.tres" id="9_ewjie"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_oh642"]
+size = Vector3(1, 1, 0.4)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_inili"]
+size = Vector3(1, 1, 0.8)
+
+[node name="GateGuard" type="StaticBody3D" unique_id=869739613 node_paths=PackedStringArray("interaction_zone")]
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("1_5kpse")
+no_staff_interactions = Array[ExtResource("3_jsvvp")]([ExtResource("3_dew74"), ExtResource("4_7nfgp"), ExtResource("5_5kpse"), ExtResource("6_jsvvp")])
+staff_interactions = Array[ExtResource("3_jsvvp")]([ExtResource("7_jsvvp"), ExtResource("8_wluo0"), ExtResource("9_ewjie")])
+interaction_zone = NodePath("InteractionZone")
+
+[node name="Sprite3D" type="Sprite3D" parent="." unique_id=1825123489]
+texture = ExtResource("1_7nfgp")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1355899285]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.4901161e-08)
+shape = SubResource("BoxShape3D_oh642")
+
+[node name="InteractionZone" parent="." unique_id=145698856 instance=ExtResource("2_5kpse")]
+
+[node name="CollisionShape3D" parent="InteractionZone" index="0" unique_id=613528771]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.4)
+shape = SubResource("BoxShape3D_inili")
+
+[node name="Label3D" parent="InteractionZone/Sprite3D" parent_id_path=PackedInt32Array(145698856, 1567105713) index="0" unique_id=1805468338]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+
+[editable path="InteractionZone"]

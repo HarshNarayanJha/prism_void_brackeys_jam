@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="InteractionData" format=3 uid="uid://bhtxv4p0ifo38"]
+
+[ext_resource type="Script" uid="uid://c2bltmwyb40ol" path="res://scripts/resourses/interaction/interaction_data.gd" id="1_c8nes"]
+
+[resource]
+script = ExtResource("1_c8nes")
+text_dialog = "Unfortunately, our elder mage is no longer in a state to fight"
+metadata/_custom_type_script = "uid://c2bltmwyb40ol"

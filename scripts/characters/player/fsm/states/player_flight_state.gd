@@ -64,6 +64,9 @@ func enter() -> void:
 func update(_delta: float) -> State:
 	# print(ground_raycast.get_collider())
 
+	if not GameState.unlocked_flight:
+		return null
+
 	if ground_raycast.is_colliding():
 		ground_swirl.show()
 

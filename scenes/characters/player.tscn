@@ -9,6 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://bsfaw4jn13orm" path="res://scenes/objects/staff.tscn" id="5_jk2m4"]
 [ext_resource type="Resource" uid="uid://8dmhw23giaj0" path="res://resourses/characters/player/player_mana.tres" id="6_g66nw"]
 [ext_resource type="Script" uid="uid://c8p0kggmw4dqs" path="res://scripts/core/fsm/state_machine.gd" id="7_jk2m4"]
+[ext_resource type="Script" uid="uid://ckys5nj0twuep" path="res://scripts/components/interaction_controller.gd" id="7_rpnd8"]
 [ext_resource type="Script" uid="uid://d2nnwmflt1kcy" path="res://scripts/characters/player/fsm/states/player_idle_state.gd" id="8_xhtjm"]
 [ext_resource type="Script" uid="uid://cj00s63fvkg0n" path="res://scripts/characters/player/fsm/states/player_run_state.gd" id="9_k4v7y"]
 [ext_resource type="Script" uid="uid://o8nxg8qeti54" path="res://scripts/characters/player/fsm/states/player_fall_state.gd" id="10_xrqxk"]
@@ -20,6 +21,9 @@
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_76oj4"]
 radius = 0.69628906
 height = 3.1037598
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_rpnd8"]
+size = Vector3(2.3, 3.5, 1)
 
 [sub_resource type="Animation" id="Animation_g66nw"]
 length = 0.70833755
@@ -483,7 +487,7 @@ _data = {
 &"run": SubResource("Animation_jk2m4")
 }
 
-[node name="Player" type="CharacterBody3D" unique_id=74210434 node_paths=PackedStringArray("sprite", "animation_player", "input", "state_machine", "mana_controller", "staff_socket", "staff", "cam_target")]
+[node name="Player" type="CharacterBody3D" unique_id=74210434 node_paths=PackedStringArray("sprite", "animation_player", "input", "state_machine", "mana_controller", "staff_socket", "staff", "interaction_socket", "interaction_controller", "cam_target")]
 collision_layer = 4
 collision_mask = 778
 script = ExtResource("1_dyp2m")
@@ -495,6 +499,8 @@ mana_controller = NodePath("ManaController")
 player_data = ExtResource("2_7vyk4")
 staff_socket = NodePath("Sprite3D/StaffSocket")
 staff = NodePath("Sprite3D/StaffSocket/Staff")
+interaction_socket = NodePath("InteractionSocket")
+interaction_controller = NodePath("InteractionSocket/InteractionController")
 cam_target = NodePath("CamTarget")
 
 [node name="CamTarget" type="Marker3D" parent="." unique_id=1543930200]
@@ -524,6 +530,20 @@ shape = SubResource("CapsuleShape3D_76oj4")
 script = ExtResource("15_xrqxk")
 mana_data = ExtResource("6_g66nw")
 metadata/_custom_type_script = "uid://bif4oqqusk1lu"
+
+[node name="InteractionSocket" type="Node3D" parent="." unique_id=173591557]
+
+[node name="InteractionController" type="Area3D" parent="InteractionSocket" unique_id=1448029233 node_paths=PackedStringArray("input_handler")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 0)
+collision_layer = 4
+collision_mask = 128
+script = ExtResource("7_rpnd8")
+input_handler = NodePath("../../InputHandler")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="InteractionSocket/InteractionController" unique_id=252767340]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.05000007, 1.75, 0)
+shape = SubResource("BoxShape3D_rpnd8")
+debug_color = Color(0.85470873, 0.00069346785, 0.87425333, 0.7411765)
 
 [node name="StateMachine" type="Node" parent="." unique_id=500465215 node_paths=PackedStringArray("initial_state")]
 script = ExtResource("7_jk2m4")

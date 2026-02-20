@@ -12,6 +12,8 @@ func physics_update(delta: float) -> State:
 	elif not input.input_dir.is_zero_approx():
 		return run
 	elif input.cast_held:
+		if not GameState.unlocked_staff:
+			return null
 		return cast
 
 	return null

@@ -10,6 +10,9 @@ func enter() -> void:
 	play(animation_name, current_spell.charge_speed)
 
 func update(_delta: float) -> State:
+	if not GameState.unlocked_beam and weapon_controller.current_spell.attack_type == AttackData.AttackType.BEAM:
+		return null
+
 	if spell_completed:
 		return cooldown
 

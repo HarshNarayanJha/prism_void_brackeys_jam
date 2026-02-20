@@ -1,0 +1,9 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://dnucqr8eoccbq"]
+
+[ext_resource type="Texture2D" uid="uid://dqev3te4rfkxb" path="res://assets/art/models/objects/trees/TreesPack_color palette.png" id="1_4wrev"]
+
+[resource]
+resource_name = "atlas_asia_pack"
+cull_mode = 2
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("1_4wrev")

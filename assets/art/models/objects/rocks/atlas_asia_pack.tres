@@ -1,0 +1,8 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://d7o3tvthlp01"]
+
+[ext_resource type="Texture2D" uid="uid://c3wgwvy4g8ilg" path="res://assets/art/models/objects/rocks/RocksPack_color palette.png" id="1_xbc4f"]
+
+[resource]
+resource_name = "atlas_asia_pack"
+cull_mode = 2
+albedo_texture = ExtResource("1_xbc4f")

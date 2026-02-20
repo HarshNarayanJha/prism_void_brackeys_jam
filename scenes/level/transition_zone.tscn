@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://byj3jsbg8nbve"]
+
+[ext_resource type="Script" uid="uid://cwyhdnprcfkb8" path="res://scripts/components/level/transition_zone.gd" id="1_irfp5"]
+[ext_resource type="Resource" uid="uid://cgum0lc051ex4" path="res://resourses/anchors/player_anchor.tres" id="2_y4863"]
+
+[node name="TransitionZone" type="Area3D" unique_id=864105143]
+collision_layer = 512
+collision_mask = 4
+monitorable = false
+script = ExtResource("1_irfp5")
+player_anchor = ExtResource("2_y4863")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=258245031]
+debug_color = Color(0.5600001, 0.39999998, 1, 0.7058824)

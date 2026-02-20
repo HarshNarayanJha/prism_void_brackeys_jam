@@ -1,0 +1,115 @@
+[gd_scene format=3 uid="uid://mxyt1wibwdmc"]
+
+[ext_resource type="PackedScene" uid="uid://xne16b2vajc0" path="res://assets/art/models/world/asian_pack/models/door_left.gltf" id="1_uw3m6"]
+[ext_resource type="Script" uid="uid://bs0o0mwf4rge5" path="res://scripts/objects/door.gd" id="1_xm0wp"]
+[ext_resource type="PackedScene" uid="uid://b8jrpcqge2fs7" path="res://assets/art/models/world/asian_pack/models/door_right.gltf" id="2_xm0wp"]
+
+[sub_resource type="Animation" id="Animation_xm0wp"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("door_left2:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("door_right2:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_aji8h"]
+_data = {
+&"RESET": SubResource("Animation_xm0wp")
+}
+
+[sub_resource type="Animation" id="Animation_aji8h"]
+resource_name = "close"
+length = 1.5000042
+step = 0.041666668
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("door_left2:rotation")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.4583334),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, -2.0943952, 0), Vector3(0, 0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("door_right2:rotation")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1.4583334),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 2.0943952, 0), Vector3(0, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_uw3m6"]
+resource_name = "open"
+length = 2.0000043
+step = 0.041666668
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("door_left2:rotation")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.9583334),
+"transitions": PackedFloat32Array(-2, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, -2.0943952, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("door_right2:rotation")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1.9583334),
+"transitions": PackedFloat32Array(-2, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, 2.0943952, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_uw3m6"]
+_data = {
+&"close": SubResource("Animation_aji8h"),
+&"open": SubResource("Animation_uw3m6")
+}
+
+[node name="Door" type="Node3D" unique_id=1938187058 node_paths=PackedStringArray("anim_player")]
+script = ExtResource("1_xm0wp")
+anim_player = NodePath("AnimationPlayer")
+
+[node name="door_left2" parent="." unique_id=1637844618 instance=ExtResource("1_uw3m6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, 0)
+
+[node name="door_right2" parent="." unique_id=2003903771 instance=ExtResource("2_xm0wp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 0)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=767346966]
+libraries/ = SubResource("AnimationLibrary_aji8h")
+libraries/door = SubResource("AnimationLibrary_uw3m6")

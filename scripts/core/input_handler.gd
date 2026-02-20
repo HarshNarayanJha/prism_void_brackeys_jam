@@ -37,9 +37,11 @@ func update() -> void:
 	spell_flight_pressed = Input.is_action_just_pressed(&"spell_flight")
 
 func enable_inputs() -> void:
+	CLogger.d(TAG, "Enabling Inputs")
 	active = true
 
 func disable_inputs() -> void:
+	CLogger.d(TAG, "Disabling Inputs")
 	active = false
 
 	input_dir = Vector2.ZERO

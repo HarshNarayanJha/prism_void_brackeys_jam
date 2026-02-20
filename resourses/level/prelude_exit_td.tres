@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="TransitionData" format=3 uid="uid://ot6v0t7efatl"]
+
+[ext_resource type="Script" uid="uid://dpw7mcf6bdt18" path="res://scripts/resourses/level/transition_data.gd" id="1_yop72"]
+
+[resource]
+script = ExtResource("1_yop72")
+destination_scene = "uid://c0xbrb8b6u6e2"
+target_spawn = 2
+player_facing_right = false
+metadata/_custom_type_script = "uid://dpw7mcf6bdt18"

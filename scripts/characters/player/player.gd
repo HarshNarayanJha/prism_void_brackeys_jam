@@ -34,11 +34,13 @@ var direction := Vector2.RIGHT:
 			staff_socket.rotation_degrees = Vector3.ZERO
 			staff_socket.position.z = 0.01
 
-func _init() -> void:
-	pass
+var initial_direction := Vector2.ZERO
 
 func _ready() -> void:
 	state_machine.init(self)
+
+	if initial_direction != Vector2.ZERO:
+		direction = initial_direction
 
 func _process(_delta: float) -> void:
 	input.update()

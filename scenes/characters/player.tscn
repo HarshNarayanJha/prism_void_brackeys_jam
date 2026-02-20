@@ -513,7 +513,7 @@ hframes = 19
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.9, -0.01)
 
 [node name="Staff" parent="Sprite3D/StaffSocket" unique_id=841258857 node_paths=PackedStringArray("input_handler") instance=ExtResource("5_jk2m4")]
-transform = Transform3D(0.9034012, 0.4287372, 0.006978195, -0.4287459, 0.9029369, 0.029666277, 0.0064181597, -0.029792394, 0.9995366, 0.6449613, 1.2102749, 0.0053710947)
+transform = Transform3D(0.9034012, 0.42873716, 0.006978195, -0.4287459, 0.9029369, 0.029666277, 0.0064181597, -0.029792393, 0.9995366, 0.6449613, 1.2102749, 0.0053710947)
 input_handler = NodePath("../../../InputHandler")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=230698888]
@@ -527,7 +527,6 @@ metadata/_custom_type_script = "uid://bif4oqqusk1lu"
 
 [node name="StateMachine" type="Node" parent="." unique_id=500465215 node_paths=PackedStringArray("initial_state")]
 script = ExtResource("7_jk2m4")
-debug = true
 initial_state = NodePath("Idle")
 
 [node name="Idle" type="Node" parent="StateMachine" unique_id=429412208]

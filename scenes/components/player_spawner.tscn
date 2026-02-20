@@ -5,16 +5,14 @@
 [ext_resource type="Resource" uid="uid://cgum0lc051ex4" path="res://resourses/anchors/player_anchor.tres" id="3_f4cao"]
 [ext_resource type="Texture2D" uid="uid://rghrkoqrm2ig" path="res://addons/phantom_camera/icons/viewfinder/Select.svg" id="3_v6hjw"]
 
-[node name="PlayerSpawner" type="Node" unique_id=905120332 node_paths=PackedStringArray("spawn_position", "placeholder_sprite")]
+[node name="PlayerSpawner" type="Node" unique_id=905120332]
 script = ExtResource("1_orx7d")
 player_scene = ExtResource("2_v6hjw")
-spawn_position = NodePath("Marker3D")
-placeholder_sprite = NodePath("Marker3D/Sprite3D")
 player_anchor = ExtResource("3_f4cao")
 
 [node name="Marker3D" type="Marker3D" parent="." unique_id=2091184890]
 
-[node name="Sprite3D" type="Sprite3D" parent="Marker3D" unique_id=1167686741]
+[node name="MarkerPlaceholder" type="Sprite3D" parent="Marker3D" unique_id=1167686741]
 modulate = Color(1, 1, 1, 0.49019608)
 pixel_size = 0.05
 billboard = 1

@@ -13,6 +13,8 @@ extends Control
 @export var dialogue_box: Control
 @export var dialogue_label: Label
 
+@export var interaction_panel: Control
+
 func _ready() -> void:
 	mana_data.mana_changed.connect(_on_mana_changed)
 	mana_progress.max_value = mana_data.max_mana
@@ -23,8 +25,10 @@ func _ready() -> void:
 	health_progress.value = health_data.current_health
 
 	dialogue_box.hide()
+	interaction_panel.hide()
 
 	UiManager.dialogue_shown.connect(_on_dialogue_shown)
+	UiManager.set_interaction_panel.connect(_set_interaction_panel)
 
 	if not GameState.unlocked_staff:
 		mana_container.hide()
@@ -52,3 +56,9 @@ func _on_dialogue_shown(text: String) -> void:
 		dialogue_box.show()
 
 	dialogue_label.text = text
+
+func _set_interaction_panel(state: bool) -> void:
+	if state:
+		interaction_panel.show()
+	else:
+		interaction_panel.hide()

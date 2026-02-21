@@ -56,7 +56,23 @@ corner_radius_top_right = 8
 corner_radius_bottom_right = 8
 corner_radius_bottom_left = 8
 
-[node name="GameUI" type="Control" unique_id=140005011 node_paths=PackedStringArray("mana_progress", "mana_container", "health_progress", "dialogue_box", "dialogue_label")]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yvtb5"]
+bg_color = Color(1, 1, 1, 0.7372549)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_right = 18
+corner_radius_bottom_left = 18
+shadow_color = Color(0, 0, 0, 0.6431373)
+shadow_size = 4
+
+[sub_resource type="LabelSettings" id="LabelSettings_ru5ln"]
+font = ExtResource("3_bma8u")
+outline_size = 4
+outline_color = Color(0, 0, 0, 1)
+shadow_size = 4
+shadow_color = Color(0, 0, 0, 0.6313726)
+
+[node name="GameUI" type="Control" unique_id=140005011 node_paths=PackedStringArray("mana_progress", "mana_container", "health_progress", "dialogue_box", "dialogue_label", "interaction_panel")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -65,12 +81,13 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_gwk6t")
 mana_data = ExtResource("2_xjfbv")
-mana_progress = NodePath("MarginContainer/VBoxContainer/VBoxContainer/ManaHBox/ProgressBar")
-mana_container = NodePath("MarginContainer/VBoxContainer/VBoxContainer/ManaHBox")
+mana_progress = NodePath("MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer/ManaHBox/ProgressBar")
+mana_container = NodePath("MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer/ManaHBox")
 health_data = ExtResource("3_fct72")
-health_progress = NodePath("MarginContainer/VBoxContainer/VBoxContainer/HealthHBox/ProgressBar")
+health_progress = NodePath("MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer/HealthHBox/ProgressBar")
 dialogue_box = NodePath("MarginContainer/VBoxContainer/DialogHBox")
 dialogue_label = NodePath("MarginContainer/VBoxContainer/DialogHBox/PanelContainer/Label")
+interaction_panel = NodePath("MarginContainer/VBoxContainer/HBoxContainer/InteractionPanel")
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=768140996]
 layout_mode = 1
@@ -121,20 +138,23 @@ size_flags_stretch_ratio = 0.2
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=1296782645]
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=673985555]
 layout_mode = 2
 
-[node name="ManaHBox" type="HBoxContainer" parent="MarginContainer/VBoxContainer/VBoxContainer" unique_id=841096100]
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=1296782645]
 layout_mode = 2
 
-[node name="ManaLabel" type="Label" parent="MarginContainer/VBoxContainer/VBoxContainer/ManaHBox" unique_id=414473659]
+[node name="ManaHBox" type="HBoxContainer" parent="MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer" unique_id=841096100]
+layout_mode = 2
+
+[node name="ManaLabel" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer/ManaHBox" unique_id=414473659]
 layout_mode = 2
 size_flags_horizontal = 0
 text = "Mana:  "
 label_settings = SubResource("LabelSettings_xjfbv")
 uppercase = true
 
-[node name="ProgressBar" type="ProgressBar" parent="MarginContainer/VBoxContainer/VBoxContainer/ManaHBox" unique_id=76757151]
+[node name="ProgressBar" type="ProgressBar" parent="MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer/ManaHBox" unique_id=76757151]
 custom_minimum_size = Vector2(100, 16)
 layout_mode = 2
 size_flags_vertical = 8
@@ -144,17 +164,17 @@ theme_override_styles/fill = SubResource("StyleBoxFlat_fct72")
 value = 25.0
 show_percentage = false
 
-[node name="HealthHBox" type="HBoxContainer" parent="MarginContainer/VBoxContainer/VBoxContainer" unique_id=504873511]
+[node name="HealthHBox" type="HBoxContainer" parent="MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer" unique_id=504873511]
 layout_mode = 2
 
-[node name="HealthLabel" type="Label" parent="MarginContainer/VBoxContainer/VBoxContainer/HealthHBox" unique_id=188226251]
+[node name="HealthLabel" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer/HealthHBox" unique_id=188226251]
 layout_mode = 2
 size_flags_horizontal = 0
 text = "Health:"
 label_settings = SubResource("LabelSettings_xjfbv")
 uppercase = true
 
-[node name="ProgressBar" type="ProgressBar" parent="MarginContainer/VBoxContainer/VBoxContainer/HealthHBox" unique_id=1034505507]
+[node name="ProgressBar" type="ProgressBar" parent="MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer/HealthHBox" unique_id=1034505507]
 custom_minimum_size = Vector2(100, 16)
 layout_mode = 2
 size_flags_vertical = 8
@@ -163,3 +183,25 @@ theme_override_styles/background = SubResource("StyleBoxFlat_v1bdg")
 theme_override_styles/fill = SubResource("StyleBoxFlat_ru5ln")
 value = 25.0
 show_percentage = false
+
+[node name="Control" type="Control" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=1209152494]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="InteractionPanel" type="PanelContainer" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=1710024572]
+custom_minimum_size = Vector2(64, 18)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_styles/panel = SubResource("StyleBoxFlat_yvtb5")
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer/InteractionPanel" unique_id=1424205327]
+layout_mode = 2
+text = "Press E"
+label_settings = SubResource("LabelSettings_ru5ln")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Control2" type="Control" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=1202787318]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 2.0

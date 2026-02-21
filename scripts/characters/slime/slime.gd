@@ -24,9 +24,9 @@ var direction := Vector2.LEFT:
 		direction = value
 
 		if direction.x < 0:
-			sprite.flip_h = false
-		elif direction.x > 0:
 			sprite.flip_h = true
+		elif direction.x > 0:
+			sprite.flip_h = false
 
 
 func _ready() -> void:

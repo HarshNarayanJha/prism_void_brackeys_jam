@@ -16,6 +16,7 @@ extends Node3D
 @export var angle_limit_low: float = 10.0
 @export var angle_limit_high: float = 75.0
 @export var aim_speed: float = 4.0
+@export var cast_spell_sprite: AnimatedSprite3D
 
 @export_category("References")
 @export var player_anchor: PlayerAnchor
@@ -35,6 +36,8 @@ func _ready() -> void:
 		if thing == InteractionData.Unlockable.STAFF:
 			enable()
 	)
+
+	cast_spell_sprite.hide()
 
 func get_forward_vector() -> Vector3:
 	return self.global_basis.y
@@ -108,9 +111,11 @@ func get_mouse_world_target() -> Vector3:
 
 func enter_cast() -> void:
 	is_casting = true
+	cast_spell_sprite.show()
 
 func exit_cast() -> void:
 	is_casting = false
+	cast_spell_sprite.hide()
 
 func disable() -> void:
 	disabled = true

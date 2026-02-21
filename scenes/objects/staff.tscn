@@ -4,12 +4,217 @@
 [ext_resource type="Texture2D" uid="uid://b6at1ldbsba8n" path="res://assets/art/sprites/objects/Staff6.png" id="1_l2d8r"]
 [ext_resource type="Resource" uid="uid://cgum0lc051ex4" path="res://resourses/anchors/player_anchor.tres" id="2_uo2dy"]
 [ext_resource type="Script" uid="uid://bctti0ypedwtd" path="res://scripts/components/weapon_controller.gd" id="4_aj3bd"]
+[ext_resource type="Texture2D" uid="uid://bqt10nev1a4gi" path="res://assets/art/sprites/blue_doom_idle-Sheet.png" id="4_vslra"]
 [ext_resource type="Resource" uid="uid://c0jrga74chcek" path="res://resourses/weapons/mage_staff/mage_staff.tres" id="5_mux17"]
 [ext_resource type="Script" uid="uid://c8p0kggmw4dqs" path="res://scripts/core/fsm/state_machine.gd" id="6_lme6f"]
 [ext_resource type="Script" uid="uid://dykyapti38gbi" path="res://scripts/objects/weapons/staff/fsm/staff_default_state.gd" id="7_gfwwa"]
 [ext_resource type="Script" uid="uid://b8misupnu4cpk" path="res://scripts/objects/weapons/staff/fsm/staff_cast_state.gd" id="8_njpd5"]
 [ext_resource type="Script" uid="uid://cndapo0u40hbw" path="res://scripts/objects/weapons/staff/fsm/staff_spell_state.gd" id="9_vslra"]
 [ext_resource type="Script" uid="uid://bi54gssj7e5b8" path="res://scripts/objects/weapons/staff/fsm/staff_cooldown_state.gd" id="10_10kpx"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vslra"]
+atlas = ExtResource("4_vslra")
+region = Rect2(0, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_10kpx"]
+atlas = ExtResource("4_vslra")
+region = Rect2(512, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8tjkp"]
+atlas = ExtResource("4_vslra")
+region = Rect2(1024, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l07yv"]
+atlas = ExtResource("4_vslra")
+region = Rect2(1536, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k6cd4"]
+atlas = ExtResource("4_vslra")
+region = Rect2(2048, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c47xc"]
+atlas = ExtResource("4_vslra")
+region = Rect2(2560, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fpy7f"]
+atlas = ExtResource("4_vslra")
+region = Rect2(3072, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0hsde"]
+atlas = ExtResource("4_vslra")
+region = Rect2(3584, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jylva"]
+atlas = ExtResource("4_vslra")
+region = Rect2(4096, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2j8mx"]
+atlas = ExtResource("4_vslra")
+region = Rect2(4608, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_41m0p"]
+atlas = ExtResource("4_vslra")
+region = Rect2(5120, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cuorv"]
+atlas = ExtResource("4_vslra")
+region = Rect2(5632, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_psmn3"]
+atlas = ExtResource("4_vslra")
+region = Rect2(6144, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hxf0g"]
+atlas = ExtResource("4_vslra")
+region = Rect2(6656, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2gvia"]
+atlas = ExtResource("4_vslra")
+region = Rect2(7168, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_eu35h"]
+atlas = ExtResource("4_vslra")
+region = Rect2(7680, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1obs4"]
+atlas = ExtResource("4_vslra")
+region = Rect2(8192, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2hey7"]
+atlas = ExtResource("4_vslra")
+region = Rect2(8704, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_of67l"]
+atlas = ExtResource("4_vslra")
+region = Rect2(9216, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3hqt3"]
+atlas = ExtResource("4_vslra")
+region = Rect2(9728, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5pfjr"]
+atlas = ExtResource("4_vslra")
+region = Rect2(10240, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8tlta"]
+atlas = ExtResource("4_vslra")
+region = Rect2(10752, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ci4m1"]
+atlas = ExtResource("4_vslra")
+region = Rect2(11264, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_baxqf"]
+atlas = ExtResource("4_vslra")
+region = Rect2(11776, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_htvbt"]
+atlas = ExtResource("4_vslra")
+region = Rect2(12288, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lay2j"]
+atlas = ExtResource("4_vslra")
+region = Rect2(12800, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j6vl4"]
+atlas = ExtResource("4_vslra")
+region = Rect2(13312, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kfpl3"]
+atlas = ExtResource("4_vslra")
+region = Rect2(13824, 0, 512, 512)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_njpd5"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vslra")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_10kpx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8tjkp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l07yv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_k6cd4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_c47xc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fpy7f")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0hsde")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jylva")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2j8mx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_41m0p")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cuorv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_psmn3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hxf0g")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2gvia")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_eu35h")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1obs4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2hey7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_of67l")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3hqt3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5pfjr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8tlta")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ci4m1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_baxqf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_htvbt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lay2j")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_j6vl4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kfpl3")
+}],
+"loop": true,
+"name": &"default",
+"speed": 12.0
+}]
 
 [sub_resource type="Animation" id="Animation_mux17"]
 length = 0.001
@@ -335,7 +540,7 @@ _data = {
 &"spell": SubResource("Animation_uo2dy")
 }
 
-[node name="Staff" type="Node3D" unique_id=841258857 node_paths=PackedStringArray("animation_player", "sprite", "light", "state_machine", "weapon_controller", "projectile_spawn_point")]
+[node name="Staff" type="Node3D" unique_id=841258857 node_paths=PackedStringArray("animation_player", "sprite", "light", "state_machine", "weapon_controller", "projectile_spawn_point", "cast_spell_sprite")]
 script = ExtResource("1_48283")
 animation_player = NodePath("AnimationPlayer")
 sprite = NodePath("StaffSprite3D")
@@ -343,6 +548,7 @@ light = NodePath("OmniLight3D")
 state_machine = NodePath("StateMachine")
 weapon_controller = NodePath("WeaponController")
 projectile_spawn_point = NodePath("StaffSprite3D/ProjectileSpawn")
+cast_spell_sprite = NodePath("StaffSprite3D/SpellSprite3D")
 player_anchor = ExtResource("2_uo2dy")
 
 [node name="StaffSprite3D" type="Sprite3D" parent="." unique_id=606898185]
@@ -354,6 +560,15 @@ texture = ExtResource("1_l2d8r")
 
 [node name="ProjectileSpawn" type="Marker3D" parent="StaffSprite3D" unique_id=419869046]
 transform = Transform3D(1.0000005, 0, 0, 0, 1.000002, 0, 0, 0, 1.0000055, 0.04222324, 0.65507364, 0)
+
+[node name="SpellSprite3D" type="AnimatedSprite3D" parent="StaffSprite3D" unique_id=1098756578]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0.024243856, 1.3340678, 0)
+cast_shadow = 0
+alpha_cut = 2
+texture_filter = 0
+sprite_frames = SubResource("SpriteFrames_njpd5")
+autoplay = "default"
+frame_progress = 0.84601486
 
 [node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=1953716998]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2101811, 0)

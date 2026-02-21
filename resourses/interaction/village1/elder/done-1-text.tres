@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="InteractionData" format=3 uid="uid://dyu4bhull55ru"]
+
+[ext_resource type="Script" uid="uid://c2bltmwyb40ol" path="res://scripts/resourses/interaction/interaction_data.gd" id="1_w6yk5"]
+
+[resource]
+script = ExtResource("1_w6yk5")
+text_dialog = "Go ahead and win the fight..."
+metadata/_custom_type_script = "uid://c2bltmwyb40ol"

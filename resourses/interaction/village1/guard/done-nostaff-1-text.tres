@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="InteractionData" format=3 uid="uid://e78a7pgtrspi"]
+
+[ext_resource type="Script" uid="uid://c2bltmwyb40ol" path="res://scripts/resourses/interaction/interaction_data.gd" id="1_pipou"]
+
+[resource]
+script = ExtResource("1_pipou")
+text_dialog = "Get lost already!"
+metadata/_custom_type_script = "uid://c2bltmwyb40ol"

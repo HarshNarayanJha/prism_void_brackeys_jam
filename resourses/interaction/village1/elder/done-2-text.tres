@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="InteractionData" format=3 uid="uid://ceh6cggodthma"]
+
+[ext_resource type="Script" uid="uid://c2bltmwyb40ol" path="res://scripts/resourses/interaction/interaction_data.gd" id="1_cp7jp"]
+
+[resource]
+script = ExtResource("1_cp7jp")
+text_dialog = "We all have faith in you!"
+metadata/_custom_type_script = "uid://c2bltmwyb40ol"

@@ -11,6 +11,8 @@
 [ext_resource type="Resource" uid="uid://4dxamuisvi25" path="res://resourses/interaction/village1/guard/staff-1-text.tres" id="7_jsvvp"]
 [ext_resource type="Resource" uid="uid://cfeltc76xpqkm" path="res://resourses/interaction/village1/guard/staff-2-text.tres" id="8_wluo0"]
 [ext_resource type="Resource" uid="uid://bb0rsephrirl3" path="res://resourses/interaction/village1/guard/staff-3-event_door.tres" id="9_ewjie"]
+[ext_resource type="Resource" uid="uid://d1cg7oc4pu30l" path="res://resourses/interaction/village1/guard/done-staff-1-text.tres" id="11_ewjie"]
+[ext_resource type="Resource" uid="uid://e78a7pgtrspi" path="res://resourses/interaction/village1/guard/done-nostaff-1-text.tres" id="12_wluo0"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_oh642"]
 size = Vector3(1, 1, 0.4)
@@ -24,6 +26,8 @@ collision_mask = 0
 script = ExtResource("1_5kpse")
 no_staff_interactions = Array[ExtResource("3_jsvvp")]([ExtResource("3_dew74"), ExtResource("4_7nfgp"), ExtResource("5_5kpse"), ExtResource("6_jsvvp")])
 staff_interactions = Array[ExtResource("3_jsvvp")]([ExtResource("7_jsvvp"), ExtResource("8_wluo0"), ExtResource("9_ewjie")])
+no_staff_done_interactions = Array[ExtResource("3_jsvvp")]([ExtResource("12_wluo0")])
+staff_done_interactions = Array[ExtResource("3_jsvvp")]([ExtResource("11_ewjie")])
 interaction_zone = NodePath("InteractionZone")
 
 [node name="Sprite3D" type="Sprite3D" parent="." unique_id=1825123489]
@@ -38,8 +42,5 @@ shape = SubResource("BoxShape3D_oh642")
 [node name="CollisionShape3D" parent="InteractionZone" index="0" unique_id=613528771]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.4)
 shape = SubResource("BoxShape3D_inili")
-
-[node name="Label3D" parent="InteractionZone/Sprite3D" parent_id_path=PackedInt32Array(145698856, 1567105713) index="0" unique_id=1805468338]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 
 [editable path="InteractionZone"]

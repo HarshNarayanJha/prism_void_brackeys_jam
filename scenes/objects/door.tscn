@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://xne16b2vajc0" path="res://assets/art/models/world/asian_pack/models/door_left.gltf" id="1_uw3m6"]
 [ext_resource type="Script" uid="uid://bs0o0mwf4rge5" path="res://scripts/objects/door.gd" id="1_xm0wp"]
 [ext_resource type="PackedScene" uid="uid://b8jrpcqge2fs7" path="res://assets/art/models/world/asian_pack/models/door_right.gltf" id="2_xm0wp"]
+[ext_resource type="AudioStream" uid="uid://b7hf7n670tkgr" path="res://assets/music/sfx/doorOpen_2.ogg" id="4_aji8h"]
 
 [sub_resource type="Animation" id="Animation_xm0wp"]
 length = 0.001
@@ -93,6 +94,21 @@ tracks/1/keys = {
 "update": 0,
 "values": [Vector3(0, 0, 0), Vector3(0, 2.0943952, 0)]
 }
+tracks/2/type = "audio"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("AudioStreamPlayer3D")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"clips": [{
+"end_offset": 0.0,
+"start_offset": 0.0,
+"stream": ExtResource("4_aji8h")
+}],
+"times": PackedFloat32Array(0.25)
+}
+tracks/2/use_blend = true
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_uw3m6"]
 _data = {
@@ -113,3 +129,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 0)
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=767346966]
 libraries/ = SubResource("AnimationLibrary_aji8h")
 libraries/door = SubResource("AnimationLibrary_uw3m6")
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="." unique_id=207240172]
+bus = &"SFX"

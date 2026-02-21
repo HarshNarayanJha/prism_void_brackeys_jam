@@ -8,7 +8,10 @@
 [ext_resource type="Resource" uid="uid://rjcm0ynx6e1r" path="res://resourses/interaction/village1/elder/3-text.tres" id="6_qqnct"]
 [ext_resource type="Resource" uid="uid://t4hma1xb7pb3" path="res://resourses/interaction/village1/elder/4-text.tres" id="7_ue8c0"]
 [ext_resource type="Resource" uid="uid://d3efy7mgcduxw" path="res://resourses/interaction/village1/elder/5-event_unlock_staff.tres" id="8_ew2qx"]
-[ext_resource type="Resource" uid="uid://cm658tx63aw2r" path="res://resourses/interaction/village1/elder/6-text.tres" id="9_uquo0"]
+[ext_resource type="Resource" uid="uid://d4l5t5q74a5fv" path="res://resourses/interaction/village1/elder/6-jingle.tres" id="9_1ewgx"]
+[ext_resource type="Resource" uid="uid://cm658tx63aw2r" path="res://resourses/interaction/village1/elder/7-text.tres" id="9_uquo0"]
+[ext_resource type="Resource" uid="uid://dyu4bhull55ru" path="res://resourses/interaction/village1/elder/done-1-text.tres" id="11_te6ex"]
+[ext_resource type="Resource" uid="uid://ceh6cggodthma" path="res://resourses/interaction/village1/elder/done-2-text.tres" id="12_v1e67"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_oh642"]
 size = Vector3(1, 1, 0.4)
@@ -28,13 +31,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.4901161e-08)
 shape = SubResource("BoxShape3D_oh642")
 
 [node name="InteractionZone" parent="." unique_id=145698856 instance=ExtResource("2_qqnct")]
-interaction_datas = Array[ExtResource("3_ue8c0")]([ExtResource("4_afsj6"), ExtResource("5_wxevy"), ExtResource("6_qqnct"), ExtResource("7_ue8c0"), ExtResource("8_ew2qx"), ExtResource("9_uquo0")])
+interaction_datas = Array[ExtResource("3_ue8c0")]([ExtResource("4_afsj6"), ExtResource("5_wxevy"), ExtResource("6_qqnct"), ExtResource("7_ue8c0"), ExtResource("8_ew2qx"), ExtResource("9_1ewgx"), ExtResource("9_uquo0")])
+done_interaction_datas = Array[ExtResource("3_ue8c0")]([ExtResource("11_te6ex"), ExtResource("12_v1e67")])
 
 [node name="CollisionShape3D" parent="InteractionZone" index="0" unique_id=613528771]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.4)
 shape = SubResource("BoxShape3D_inili")
-
-[node name="Label3D" parent="InteractionZone/Sprite3D" parent_id_path=PackedInt32Array(145698856, 1567105713) index="0" unique_id=1805468338]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 
 [editable path="InteractionZone"]

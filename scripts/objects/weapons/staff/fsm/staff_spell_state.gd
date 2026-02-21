@@ -71,6 +71,7 @@ func do_projectile(attack_data: AttackData, spawn_position: Vector3):
 		spawned.look_at(target_pos, Vector3.UP)
 
 	spawned.shoot(-spawned.global_transform.basis.z, attack_data.projectile_speed, attack_data.projectile_lifetime)
+	staff.projectile_sfx.play()
 
 func do_beam(attack_data: AttackData, spawn_position: Vector3):
 	if not attack_data.beam_spell_scene:
@@ -82,3 +83,4 @@ func do_beam(attack_data: AttackData, spawn_position: Vector3):
 	spanwed.global_position = spawn_position
 
 	spanwed.shoot(staff.get_forward_vector(), attack_data.beam_duration, attack_data.beam_width, attack_data.beam_range)
+	staff.beam_sfx.play()

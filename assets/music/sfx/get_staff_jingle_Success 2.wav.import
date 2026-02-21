@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://rqoy3krnjye8"
+path="res://.godot/imported/get_staff_jingle_Success 2.wav-4af7b39e43bbb1fd3ff7e7318eb491fc.sample"
+
+[deps]
+
+source_file="res://assets/music/sfx/get_staff_jingle_Success 2.wav"
+dest_files=["res://.godot/imported/get_staff_jingle_Success 2.wav-4af7b39e43bbb1fd3ff7e7318eb491fc.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

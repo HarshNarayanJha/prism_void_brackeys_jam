@@ -15,12 +15,17 @@ run/main_scene="uid://c0xbrb8b6u6e2"
 config/features=PackedStringArray("4.6", "Forward Plus")
 config/icon="res://icon.svg"
 
+[audio]
+
+buses/default_bus_layout="uid://b1vq6wcyxh3gv"
+
 [autoload]
 
 PhantomCameraManager="*uid://duq6jhf6unyis"
 SceneManager="*uid://ipsgbk3ytkkf"
 GameState="*uid://eula620gxbbl"
 UiManager="*uid://d1ranoy8tyykp"
+AudioManager="*uid://c4euoo83xem4q"
 
 [debug_draw_3d]
 

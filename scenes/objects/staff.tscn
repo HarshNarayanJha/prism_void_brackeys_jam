@@ -5,6 +5,7 @@
 [ext_resource type="Resource" uid="uid://cgum0lc051ex4" path="res://resourses/anchors/player_anchor.tres" id="2_uo2dy"]
 [ext_resource type="Script" uid="uid://bctti0ypedwtd" path="res://scripts/components/weapon_controller.gd" id="4_aj3bd"]
 [ext_resource type="Texture2D" uid="uid://bqt10nev1a4gi" path="res://assets/art/sprites/blue_doom_idle-Sheet.png" id="4_vslra"]
+[ext_resource type="AudioStream" uid="uid://d7o80i80cwtq" path="res://assets/music/sfx/fire_proj_Check 2.wav" id="5_10kpx"]
 [ext_resource type="Resource" uid="uid://c0jrga74chcek" path="res://resourses/weapons/mage_staff/mage_staff.tres" id="5_mux17"]
 [ext_resource type="Script" uid="uid://c8p0kggmw4dqs" path="res://scripts/core/fsm/state_machine.gd" id="6_lme6f"]
 [ext_resource type="Script" uid="uid://dykyapti38gbi" path="res://scripts/objects/weapons/staff/fsm/staff_default_state.gd" id="7_gfwwa"]
@@ -540,7 +541,7 @@ _data = {
 &"spell": SubResource("Animation_uo2dy")
 }
 
-[node name="Staff" type="Node3D" unique_id=841258857 node_paths=PackedStringArray("animation_player", "sprite", "light", "state_machine", "weapon_controller", "projectile_spawn_point", "cast_spell_sprite")]
+[node name="Staff" type="Node3D" unique_id=841258857 node_paths=PackedStringArray("animation_player", "sprite", "light", "state_machine", "weapon_controller", "projectile_spawn_point", "projectile_sfx", "beam_sfx", "cast_spell_sprite")]
 script = ExtResource("1_48283")
 animation_player = NodePath("AnimationPlayer")
 sprite = NodePath("StaffSprite3D")
@@ -548,6 +549,8 @@ light = NodePath("OmniLight3D")
 state_machine = NodePath("StateMachine")
 weapon_controller = NodePath("WeaponController")
 projectile_spawn_point = NodePath("StaffSprite3D/ProjectileSpawn")
+projectile_sfx = NodePath("AudioStreamPlayer3DProj")
+beam_sfx = NodePath("AudioStreamPlayer3DBeam")
 cast_spell_sprite = NodePath("StaffSprite3D/SpellSprite3D")
 player_anchor = ExtResource("2_uo2dy")
 
@@ -569,7 +572,7 @@ alpha_cut = 2
 texture_filter = 0
 sprite_frames = SubResource("SpriteFrames_njpd5")
 autoplay = "default"
-frame_progress = 0.775578
+frame_progress = 0.35856476
 
 [node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=1953716998]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2101811, 0)
@@ -607,3 +610,11 @@ cooldown_timer = NodePath("Timer")
 
 [node name="Timer" type="Timer" parent="StateMachine/Cooldown" unique_id=393636478]
 one_shot = true
+
+[node name="AudioStreamPlayer3DProj" type="AudioStreamPlayer3D" parent="." unique_id=997037296]
+stream = ExtResource("5_10kpx")
+bus = &"SFX"
+
+[node name="AudioStreamPlayer3DBeam" type="AudioStreamPlayer3D" parent="." unique_id=699150499]
+stream = ExtResource("5_10kpx")
+bus = &"SFX"

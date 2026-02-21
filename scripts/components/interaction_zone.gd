@@ -16,11 +16,14 @@ func _ready() -> void:
 	UiManager.hide_dialogue_box()
 
 func interact() -> void:
+	if has_been_triggered:
+		return
+
 	player_anchor.current.input.disable_inputs()
 
-	if has_been_triggered:
-		await _interact_done()
-	else:
+	if not has_been_triggered:
+		# _interact_done()
+	# else:
 		for idata in interaction_datas:
 			match idata.interaction_type:
 				InteractionData.InteractionType.TEXT:
@@ -43,11 +46,17 @@ func interact() -> void:
 
 					door.open_door()
 
+				InteractionData.InteractionType.JINGLE:
+					print("JINGLE")
+					print(idata.jingle_sfx)
+
+					AudioManager.play_sfx(idata.jingle_sfx)
+
 		has_been_triggered = true
 
-	player_anchor.current.input.enable_inputs()
-	interact_finished.emit()
-	UiManager.hide_dialogue_box()
+		player_anchor.current.input.enable_inputs()
+		interact_finished.emit()
+		UiManager.hide_dialogue_box()
 
 
 func _interact_done() -> void:
@@ -70,3 +79,13 @@ func _interact_done() -> void:
 
 			InteractionData.InteractionType.OPEN_DOOR:
 				print("OPEN DOOR")
+
+			InteractionData.InteractionType.JINGLE:
+				print("JINGLE")
+				print(done_idata.jingle_sfx)
+
+				AudioManager.play_sfx(done_idata.jingle_sfx)
+
+	player_anchor.current.input.enable_inputs()
+	interact_finished.emit()
+	UiManager.hide_dialogue_box()

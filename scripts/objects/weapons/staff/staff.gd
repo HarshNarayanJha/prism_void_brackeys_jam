@@ -12,6 +12,9 @@ extends Node3D
 
 @export var projectile_spawn_point: Marker3D
 
+@export var projectile_sfx: AudioStreamPlayer3D
+@export var beam_sfx: AudioStreamPlayer3D
+
 @export_category("Casting")
 @export var angle_limit_low: float = 10.0
 @export var angle_limit_high: float = 75.0

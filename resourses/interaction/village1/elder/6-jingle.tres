@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="InteractionData" format=3 uid="uid://d4l5t5q74a5fv"]
+
+[ext_resource type="AudioStream" uid="uid://rqoy3krnjye8" path="res://assets/music/sfx/get_staff_jingle_Success 2.wav" id="1_ahm6l"]
+[ext_resource type="Script" uid="uid://c2bltmwyb40ol" path="res://scripts/resourses/interaction/interaction_data.gd" id="1_h0gxo"]
+
+[resource]
+script = ExtResource("1_h0gxo")
+interaction_type = 3
+jingle_sfx = ExtResource("1_ahm6l")
+metadata/_custom_type_script = "uid://c2bltmwyb40ol"

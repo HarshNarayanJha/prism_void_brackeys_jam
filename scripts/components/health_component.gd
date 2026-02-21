@@ -4,7 +4,8 @@ extends Node
 @export var health_data: HealthData
 
 func _ready() -> void:
-	health_data = health_data.duplicate()
+	if not health_data.keep_single:
+		health_data = health_data.duplicate()
 	health_data.init()
 
 func take_damage(amount: int) -> void:

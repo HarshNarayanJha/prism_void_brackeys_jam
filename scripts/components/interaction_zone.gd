@@ -6,7 +6,6 @@ extends Area3D
 
 @export var player_anchor: PlayerAnchor
 
-@export var text_label: Label3D
 @export var door: Door
 
 var has_been_triggered: bool = false
@@ -14,8 +13,7 @@ var has_been_triggered: bool = false
 signal interact_finished
 
 func _ready() -> void:
-	text_label.text = ""
-	text_label.hide()
+	UiManager.hide_dialogue_box()
 
 func interact() -> void:
 	player_anchor.current.input.disable_inputs()
@@ -30,8 +28,7 @@ func interact() -> void:
 					print(idata.text_dialog)
 					print()
 
-					text_label.text = idata.text_dialog
-					text_label.show()
+					UiManager.show_dialogue(idata.text_dialog)
 
 					print("Waiting for player to press action key...")
 					await player_anchor.current.input.interact_just_pressed_signal
@@ -50,7 +47,7 @@ func interact() -> void:
 
 	player_anchor.current.input.enable_inputs()
 	interact_finished.emit()
-	text_label.hide()
+	UiManager.hide_dialogue_box()
 
 
 func _interact_done() -> void:
@@ -61,8 +58,7 @@ func _interact_done() -> void:
 				print(done_idata.text_dialog)
 				print()
 
-				text_label.text = done_idata.text_dialog
-				text_label.show()
+				UiManager.show_dialogue(done_idata.text_dialog)
 
 				print("Waiting for player to press action key...")
 				await player_anchor.current.input.interact_just_pressed_signal

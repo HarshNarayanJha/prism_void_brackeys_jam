@@ -5,5 +5,6 @@
 [resource]
 script = ExtResource("1_hi46h")
 name = "Slime"
+keep_single = false
 max_health = 10
 metadata/_custom_type_script = "uid://cquyiudu2lsfe"

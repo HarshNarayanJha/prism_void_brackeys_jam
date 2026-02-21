@@ -2,6 +2,7 @@ class_name HealthData
 extends Resource
 
 @export var name: String
+@export var keep_single := true
 @export var max_health: int = 100
 var current_health: int
 
@@ -10,6 +11,7 @@ signal died
 
 func init() -> void:
 	current_health = max_health
+	health_changed.emit(current_health, max_health)
 
 func take_damage(amount: int) -> void:
 	if current_health <= 0:

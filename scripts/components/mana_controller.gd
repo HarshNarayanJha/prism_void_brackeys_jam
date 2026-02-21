@@ -6,7 +6,9 @@ extends Node
 var can_regen: bool = true
 
 func _ready() -> void:
-	mana_data.init()
+	if GameState.is_new_run:
+		mana_data.init()
+		GameState.is_new_run = false
 
 func _process(delta: float) -> void:
 	if can_regen:

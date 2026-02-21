@@ -1,0 +1,275 @@
+[gd_scene format=3 uid="uid://d4kbybpylix1m"]
+
+[ext_resource type="Script" uid="uid://bs1wsn5k85d1d" path="res://scripts/characters/slime/slime.gd" id="1_dm4hg"]
+[ext_resource type="Resource" uid="uid://bbolcv6hy3yrx" path="res://resourses/characters/slime_data.tres" id="2_2u7ff"]
+[ext_resource type="Texture2D" uid="uid://bwawcss0y5lkx" path="res://assets/art/sprites/enemies/slime-Sheet.png" id="2_v1yb0"]
+[ext_resource type="Resource" uid="uid://cgum0lc051ex4" path="res://resourses/anchors/player_anchor.tres" id="3_0pqva"]
+[ext_resource type="Script" uid="uid://c8p0kggmw4dqs" path="res://scripts/core/fsm/state_machine.gd" id="3_boxg1"]
+[ext_resource type="PackedScene" uid="uid://bmuc1vixvgyie" path="res://scenes/components/hitbox.tscn" id="4_gh1sf"]
+[ext_resource type="Script" uid="uid://cckkr5ikbwwkn" path="res://scripts/characters/slime/fsm/states/slime_idle_state.gd" id="4_u04vo"]
+[ext_resource type="PackedScene" uid="uid://cesjgarthn4ku" path="res://scenes/components/hurtbox.tscn" id="5_72r5k"]
+[ext_resource type="Script" uid="uid://bgcp3yvwsiclj" path="res://scripts/characters/slime/fsm/states/slime_fall_state.gd" id="5_ss67y"]
+[ext_resource type="Script" uid="uid://b7okl4yj6yb20" path="res://scripts/characters/slime/fsm/states/slime_chase_state.gd" id="6_0o58u"]
+[ext_resource type="Script" uid="uid://0bb4g8xvepyf" path="res://scripts/components/health_component.gd" id="6_5r2xf"]
+[ext_resource type="Script" uid="uid://bh1d7yw46uel7" path="res://scripts/characters/slime/fsm/states/slime_wander_state.gd" id="6_mudnh"]
+[ext_resource type="Script" uid="uid://bvx3efufaedea" path="res://scripts/characters/slime/fsm/states/slime_die_state.gd" id="6_qs2n0"]
+[ext_resource type="Script" uid="uid://cr33b5gq7fjej" path="res://scripts/characters/slime/fsm/states/slime_attack_state.gd" id="7_5uqdy"]
+[ext_resource type="Resource" uid="uid://dskbs7dif20um" path="res://resourses/characters/slime_health.tres" id="7_f237t"]
+[ext_resource type="Script" uid="uid://bp7vukfg7ysqg" path="res://scripts/characters/slime/fsm/states/slime_hurt_state.gd" id="8_40hkw"]
+[ext_resource type="PackedScene" uid="uid://bvjp2bbg2bnac" path="res://scenes/components/player_detection_zone.tscn" id="17_xlu1m"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_v1yb0"]
+height = 1.5
+radius = 1.0
+
+[sub_resource type="Animation" id="Animation_72r5k"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite3D:frame_coords")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [Vector2i(0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_5r2xf"]
+_data = {
+&"RESET": SubResource("Animation_72r5k")
+}
+
+[sub_resource type="Animation" id="Animation_boxg1"]
+resource_name = "attack"
+length = 0.5000042
+step = 0.041666668
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite3D:frame_coords")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.10416668, 0.20833336, 0.3125, 0.4166667),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [Vector2i(0, 1), Vector2i(1, 1), Vector2i(2, 1), Vector2i(3, 1), Vector2i(4, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_qtvfo"]
+resource_name = "chase"
+length = 0.25000417
+loop_mode = 1
+step = 0.041666668
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite3D:frame_coords")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.0625, 0.125, 0.1875),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [Vector2i(4, 0), Vector2i(5, 0), Vector2i(6, 0), Vector2i(7, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_f237t"]
+resource_name = "die"
+length = 0.5000042
+step = 0.041666668
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite3D:frame_coords")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.083333336, 0.16666667, 0.25, 0.33333334, 0.4166667),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Vector2i(0, 2), Vector2i(1, 2), Vector2i(2, 2), Vector2i(3, 2), Vector2i(4, 2), Vector2i(5, 2)]
+}
+
+[sub_resource type="Animation" id="Animation_xlu1m"]
+resource_name = "fall"
+length = 0.25000417
+loop_mode = 1
+step = 0.041666668
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite3D:frame_coords")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.0625, 0.125, 0.1875),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [Vector2i(0, 0), Vector2i(1, 0), Vector2i(2, 0), Vector2i(3, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_gh1sf"]
+resource_name = "hurt"
+length = 0.25000417
+step = 0.041666668
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite3D:frame_coords")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.083333336, 0.16666667),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [Vector2i(5, 1), Vector2i(6, 1), Vector2i(7, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_v1yb0"]
+length = 0.5000042
+loop_mode = 1
+step = 0.041666668
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite3D:frame_coords")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.125, 0.25, 0.375),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [Vector2i(0, 0), Vector2i(1, 0), Vector2i(2, 0), Vector2i(3, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_5r2xf"]
+length = 0.5000042
+loop_mode = 1
+step = 0.041666668
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite3D:frame_coords")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.125, 0.25, 0.375),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [Vector2i(4, 0), Vector2i(5, 0), Vector2i(6, 0), Vector2i(7, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_v1yb0"]
+_data = {
+&"attack": SubResource("Animation_boxg1"),
+&"chase": SubResource("Animation_qtvfo"),
+&"die": SubResource("Animation_f237t"),
+&"fall": SubResource("Animation_xlu1m"),
+&"hurt": SubResource("Animation_gh1sf"),
+&"idle": SubResource("Animation_v1yb0"),
+&"wander": SubResource("Animation_5r2xf")
+}
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_72r5k"]
+size = Vector3(3, 1.5, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_f237t"]
+size = Vector3(3.4, 1.5, 1.4)
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_xlu1m"]
+radius = 10.0
+
+[node name="Slime" type="CharacterBody3D" unique_id=832058994 node_paths=PackedStringArray("sprite", "animation_player", "collision_shape", "state_machine", "health_component", "detection_zone", "hurtbox", "hitbox")]
+collision_layer = 8
+collision_mask = 262
+script = ExtResource("1_dm4hg")
+sprite = NodePath("Sprite3D")
+animation_player = NodePath("AnimationPlayer")
+collision_shape = NodePath("CollisionShape3D")
+state_machine = NodePath("StateMachine")
+health_component = NodePath("HealthComponent")
+detection_zone = NodePath("PlayerDetectionZone")
+enemy_data = ExtResource("2_2u7ff")
+player_anchor = ExtResource("3_0pqva")
+hurtbox = NodePath("Hurtbox")
+hitbox = NodePath("Hitbox")
+
+[node name="Sprite3D" type="Sprite3D" parent="." unique_id=1880110616]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+pixel_size = 0.1
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("2_v1yb0")
+hframes = 8
+vframes = 3
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=188272509]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
+shape = SubResource("CylinderShape3D_v1yb0")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=2097435701]
+libraries/ = SubResource("AnimationLibrary_5r2xf")
+libraries/slime = SubResource("AnimationLibrary_v1yb0")
+autoplay = &"slime/idle"
+
+[node name="StateMachine" type="Node" parent="." unique_id=167597521 node_paths=PackedStringArray("initial_state")]
+script = ExtResource("3_boxg1")
+debug = true
+initial_state = NodePath("Idle")
+metadata/_custom_type_script = "uid://c8p0kggmw4dqs"
+
+[node name="Idle" type="Node" parent="StateMachine" unique_id=1887513541]
+script = ExtResource("4_u04vo")
+
+[node name="Fall" type="Node" parent="StateMachine" unique_id=1382534265]
+script = ExtResource("5_ss67y")
+
+[node name="Wander" type="Node" parent="StateMachine" unique_id=442027948]
+script = ExtResource("6_mudnh")
+
+[node name="Chase" type="Node" parent="StateMachine" unique_id=1180206629]
+script = ExtResource("6_0o58u")
+
+[node name="Attack" type="Node" parent="StateMachine" unique_id=524704171 node_paths=PackedStringArray("hitbox")]
+script = ExtResource("7_5uqdy")
+hitbox = NodePath("../../Hitbox")
+
+[node name="Hurt" type="Node" parent="StateMachine" unique_id=660602509]
+script = ExtResource("8_40hkw")
+
+[node name="Die" type="Node" parent="StateMachine" unique_id=480372300]
+script = ExtResource("6_qs2n0")
+
+[node name="Hitbox" parent="." unique_id=1090812980 instance=ExtResource("4_gh1sf")]
+collision_mask = 4096
+
+[node name="CollisionShape3D" parent="Hitbox" index="0" unique_id=112232672]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
+shape = SubResource("BoxShape3D_72r5k")
+
+[node name="Hurtbox" parent="." unique_id=198290476 node_paths=PackedStringArray("health_component") instance=ExtResource("5_72r5k")]
+collision_layer = 8192
+health_component = NodePath("../HealthComponent")
+
+[node name="CollisionShape3D" parent="Hurtbox" index="0" unique_id=1738415843]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 5.9604645e-08)
+shape = SubResource("BoxShape3D_f237t")
+
+[node name="HealthComponent" type="Node" parent="." unique_id=1329292201]
+script = ExtResource("6_5r2xf")
+health_data = ExtResource("7_f237t")
+metadata/_custom_type_script = "uid://0bb4g8xvepyf"
+
+[node name="PlayerDetectionZone" parent="." unique_id=1599872268 instance=ExtResource("17_xlu1m")]
+
+[node name="CollisionShape3D" parent="PlayerDetectionZone" index="0" unique_id=1827914376]
+shape = SubResource("SphereShape3D_xlu1m")
+
+[editable path="Hitbox"]
+[editable path="Hurtbox"]
+[editable path="PlayerDetectionZone"]

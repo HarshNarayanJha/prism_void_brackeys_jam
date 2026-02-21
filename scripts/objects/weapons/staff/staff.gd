@@ -84,11 +84,31 @@ func aim_staff(delta: float) -> void:
 
 	self.rotation.z = lerp_angle(self.rotation.z, adjusted_angle, aim_speed * delta)
 
-## Stub method, does nothing
+func get_mouse_world_target() -> Vector3:
+	var camera = get_viewport().get_camera_3d()
+	var mouse_pos = get_viewport().get_mouse_position()
+
+	var ray_origin = camera.project_ray_origin(mouse_pos)
+	var ray_normal = camera.project_ray_normal(mouse_pos)
+	var ray_end = ray_origin + (ray_normal * 1000.0)
+
+	var space_state = camera.get_world_3d().direct_space_state
+	var query = PhysicsRayQueryParameters3D.create(ray_origin, ray_end)
+
+	query.exclude = [player_anchor.current.get_rid()]
+
+	query.collision_mask = 2 + 4 + 9 # world + enemy + terrain
+
+	var result = space_state.intersect_ray(query)
+
+	if result:
+		return result.position
+	else:
+		return ray_end
+
 func enter_cast() -> void:
 	is_casting = true
 
-## Stub method, does nothing
 func exit_cast() -> void:
 	is_casting = false
 

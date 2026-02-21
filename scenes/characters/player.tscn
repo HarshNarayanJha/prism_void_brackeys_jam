@@ -17,6 +17,9 @@
 [ext_resource type="Texture2D" uid="uid://dlylhs0e246l3" path="res://icon.svg" id="11_k4v7y"]
 [ext_resource type="Script" uid="uid://eo21ddqfc131" path="res://scripts/characters/player/fsm/states/player_flight_state.gd" id="12_xhtjm"]
 [ext_resource type="Script" uid="uid://bif4oqqusk1lu" path="res://scripts/components/mana_controller.gd" id="15_xrqxk"]
+[ext_resource type="PackedScene" uid="uid://cesjgarthn4ku" path="res://scenes/components/hurtbox.tscn" id="18_d6tgn"]
+[ext_resource type="Script" uid="uid://0bb4g8xvepyf" path="res://scripts/components/health_component.gd" id="19_3wg1y"]
+[ext_resource type="Resource" uid="uid://psbd6gc8we0" path="res://resourses/characters/player/player_health.tres" id="20_kmyvj"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_76oj4"]
 radius = 0.69628906
@@ -487,7 +490,10 @@ _data = {
 &"run": SubResource("Animation_jk2m4")
 }
 
-[node name="Player" type="CharacterBody3D" unique_id=74210434 node_paths=PackedStringArray("sprite", "animation_player", "input", "state_machine", "mana_controller", "staff_socket", "staff", "interaction_socket", "interaction_controller", "cam_target")]
+[sub_resource type="BoxShape3D" id="BoxShape3D_kmyvj"]
+size = Vector3(1.9, 3.2, 1)
+
+[node name="Player" type="CharacterBody3D" unique_id=74210434 node_paths=PackedStringArray("sprite", "animation_player", "input", "state_machine", "mana_controller", "staff_socket", "staff", "interaction_socket", "interaction_controller", "hurtbox", "cam_target")]
 collision_layer = 4
 collision_mask = 778
 script = ExtResource("1_dyp2m")
@@ -501,6 +507,7 @@ staff_socket = NodePath("Sprite3D/StaffSocket")
 staff = NodePath("Sprite3D/StaffSocket/Staff")
 interaction_socket = NodePath("InteractionSocket")
 interaction_controller = NodePath("InteractionSocket/InteractionController")
+hurtbox = NodePath("Hurtbox")
 cam_target = NodePath("CamTarget")
 
 [node name="CamTarget" type="Marker3D" parent="." unique_id=1543930200]
@@ -581,3 +588,18 @@ script = ExtResource("5_atpat")
 libraries/ = SubResource("AnimationLibrary_rpnd8")
 libraries/player = SubResource("AnimationLibrary_2l4js")
 autoplay = &"player/idle"
+
+[node name="Hurtbox" parent="." unique_id=198290476 node_paths=PackedStringArray("health_component") instance=ExtResource("18_d6tgn")]
+collision_layer = 4096
+health_component = NodePath("../HealthComponent")
+
+[node name="CollisionShape3D" parent="Hurtbox" index="0" unique_id=1738415843]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.15, 1.6, 0)
+shape = SubResource("BoxShape3D_kmyvj")
+
+[node name="HealthComponent" type="Node" parent="." unique_id=292001230]
+script = ExtResource("19_3wg1y")
+health_data = ExtResource("20_kmyvj")
+metadata/_custom_type_script = "uid://0bb4g8xvepyf"
+
+[editable path="Hurtbox"]

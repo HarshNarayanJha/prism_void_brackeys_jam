@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="HealthData" format=3 uid="uid://dskbs7dif20um"]
+
+[ext_resource type="Script" uid="uid://cquyiudu2lsfe" path="res://scripts/resourses/health_data.gd" id="1_hi46h"]
+
+[resource]
+script = ExtResource("1_hi46h")
+name = "Slime"
+max_health = 10
+metadata/_custom_type_script = "uid://cquyiudu2lsfe"

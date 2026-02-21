@@ -38,7 +38,7 @@ extends Resource
 @export var FALL_SPEED_MULTIPLIER := 0.7
 
 ## Maximum Cast Speed
-@export var CAST_SPEED_MULTIPLER := 0.2
+@export var CAST_SPEED_MULTIPLER := 0.6
 
 ## Maximum Flight Speed
 @export var FLIGHT_SPEED_MULTIPLIER := 2.4

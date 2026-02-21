@@ -1,13 +1,27 @@
 [gd_scene format=3 uid="uid://dyyjdgegoank8"]
 
 [ext_resource type="Script" uid="uid://ccdquuh5f503f" path="res://scripts/objects/projectile.gd" id="1_2xy74"]
+[ext_resource type="PackedScene" uid="uid://bmuc1vixvgyie" path="res://scenes/components/hitbox.tscn" id="2_m72dh"]
 
 [sub_resource type="SphereMesh" id="SphereMesh_m72dh"]
 radius = 1.0
 height = 2.0
 
-[node name="Projectile" type="Node3D" unique_id=1801746862]
+[sub_resource type="SphereShape3D" id="SphereShape3D_m72dh"]
+radius = 1.1529992
+
+[node name="Projectile" type="Node3D" unique_id=1801746862 node_paths=PackedStringArray("hitbox")]
 script = ExtResource("1_2xy74")
+hitbox = NodePath("Hitbox")
+target_hurtbox = 8192
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=208070247]
 mesh = SubResource("SphereMesh_m72dh")
+
+[node name="Hitbox" parent="." unique_id=1090812980 instance=ExtResource("2_m72dh")]
+disable_on_hit = true
+
+[node name="CollisionShape3D" parent="Hitbox" index="0" unique_id=112232672]
+shape = SubResource("SphereShape3D_m72dh")
+
+[editable path="Hitbox"]

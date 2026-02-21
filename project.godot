@@ -131,7 +131,8 @@ action={
 3d_physics/layer_9="terrain"
 3d_physics/layer_10="sensor"
 3d_physics/layer_12="hitbox"
-3d_physics/layer_13="hurtbox"
+3d_physics/layer_13="player_hurtbox"
+3d_physics/layer_14="enemy_hurtbox"
 
 [physics]
 

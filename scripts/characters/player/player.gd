@@ -17,6 +17,8 @@ extends CharacterBody3D
 @export var interaction_socket: Node3D
 @export var interaction_controller: InteractionController
 
+@export var hurtbox: Hurtbox
+
 @export var cam_target: Marker3D
 
 var main_camera: PhantomCamera3D	# set by the spawn_manager
@@ -39,13 +41,10 @@ var direction := Vector2.RIGHT:
 			interaction_socket.rotation_degrees = Vector3.ZERO
 			staff_socket.position.z = 0.01
 
-var initial_direction := Vector2.ZERO
 
 func _ready() -> void:
 	state_machine.init(self)
-
-	if initial_direction != Vector2.ZERO:
-		direction = initial_direction
+	hurtbox.set_active(true)
 
 func _process(_delta: float) -> void:
 	input.update()

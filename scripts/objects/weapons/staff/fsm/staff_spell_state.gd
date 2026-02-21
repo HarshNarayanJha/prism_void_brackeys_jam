@@ -59,12 +59,18 @@ func do_projectile(attack_data: AttackData, spawn_position: Vector3):
 	if not attack_data.projectile_spell_scene:
 		assert(false, "No spell scene set for projectile spell")
 
-	var spanwed: Projectile = attack_data.projectile_spell_scene.instantiate()
+	var spawned: Projectile = attack_data.projectile_spell_scene.instantiate()
 
-	get_tree().root.add_child(spanwed)
-	spanwed.global_position = spawn_position
+	get_tree().root.add_child(spawned)
+	spawned.global_position = spawn_position
 
-	spanwed.shoot(staff.get_forward_vector(), attack_data.projectile_speed, attack_data.projectile_lifetime)
+	spawned.hitbox.damage = weapon_controller.current_spell.base_damage
+
+	var target_pos = staff.get_mouse_world_target()
+	if spawned.global_position.distance_squared_to(target_pos) > 0.01:
+		spawned.look_at(target_pos, Vector3.UP)
+
+	spawned.shoot(-spawned.global_transform.basis.z, attack_data.projectile_speed, attack_data.projectile_lifetime)
 
 func do_beam(attack_data: AttackData, spawn_position: Vector3):
 	if not attack_data.beam_spell_scene:

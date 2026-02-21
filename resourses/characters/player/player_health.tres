@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="HealthData" format=3 uid="uid://psbd6gc8we0"]
+
+[ext_resource type="Script" uid="uid://cquyiudu2lsfe" path="res://scripts/resourses/health_data.gd" id="1_20beg"]
+
+[resource]
+script = ExtResource("1_20beg")
+name = "Player"
+metadata/_custom_type_script = "uid://cquyiudu2lsfe"

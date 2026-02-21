@@ -3,8 +3,12 @@ class_name Projectile extends Node3D
 var moving := false
 var velocity := Vector3.ZERO
 
+@export var hitbox: Hitbox
+@export_flags_3d_physics var target_hurtbox: int
+
 func _ready() -> void:
-	pass
+	hitbox.collision_mask = target_hurtbox
+	hitbox.set_active(true)
 
 func _process(delta: float) -> void:
 	if moving:

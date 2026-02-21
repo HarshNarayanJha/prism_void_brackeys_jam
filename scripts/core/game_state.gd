@@ -30,3 +30,14 @@ func unlock_thing(which: InteractionData.Unlockable) -> void:
 			CLogger.l(TAG, "Unlocked BEAM")
 
 	unlocked_a_thing.emit(which)
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event is InputEventKey and event.is_pressed():
+		if event.keycode == KEY_1:
+			unlock_thing(InteractionData.Unlockable.STAFF)
+		elif event.keycode == KEY_2:
+			unlock_thing(InteractionData.Unlockable.FLIGHT)
+		elif event.keycode == KEY_3:
+			unlock_thing(InteractionData.Unlockable.BEAM)
+		elif event.keycode == KEY_5:
+			get_tree().reload_current_scene()

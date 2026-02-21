@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="HealthData" format=3 uid="uid://d24lrl8ynobvo"]
+
+[ext_resource type="Script" uid="uid://cquyiudu2lsfe" path="res://scripts/resourses/health_data.gd" id="1_xq3ii"]
+
+[resource]
+script = ExtResource("1_xq3ii")
+name = "Golem"
+max_health = 25
+metadata/_custom_type_script = "uid://cquyiudu2lsfe"

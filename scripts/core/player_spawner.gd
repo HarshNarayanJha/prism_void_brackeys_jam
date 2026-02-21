@@ -10,6 +10,8 @@ extends Node
 
 @export var player_anchor: PlayerAnchor
 
+@export var bgm: AudioStream
+
 const TAG := "PlayerSpawner"
 
 func _ready() -> void:
@@ -37,6 +39,7 @@ func _ready() -> void:
 		CLogger.e(TAG, "Next target not set for player spawner in SceneManager. Spawning at the default spawn point.")
 		_spawn_player(default_spawn_point)
 
+	AudioManager.play_music(bgm)
 
 func _spawn_player(spawn_point: Marker3D, facing_right := true) -> void:
 	if spawn_point:

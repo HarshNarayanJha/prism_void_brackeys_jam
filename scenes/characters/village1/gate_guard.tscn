@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://wt0doctvyanb"]
 
 [ext_resource type="Script" uid="uid://cllbevrh3wkr7" path="res://scripts/characters/gate_guard.gd" id="1_5kpse"]
-[ext_resource type="Texture2D" uid="uid://dlylhs0e246l3" path="res://icon.svg" id="1_7nfgp"]
 [ext_resource type="PackedScene" uid="uid://bephn5pgaecbp" path="res://scenes/components/interaction_zone.tscn" id="2_5kpse"]
 [ext_resource type="Resource" uid="uid://bg6jxlygs3h2r" path="res://resourses/interaction/village1/guard/nostaff-1-text.tres" id="3_dew74"]
 [ext_resource type="Script" uid="uid://c2bltmwyb40ol" path="res://scripts/resourses/interaction/interaction_data.gd" id="3_jsvvp"]
@@ -12,13 +11,57 @@
 [ext_resource type="Resource" uid="uid://cfeltc76xpqkm" path="res://resourses/interaction/village1/guard/staff-2-text.tres" id="8_wluo0"]
 [ext_resource type="Resource" uid="uid://bb0rsephrirl3" path="res://resourses/interaction/village1/guard/staff-3-event_door.tres" id="9_ewjie"]
 [ext_resource type="Resource" uid="uid://d1cg7oc4pu30l" path="res://resourses/interaction/village1/guard/done-staff-1-text.tres" id="11_ewjie"]
+[ext_resource type="Texture2D" uid="uid://ww23m0va1mji" path="res://assets/art/sprites/knight-Idle.png" id="12_ewjie"]
 [ext_resource type="Resource" uid="uid://e78a7pgtrspi" path="res://resourses/interaction/village1/guard/done-nostaff-1-text.tres" id="12_wluo0"]
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_nbebv"]
+atlas = ExtResource("12_ewjie")
+region = Rect2(0, 0, 128, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rokvu"]
+atlas = ExtResource("12_ewjie")
+region = Rect2(128, 0, 128, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_adrn1"]
+atlas = ExtResource("12_ewjie")
+region = Rect2(256, 0, 128, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vkj6h"]
+atlas = ExtResource("12_ewjie")
+region = Rect2(384, 0, 128, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ak6l8"]
+atlas = ExtResource("12_ewjie")
+region = Rect2(512, 0, 128, 96)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_wluo0"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nbebv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rokvu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_adrn1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vkj6h")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ak6l8")
+}],
+"loop": true,
+"name": &"default",
+"speed": 12.0
+}]
+
 [sub_resource type="BoxShape3D" id="BoxShape3D_oh642"]
-size = Vector3(1, 1, 0.4)
+size = Vector3(3.4, 4.7000003, 0.4)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_inili"]
-size = Vector3(1, 1, 0.8)
+size = Vector3(4.1, 4.8, 2.7)
 
 [node name="GateGuard" type="StaticBody3D" unique_id=869739613 node_paths=PackedStringArray("interaction_zone")]
 collision_layer = 2
@@ -30,17 +73,25 @@ no_staff_done_interactions = Array[ExtResource("3_jsvvp")]([ExtResource("12_wluo
 staff_done_interactions = Array[ExtResource("3_jsvvp")]([ExtResource("11_ewjie")])
 interaction_zone = NodePath("InteractionZone")
 
-[node name="Sprite3D" type="Sprite3D" parent="." unique_id=1825123489]
-texture = ExtResource("1_7nfgp")
+[node name="AnimatedSprite3D" type="AnimatedSprite3D" parent="." unique_id=1706820030]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.2, 0)
+flip_h = true
+pixel_size = 0.1
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+sprite_frames = SubResource("SpriteFrames_wluo0")
+autoplay = "default"
+frame_progress = 0.57141274
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1355899285]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.4901161e-08)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3000002, 2.35, 1.4901161e-08)
 shape = SubResource("BoxShape3D_oh642")
 
 [node name="InteractionZone" parent="." unique_id=145698856 instance=ExtResource("2_5kpse")]
 
 [node name="CollisionShape3D" parent="InteractionZone" index="0" unique_id=613528771]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.4)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.0500002, 2.4, -0.14999993)
 shape = SubResource("BoxShape3D_inili")
 
 [editable path="InteractionZone"]

@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dveldx3metviy"]
 
-[ext_resource type="Texture2D" uid="uid://dlylhs0e246l3" path="res://icon.svg" id="1_wxevy"]
+[ext_resource type="Texture2D" uid="uid://c8urx5315ccr8" path="res://assets/art/sprites/B_witch_idle.png" id="1_te6ex"]
 [ext_resource type="PackedScene" uid="uid://bephn5pgaecbp" path="res://scenes/components/interaction_zone.tscn" id="2_qqnct"]
 [ext_resource type="Script" uid="uid://c2bltmwyb40ol" path="res://scripts/resourses/interaction/interaction_data.gd" id="3_ue8c0"]
 [ext_resource type="Resource" uid="uid://bjb82lfaye2n4" path="res://resourses/interaction/village1/elder/1-text.tres" id="4_afsj6"]
@@ -13,21 +13,78 @@
 [ext_resource type="Resource" uid="uid://dyu4bhull55ru" path="res://resourses/interaction/village1/elder/done-1-text.tres" id="11_te6ex"]
 [ext_resource type="Resource" uid="uid://ceh6cggodthma" path="res://resourses/interaction/village1/elder/done-2-text.tres" id="12_v1e67"]
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_v1e67"]
+atlas = ExtResource("1_te6ex")
+region = Rect2(0, 0, 32, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2ivg5"]
+atlas = ExtResource("1_te6ex")
+region = Rect2(0, 48, 32, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f46uu"]
+atlas = ExtResource("1_te6ex")
+region = Rect2(0, 96, 32, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uet8e"]
+atlas = ExtResource("1_te6ex")
+region = Rect2(0, 144, 32, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ncuci"]
+atlas = ExtResource("1_te6ex")
+region = Rect2(0, 192, 32, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lf54l"]
+atlas = ExtResource("1_te6ex")
+region = Rect2(0, 240, 32, 48)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_v78m3"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_v1e67")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2ivg5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f46uu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uet8e")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ncuci")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lf54l")
+}],
+"loop": true,
+"name": &"default",
+"speed": 12.0
+}]
+
 [sub_resource type="BoxShape3D" id="BoxShape3D_oh642"]
-size = Vector3(1, 1, 0.4)
+size = Vector3(1.6, 3.4, 0.4)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_inili"]
-size = Vector3(1, 1, 0.8)
+size = Vector3(2.8, 4.2000003, 1.5)
 
 [node name="Elder" type="StaticBody3D" unique_id=869739613]
 collision_layer = 2
 collision_mask = 0
 
-[node name="Sprite3D" type="Sprite3D" parent="." unique_id=1825123489]
-texture = ExtResource("1_wxevy")
+[node name="AnimatedSprite3D" type="AnimatedSprite3D" parent="." unique_id=843780446]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
+pixel_size = 0.1
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+sprite_frames = SubResource("SpriteFrames_v78m3")
+autoplay = "default"
+frame_progress = 0.6413202
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1355899285]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.4901161e-08)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.9604645e-08, 1.7, 1.4901161e-08)
 shape = SubResource("BoxShape3D_oh642")
 
 [node name="InteractionZone" parent="." unique_id=145698856 instance=ExtResource("2_qqnct")]
@@ -35,7 +92,7 @@ interaction_datas = Array[ExtResource("3_ue8c0")]([ExtResource("4_afsj6"), ExtRe
 done_interaction_datas = Array[ExtResource("3_ue8c0")]([ExtResource("11_te6ex"), ExtResource("12_v1e67")])
 
 [node name="CollisionShape3D" parent="InteractionZone" index="0" unique_id=613528771]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.4)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6000001, -0.049999982)
 shape = SubResource("BoxShape3D_inili")
 
 [editable path="InteractionZone"]

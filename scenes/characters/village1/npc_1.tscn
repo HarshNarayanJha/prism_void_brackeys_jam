@@ -1,36 +1,40 @@
 [gd_scene format=3 uid="uid://b6wqpix7irv3p"]
 
-[ext_resource type="Texture2D" uid="uid://dlylhs0e246l3" path="res://icon.svg" id="1_oh642"]
+[ext_resource type="Texture2D" uid="uid://dgh301onhbkw8" path="res://assets/art/sprites/uncle_fisherman.png" id="1_dxly0"]
 [ext_resource type="PackedScene" uid="uid://bephn5pgaecbp" path="res://scenes/components/interaction_zone.tscn" id="2_kbhas"]
 [ext_resource type="Script" uid="uid://c2bltmwyb40ol" path="res://scripts/resourses/interaction/interaction_data.gd" id="3_xf57r"]
 [ext_resource type="Resource" uid="uid://dw3cxappkjafc" path="res://resourses/interaction/village1/npc1/1-text.tres" id="4_xf57r"]
 [ext_resource type="Resource" uid="uid://ku2dggq8h22l" path="res://resourses/interaction/village1/npc1/2-text.tres" id="5_inili"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_oh642"]
-size = Vector3(1, 1, 0.4)
+size = Vector3(1.8000001, 2.2, 0.4)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_inili"]
-size = Vector3(1, 1, 0.8)
+size = Vector3(2.2, 2.3, 1.5)
 
 [node name="Npc_1" type="StaticBody3D" unique_id=869739613]
 collision_layer = 2
 collision_mask = 0
 
 [node name="Sprite3D" type="Sprite3D" parent="." unique_id=1825123489]
-texture = ExtResource("1_oh642")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.02, 0)
+pixel_size = 0.02
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("1_dxly0")
+region_enabled = true
+region_rect = Rect2(118, 5, 81, 109)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1355899285]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.4901161e-08)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.940697e-08, 1.1000001, 1.4901161e-08)
 shape = SubResource("BoxShape3D_oh642")
 
 [node name="InteractionZone" parent="." unique_id=145698856 instance=ExtResource("2_kbhas")]
 interaction_datas = Array[ExtResource("3_xf57r")]([ExtResource("4_xf57r"), ExtResource("5_inili")])
 
 [node name="CollisionShape3D" parent="InteractionZone" index="0" unique_id=613528771]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.4)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1920929e-07, 1.15, -2.9802322e-08)
 shape = SubResource("BoxShape3D_inili")
-
-[node name="Label3D" parent="InteractionZone/Sprite3D" parent_id_path=PackedInt32Array(145698856, 1567105713) index="0" unique_id=1805468338]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 
 [editable path="InteractionZone"]

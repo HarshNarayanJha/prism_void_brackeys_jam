@@ -2,11 +2,11 @@
 
 [ext_resource type="Script" uid="uid://rse121ld46xn" path="res://scripts/core/audio_manager.gd" id="1_haw3d"]
 
-[node name="AudioManager" type="Node" unique_id=2089497328]
+[node name="AudioManager" type="Node" unique_id=2089497328 node_paths=PackedStringArray("bgm_player", "fade_panel", "fade_anim")]
 script = ExtResource("1_haw3d")
+bgm_player = NodePath("AudioStreamPlayerMusic")
+fade_panel = NodePath("")
+fade_anim = NodePath("")
 
 [node name="AudioStreamPlayerMusic" type="AudioStreamPlayer" parent="." unique_id=1817639376]
 bus = &"Music"
-
-[node name="AudioStreamPlayerSFX" type="AudioStreamPlayer" parent="." unique_id=430710092]
-bus = &"SFX"

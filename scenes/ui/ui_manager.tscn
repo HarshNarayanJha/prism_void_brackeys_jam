@@ -1,0 +1,87 @@
+[gd_scene format=3 uid="uid://bmpifoi855mgb"]
+
+[ext_resource type="Script" uid="uid://d1ranoy8tyykp" path="res://scripts/core/UIManager.gd" id="1_qjbkm"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qjbkm"]
+bg_color = Color(0, 0, 0, 0)
+
+[sub_resource type="Animation" id="Animation_haw3d"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CanvasLayer/PanelContainer:theme_override_styles/panel:bg_color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0, 0, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_bnp1c"]
+resource_name = "fade_in"
+step = 0.041666668
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CanvasLayer/PanelContainer:theme_override_styles/panel:bg_color")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(0, 0, 0, 0), Color(0, 0, 0, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_w8gj5"]
+resource_name = "fade_out"
+step = 0.041666668
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CanvasLayer/PanelContainer:theme_override_styles/panel:bg_color")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(0, 0, 0, 1), Color(0, 0, 0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_fypb7"]
+_data = {
+&"RESET": SubResource("Animation_haw3d"),
+&"fade_in": SubResource("Animation_bnp1c"),
+&"fade_out": SubResource("Animation_w8gj5")
+}
+
+[node name="UiManager" type="Control" unique_id=1718120815 node_paths=PackedStringArray("fade_panel", "fade_anim")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_qjbkm")
+fade_panel = NodePath("CanvasLayer/PanelContainer")
+fade_anim = NodePath("AnimationPlayer")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1065612419]
+layer = 999
+
+[node name="PanelContainer" type="PanelContainer" parent="CanvasLayer" unique_id=552107826]
+top_level = true
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_qjbkm")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=824766772]
+libraries/ = SubResource("AnimationLibrary_fypb7")
+autoplay = &"fade_out"

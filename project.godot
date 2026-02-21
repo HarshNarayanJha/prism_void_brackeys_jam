@@ -24,7 +24,7 @@ buses/default_bus_layout="uid://b1vq6wcyxh3gv"
 PhantomCameraManager="*uid://duq6jhf6unyis"
 SceneManager="*uid://ipsgbk3ytkkf"
 GameState="*uid://eula620gxbbl"
-UiManager="*uid://d1ranoy8tyykp"
+UiManager="*uid://bmpifoi855mgb"
 AudioManager="*uid://c4euoo83xem4q"
 
 [debug_draw_3d]

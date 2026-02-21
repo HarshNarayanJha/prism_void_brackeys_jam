@@ -27,29 +27,17 @@ func interact() -> void:
 		for idata in interaction_datas:
 			match idata.interaction_type:
 				InteractionData.InteractionType.TEXT:
-					print("TEXT: ")
-					print(idata.text_dialog)
-					print()
-
 					UiManager.show_dialogue(idata.text_dialog)
 
-					print("Waiting for player to press action key...")
 					await player_anchor.current.input.interact_just_pressed_signal
 
 				InteractionData.InteractionType.UNLOCK_THING:
-					print("UNLOCK THING")
-					print(idata.unlock_event)
 					GameState.unlock_thing(idata.unlock_event)
 
 				InteractionData.InteractionType.OPEN_DOOR:
-					print("OPEN DOOR")
-
 					door.open_door()
 
 				InteractionData.InteractionType.JINGLE:
-					print("JINGLE")
-					print(idata.jingle_sfx)
-
 					AudioManager.play_sfx(idata.jingle_sfx)
 
 		has_been_triggered = true
@@ -63,27 +51,17 @@ func _interact_done() -> void:
 	for done_idata in done_interaction_datas:
 		match done_idata.interaction_type:
 			InteractionData.InteractionType.TEXT:
-				print("TEXT: ")
-				print(done_idata.text_dialog)
-				print()
-
 				UiManager.show_dialogue(done_idata.text_dialog)
 
-				print("Waiting for player to press action key...")
 				await player_anchor.current.input.interact_just_pressed_signal
 
 			InteractionData.InteractionType.UNLOCK_THING:
-				print("UNLOCK THING")
-				print(done_idata.unlock_event)
 				GameState.unlock_thing(done_idata.unlock_event)
 
 			InteractionData.InteractionType.OPEN_DOOR:
-				print("OPEN DOOR")
+				door.open_door()
 
 			InteractionData.InteractionType.JINGLE:
-				print("JINGLE")
-				print(done_idata.jingle_sfx)
-
 				AudioManager.play_sfx(done_idata.jingle_sfx)
 
 	player_anchor.current.input.enable_inputs()

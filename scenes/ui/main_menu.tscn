@@ -1,0 +1,255 @@
+[gd_scene format=3 uid="uid://bfac04m5h1sj1"]
+
+[ext_resource type="Script" uid="uid://b43x2hl62fphp" path="res://scripts/ui/main_menu.gd" id="1_1g8jr"]
+[ext_resource type="FontFile" uid="uid://dbp8phvf350ch" path="res://fonts/monogram.ttf" id="1_sl1te"]
+[ext_resource type="Texture2D" uid="uid://dlylhs0e246l3" path="res://icon.svg" id="2_fe2o3"]
+[ext_resource type="Resource" uid="uid://cexvea4dxxkf3" path="res://resourses/level/prelude_entry_td.tres" id="2_m1kxf"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_87aya"]
+bg_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_87aya"]
+font = ExtResource("1_sl1te")
+font_size = 64
+outline_size = 4
+outline_color = Color(0.52064574, 0.52064574, 0.52064574, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_m1kxf"]
+bg_color = Color(0.18641979, 0.18641984, 0.1864197, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_x2yvf"]
+font = ExtResource("1_sl1te")
+font_size = 48
+outline_size = 2
+outline_color = Color(0, 0, 0, 1)
+shadow_size = 2
+shadow_color = Color(0, 0, 0, 0.40392157)
+
+[node name="MainMenu" type="Control" unique_id=1030327870 node_paths=PackedStringArray("start_button", "help_button", "credits_button", "quit_button", "help_container", "help_container_close", "credits_container", "credits_container_close")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_1g8jr")
+start_button = NodePath("Panel/MarginContainer/HBoxContainer/VBoxContainer/Play")
+help_button = NodePath("Panel/MarginContainer/HBoxContainer/VBoxContainer/Help")
+credits_button = NodePath("Panel/MarginContainer/HBoxContainer/VBoxContainer/Credits")
+quit_button = NodePath("Panel/MarginContainer/HBoxContainer/VBoxContainer/Exit")
+help_container = NodePath("Panel/HelpContainer")
+help_container_close = NodePath("Panel/HelpContainer/VBoxContainer/Close")
+credits_container = NodePath("Panel/CreditsContainer")
+credits_container_close = NodePath("Panel/CreditsContainer/VBoxContainer/Close")
+start_game_data = ExtResource("2_m1kxf")
+
+[node name="Panel" type="Panel" parent="." unique_id=1993452118]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_87aya")
+
+[node name="MarginContainer" type="MarginContainer" parent="Panel" unique_id=261728411]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 48
+theme_override_constants/margin_top = 32
+theme_override_constants/margin_right = 48
+theme_override_constants/margin_bottom = 32
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Panel/MarginContainer" unique_id=1620044843]
+layout_mode = 2
+theme_override_constants/separation = 32
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel/MarginContainer/HBoxContainer" unique_id=1543059704]
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_constants/separation = 16
+
+[node name="Spacer" type="Control" parent="Panel/MarginContainer/HBoxContainer/VBoxContainer" unique_id=1800968492]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="Panel/MarginContainer/HBoxContainer/VBoxContainer" unique_id=215942653]
+layout_mode = 2
+text = "Prism Void"
+label_settings = SubResource("LabelSettings_87aya")
+horizontal_alignment = 1
+
+[node name="Spacer2" type="Control" parent="Panel/MarginContainer/HBoxContainer/VBoxContainer" unique_id=1737103922]
+layout_mode = 2
+
+[node name="Play" type="Button" parent="Panel/MarginContainer/HBoxContainer/VBoxContainer" unique_id=98958651]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_fonts/font = ExtResource("1_sl1te")
+theme_override_font_sizes/font_size = 28
+text = "Play"
+
+[node name="Help" type="Button" parent="Panel/MarginContainer/HBoxContainer/VBoxContainer" unique_id=1319460030]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_fonts/font = ExtResource("1_sl1te")
+theme_override_font_sizes/font_size = 28
+text = "Help"
+
+[node name="Credits" type="Button" parent="Panel/MarginContainer/HBoxContainer/VBoxContainer" unique_id=2113731073]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_fonts/font = ExtResource("1_sl1te")
+theme_override_font_sizes/font_size = 28
+text = "Credits"
+
+[node name="Exit" type="Button" parent="Panel/MarginContainer/HBoxContainer/VBoxContainer" unique_id=706674725]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_fonts/font = ExtResource("1_sl1te")
+theme_override_font_sizes/font_size = 28
+text = "Exit"
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="Panel/MarginContainer/HBoxContainer" unique_id=2041669627]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="TextureRect" type="TextureRect" parent="Panel/MarginContainer/HBoxContainer/VBoxContainer2" unique_id=1202025502]
+layout_mode = 2
+texture = ExtResource("2_fe2o3")
+expand_mode = 5
+stretch_mode = 3
+
+[node name="HelpContainer" type="PanelContainer" parent="Panel" unique_id=755067637]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -292.21625
+offset_top = -159.0
+offset_right = 292.21625
+offset_bottom = 159.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_m1kxf")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel/HelpContainer" unique_id=303332658]
+layout_mode = 2
+
+[node name="ScrollContainer" type="ScrollContainer" parent="Panel/HelpContainer/VBoxContainer" unique_id=250340225]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel/HelpContainer/VBoxContainer/ScrollContainer" unique_id=1282204858]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Label" type="Label" parent="Panel/HelpContainer/VBoxContainer/ScrollContainer/VBoxContainer" unique_id=1632230995]
+layout_mode = 2
+size_flags_vertical = 1
+text = "How To Play"
+label_settings = SubResource("LabelSettings_x2yvf")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label2" type="RichTextLabel" parent="Panel/HelpContainer/VBoxContainer/ScrollContainer/VBoxContainer" unique_id=1779429054]
+layout_mode = 2
+size_flags_vertical = 3
+bbcode_enabled = true
+text = "You suddenly find yourself in a strange world full of chaos. Follow your adventure finding about you hidden mana powers and saving this strange world from the demons looming over this land.
+
+Use [color=cyan]WASD[/color] or [color=cyan]Arrow[/color] keys to move. When time comes and you wield a staff, hold [color=cyan]Shift[/color] to cast. Press [color=cyan]Left Mouse[/color] button or the [color=cyan]J[/color] key to shoot mana spells. Hold [color=cyan]K[/color] key to cast magical beams to amplify damage. When you obtain it, press [color=cyan]F[/color] while in air to use your levitate spell.
+
+Use your powers wisely and save the land!"
+fit_content = true
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Close" type="Button" parent="Panel/HelpContainer/VBoxContainer" unique_id=2056593318]
+layout_mode = 2
+text = "Close"
+
+[node name="CreditsContainer" type="PanelContainer" parent="Panel" unique_id=132243070]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -292.21625
+offset_top = -159.0
+offset_right = 292.21625
+offset_bottom = 159.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_m1kxf")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel/CreditsContainer" unique_id=1889693671]
+layout_mode = 2
+
+[node name="ScrollContainer" type="ScrollContainer" parent="Panel/CreditsContainer/VBoxContainer" unique_id=1189975670]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel/CreditsContainer/VBoxContainer/ScrollContainer" unique_id=1550272494]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Label" type="Label" parent="Panel/CreditsContainer/VBoxContainer/ScrollContainer/VBoxContainer" unique_id=955583461]
+layout_mode = 2
+size_flags_vertical = 1
+text = "Credits"
+label_settings = SubResource("LabelSettings_x2yvf")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label2" type="RichTextLabel" parent="Panel/CreditsContainer/VBoxContainer/ScrollContainer/VBoxContainer" unique_id=2036121247]
+layout_mode = 2
+size_flags_vertical = 3
+bbcode_enabled = true
+text = "Developer, Designer and Director
+Harsh Narayan Jha
+
+Art
+
+Red hood pixel character by Legnops
+Lowpoly stylized fantasy enviroment pack by WizP
+Slime Enemy by elesrech
+Witches pack by 9E0
+Knight Hero by Gabry Pixel
+Random NPCs by markvelyx
+Magic Staff's by kinkoo7
+Magic Summons by SrZolda
+
+Music
+
+elderwood by nativica
+magical spell cast by daviddumaisaudio on pixabay
+various sfx by kenney.nl
+
+Misc
+
+Monogram font by datagoblin
+Phantom Camera
+Yūgen's Terrain Authoring Toolkit
+
+Godot Engine, YouTube game devs"
+fit_content = true
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Close" type="Button" parent="Panel/CreditsContainer/VBoxContainer" unique_id=1862662542]
+layout_mode = 2
+text = "Close"

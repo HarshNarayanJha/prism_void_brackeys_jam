@@ -37,7 +37,7 @@ func _ready() -> void:
 			enable()
 	)
 
-	cast_spell_sprite.hide()
+	cast_spell_sprite.play(&"hide")
 
 func get_forward_vector() -> Vector3:
 	return self.global_basis.y
@@ -100,7 +100,7 @@ func get_mouse_world_target() -> Vector3:
 
 	query.exclude = [player_anchor.current.get_rid()]
 
-	query.collision_mask = 2 + 4 + 9 # world + enemy + terrain
+	query.collision_mask = 4 + 9 # enemy + terrain
 
 	var result = space_state.intersect_ray(query)
 
@@ -111,11 +111,11 @@ func get_mouse_world_target() -> Vector3:
 
 func enter_cast() -> void:
 	is_casting = true
-	cast_spell_sprite.show()
+	cast_spell_sprite.play(&"show")
 
 func exit_cast() -> void:
 	is_casting = false
-	cast_spell_sprite.hide()
+	cast_spell_sprite.play(&"hide")
 
 func disable() -> void:
 	disabled = true

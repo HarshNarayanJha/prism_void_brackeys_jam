@@ -4,6 +4,8 @@ func enter() -> void:
 	super()
 	play(animation_name)
 
+	staff.cast_spell_sprite.play(&"show")
+
 func update(delta: float) -> State:
 	staff.aim_staff(delta)
 
@@ -20,3 +22,7 @@ func update(delta: float) -> State:
 		return spell
 
 	return null
+
+func exit() -> void:
+	super()
+	staff.cast_spell_sprite.play(&"hide")

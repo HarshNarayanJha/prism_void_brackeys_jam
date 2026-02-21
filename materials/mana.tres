@@ -1,0 +1,10 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://dra708wdhbpmo"]
+
+[ext_resource type="Shader" uid="uid://bvfms2lpl3jnl" path="res://shaders/projectile.gdshader" id="1_54snb"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_54snb")
+shader_parameter/core_color = Color(0.8570763, 0.9566589, 0.9999998, 1)
+shader_parameter/pulse_speed = 8.0
+shader_parameter/glow_intensity = 3.0

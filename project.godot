@@ -10,7 +10,7 @@ config_version=5
 
 [application]
 
-config/name="Rune Awakening"
+config/name="Prism Void"
 run/main_scene="uid://c0xbrb8b6u6e2"
 config/features=PackedStringArray("4.6", "Forward Plus")
 config/icon="res://icon.svg"

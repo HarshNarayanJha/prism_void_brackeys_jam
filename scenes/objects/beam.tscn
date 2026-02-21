@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://c2dld60428yhc"]
 
 [ext_resource type="Script" uid="uid://ja4ul60posts" path="res://scripts/objects/beam.gd" id="1_5ygi7"]
+[ext_resource type="Material" uid="uid://dra708wdhbpmo" path="res://materials/mana.tres" id="2_sqjmx"]
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_or0qx"]
 height = 1.0
@@ -10,4 +11,5 @@ script = ExtResource("1_5ygi7")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=847786467]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, -0.5)
+material_override = ExtResource("2_sqjmx")
 mesh = SubResource("CylinderMesh_or0qx")

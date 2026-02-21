@@ -1,17 +1,10 @@
 [gd_scene format=3 uid="uid://dyyjdgegoank8"]
 
 [ext_resource type="Script" uid="uid://ccdquuh5f503f" path="res://scripts/objects/projectile.gd" id="1_2xy74"]
-[ext_resource type="Shader" uid="uid://bvfms2lpl3jnl" path="res://shaders/projectile.gdshader" id="2_hxao0"]
+[ext_resource type="Material" uid="uid://dra708wdhbpmo" path="res://materials/mana.tres" id="2_ceqx5"]
 [ext_resource type="PackedScene" uid="uid://bmuc1vixvgyie" path="res://scenes/components/hitbox.tscn" id="2_m72dh"]
 [ext_resource type="Texture2D" uid="uid://2gie5lp22v6d" path="res://assets/art/textures/projectile_light_mask.png" id="4_f22a3"]
 [ext_resource type="AudioStream" uid="uid://dk8ruq7pi3xvc" path="res://assets/music/sfx/fire_proj_daviddumaisaudio-magical-spell-cast-190272-pixabay.mp3" id="5_ceqx5"]
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_m72dh"]
-render_priority = 0
-shader = ExtResource("2_hxao0")
-shader_parameter/core_color = Color(0.76363873, 0.9308031, 0.9999997, 1)
-shader_parameter/pulse_speed = 8.0
-shader_parameter/glow_intensity = 3.0
 
 [sub_resource type="SphereMesh" id="SphereMesh_m72dh"]
 radius = 0.8
@@ -76,7 +69,7 @@ target_hurtbox = 8192
 sfx = NodePath("AudioStreamPlayer3DProj")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=208070247]
-material_override = SubResource("ShaderMaterial_m72dh")
+material_override = ExtResource("2_ceqx5")
 mesh = SubResource("SphereMesh_m72dh")
 
 [node name="Hitbox" parent="." unique_id=1090812980 instance=ExtResource("2_m72dh")]

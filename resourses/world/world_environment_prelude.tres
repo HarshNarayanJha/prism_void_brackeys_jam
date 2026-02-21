@@ -1,5 +1,7 @@
 [gd_resource type="Environment" format=3 uid="uid://cr6vu3hrt3xsh"]
 
+[ext_resource type="Texture2D" uid="uid://brk8amxvnjn6q" path="res://resourses/world/color_correction_curve.tres" id="1_hms5l"]
+
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_tgu15"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
 ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -10,8 +12,8 @@ sky_material = SubResource("ProceduralSkyMaterial_tgu15")
 [resource]
 background_mode = 2
 sky = SubResource("Sky_2dtlv")
-tonemap_mode = 3
 ssao_enabled = true
+ssil_enabled = true
 glow_enabled = true
 glow_normalized = true
 glow_intensity = 2.0
@@ -20,3 +22,4 @@ fog_enabled = true
 fog_mode = 1
 fog_density = 0.5
 adjustment_enabled = true
+adjustment_color_correction = ExtResource("1_hms5l")

@@ -1,10 +1,15 @@
 extends StaffBaseState
 
+@export var sfx: AudioStreamPlayer3D
+
 func enter() -> void:
 	super()
 	play(animation_name)
 
 	staff.cast_spell_sprite.play(&"show")
+
+	if not sfx.playing:
+		sfx.play()
 
 func update(delta: float) -> State:
 	staff.aim_staff(delta)
@@ -25,4 +30,3 @@ func update(delta: float) -> State:
 
 func exit() -> void:
 	super()
-	staff.cast_spell_sprite.play(&"hide")

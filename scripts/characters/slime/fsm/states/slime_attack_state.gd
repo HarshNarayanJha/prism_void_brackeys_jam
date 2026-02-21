@@ -8,9 +8,12 @@ var _attack_timer: float = 0.0
 
 @export var hitbox: Hitbox
 
+@export var sfx: AudioStreamPlayer3D
+
 func enter() -> void:
 	super()
 	play(animation_name)
+	sfx.play()
 	_attack_timer = attack_buffer
 
 	hitbox.set_active(true)

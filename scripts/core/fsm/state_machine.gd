@@ -8,6 +8,7 @@ extends Node
 
 var entity: Node
 
+var previous_state: State = null
 var current_state: State = null
 var states: Dictionary = {}
 
@@ -66,7 +67,9 @@ func change_state(state: State, new_state: State) -> void:
 	if debug: CLogger.d(TAG, "Changing State %s -> %s" % [current_state.sname if current_state else "null", new_state.sname])
 
 	if current_state:
+		previous_state = current_state
 		current_state.exit()
+
 
 	transitioned.emit(current_state, new_state)
 

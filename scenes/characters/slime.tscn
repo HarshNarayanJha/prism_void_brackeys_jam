@@ -21,7 +21,10 @@
 [ext_resource type="Resource" uid="uid://dskbs7dif20um" path="res://resourses/characters/slime_health.tres" id="7_f237t"]
 [ext_resource type="Texture2D" uid="uid://byc31lr5a7qfm" path="res://assets/art/sprites/enemies/slime/walk.png" id="7_ldrty"]
 [ext_resource type="Script" uid="uid://bp7vukfg7ysqg" path="res://scripts/characters/slime/fsm/states/slime_hurt_state.gd" id="8_40hkw"]
+[ext_resource type="AudioStream" uid="uid://cmdg0vgk4j6gq" path="res://assets/music/sfx/tara0306-slime-asmr-377358.mp3" id="14_ihl77"]
+[ext_resource type="AudioStream" uid="uid://bnvwv44t3ng5t" path="res://assets/music/sfx/freesound_community-slimejump-6913.mp3" id="17_qwj2q"]
 [ext_resource type="PackedScene" uid="uid://bvjp2bbg2bnac" path="res://scenes/components/player_detection_zone.tscn" id="17_xlu1m"]
+[ext_resource type="AudioStream" uid="uid://bkfpemsckvxea" path="res://assets/music/sfx/slime-enemy-hit-sfx-03s-bibpxesw.wav" id="20_4o8xv"]
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_v1yb0"]
 height = 1.05
@@ -425,21 +428,39 @@ script = ExtResource("4_u04vo")
 [node name="Fall" type="Node" parent="StateMachine" unique_id=1382534265]
 script = ExtResource("5_ss67y")
 
-[node name="Wander" type="Node" parent="StateMachine" unique_id=442027948]
+[node name="Wander" type="Node" parent="StateMachine" unique_id=442027948 node_paths=PackedStringArray("sfx")]
 script = ExtResource("6_mudnh")
+sfx = NodePath("AudioStreamPlayer3D")
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="StateMachine/Wander" unique_id=186821293]
+stream = ExtResource("14_ihl77")
+volume_db = 15.0
+bus = &"SFX"
 
 [node name="Chase" type="Node" parent="StateMachine" unique_id=1180206629]
 script = ExtResource("6_0o58u")
 
-[node name="Attack" type="Node" parent="StateMachine" unique_id=524704171 node_paths=PackedStringArray("hitbox")]
+[node name="Attack" type="Node" parent="StateMachine" unique_id=524704171 node_paths=PackedStringArray("hitbox", "sfx")]
 script = ExtResource("7_5uqdy")
 hitbox = NodePath("../../Hitbox")
+sfx = NodePath("AudioStreamPlayer3D")
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="StateMachine/Attack" unique_id=1043715787]
+stream = ExtResource("17_qwj2q")
+volume_db = 10.0
+bus = &"SFX"
 
 [node name="Hurt" type="Node" parent="StateMachine" unique_id=660602509]
 script = ExtResource("8_40hkw")
 
-[node name="Die" type="Node" parent="StateMachine" unique_id=480372300]
+[node name="Die" type="Node" parent="StateMachine" unique_id=480372300 node_paths=PackedStringArray("sfx")]
 script = ExtResource("6_qs2n0")
+sfx = NodePath("AudioStreamPlayer3D")
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="StateMachine/Die" unique_id=1070353655]
+stream = ExtResource("20_4o8xv")
+volume_db = 5.0
+bus = &"SFX"
 
 [node name="Hitbox" parent="." unique_id=1090812980 instance=ExtResource("4_gh1sf")]
 collision_mask = 4096

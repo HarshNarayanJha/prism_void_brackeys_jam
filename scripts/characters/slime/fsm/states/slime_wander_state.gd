@@ -3,6 +3,8 @@ extends SlimeBaseState
 @export var wait_time_min := 1.0
 @export var wait_time_max := 3.0
 
+@export var sfx: AudioStreamPlayer3D
+
 var wander_time: float = 0.0
 var wander_direction: Vector2 = Vector2.ZERO
 
@@ -13,6 +15,8 @@ func enter() -> void:
 	wander_time = randf_range(wait_time_min, wait_time_max)
 	var random_angle = randf() * TAU
 	wander_direction = Vector2(cos(random_angle), sin(random_angle)).normalized()
+
+	sfx.play()
 
 func physics_update(delta: float) -> State:
 	if slime.target != null:
@@ -30,3 +34,5 @@ func physics_update(delta: float) -> State:
 
 func exit() -> void:
 	super()
+
+	sfx.stop()

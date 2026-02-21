@@ -11,11 +11,12 @@ func enter() -> void:
 	cooldown_timer.timeout.connect(_transition_to_default)
 	cooldown_timer.start(weapon_controller.current_spell.cooldown_multiplier)
 
+	staff.cast_spell_sprite.play(&"hide")
+
 func update(delta: float) -> State:
 	staff.aim_staff(delta)
 
 	if cooldown_done:
-		# if staff.input_handler.cast_held:
 		if staff.is_casting:
 			return cast
 		else:

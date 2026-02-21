@@ -7,11 +7,11 @@
 script = ExtResource("1_n3bqq")
 attack_name = "Basic Mana Beam"
 attack_type = 1
-mana_cost = 20
+mana_cost = 15
 charge_speed = 0.5
-base_damage = 5
+cooldown_multiplier = 5.0
+base_damage = 15
 beam_spell_scene = ExtResource("1_1nlb2")
 beam_width = 5
-beam_duration = 3.0
-beam_range = 20.0
+beam_range = 60.0
 metadata/_custom_type_script = "uid://dfuoiuby0ulfm"

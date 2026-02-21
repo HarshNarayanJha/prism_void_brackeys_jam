@@ -2,9 +2,12 @@ extends SlimeBaseState
 
 @export var death_process_length := 1.0
 
+@export var sfx: AudioStreamPlayer3D
+
 func enter() -> void:
 	super()
 	play(animation_name)
+	sfx.play()
 
 	# Disable player collison only
 	slime.set_collision_mask_value(3, 0)

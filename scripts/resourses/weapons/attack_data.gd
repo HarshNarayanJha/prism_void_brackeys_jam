@@ -24,7 +24,7 @@ enum AttackType {
 
 @export_category("Damage")
 ## Base damage by the spell.
-@export_range(0, 10) var base_damage: int = 0
+@export_range(0, 50) var base_damage: int = 0
 
 
 @export_group("Projectile Props", "projectile_")
@@ -47,8 +47,6 @@ enum AttackType {
 @export var beam_cast_sound: AudioStream
 ## Width of the beam.
 @export_range(1, 20) var beam_width: int = 1
-## How long the beam will last for. This is also the duration of the attack.
-@export_range(1.0, 10.0) var beam_duration: float = 2.0
 ## Beam damaging rate since it is continous.
 @export_range(0.1, 1.0) var beam_tick_rate: float = 0.2
 ## Max distance of the beam.

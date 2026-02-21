@@ -12,6 +12,7 @@
 [ext_resource type="Script" uid="uid://b8misupnu4cpk" path="res://scripts/objects/weapons/staff/fsm/staff_cast_state.gd" id="8_njpd5"]
 [ext_resource type="Script" uid="uid://cndapo0u40hbw" path="res://scripts/objects/weapons/staff/fsm/staff_spell_state.gd" id="9_vslra"]
 [ext_resource type="Script" uid="uid://bi54gssj7e5b8" path="res://scripts/objects/weapons/staff/fsm/staff_cooldown_state.gd" id="10_10kpx"]
+[ext_resource type="AudioStream" uid="uid://dub1wdjwxl7me" path="res://assets/music/sfx/fxprosound-magic-charge-mana-2-186628.mp3" id="11_8tjkp"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_vslra"]
 atlas = ExtResource("4_vslra")
@@ -1074,7 +1075,7 @@ render_priority = 1
 texture = ExtResource("1_l2d8r")
 
 [node name="ProjectileSpawn" type="Marker3D" parent="StaffSprite3D" unique_id=419869046]
-transform = Transform3D(1.0000005, 0, 0, 0, 1.000002, 0, 0, 0, 1.0000055, 0.04222324, 0.65507364, 0)
+transform = Transform3D(1.0000005, 0, 0, 0, 1.000002, 0, 0, 0, 1.0000055, 0.04222324, 2.2550766, 0)
 
 [node name="SpellSprite3D" type="AnimatedSprite3D" parent="StaffSprite3D" unique_id=1098756578]
 transform = Transform3D(1, 0, 0, 0, 0.64278764, 0.76604444, 0, -0.76604444, 0.64278764, 0.024243858, 1.3340678, 0)
@@ -1102,14 +1103,21 @@ metadata/_custom_type_script = "uid://bctti0ypedwtd"
 
 [node name="StateMachine" type="Node" parent="." unique_id=286667421 node_paths=PackedStringArray("initial_state")]
 script = ExtResource("6_lme6f")
+debug = true
 initial_state = NodePath("Default")
 metadata/_custom_type_script = "uid://c8p0kggmw4dqs"
 
 [node name="Default" type="Node" parent="StateMachine" unique_id=1929856514]
 script = ExtResource("7_gfwwa")
 
-[node name="Cast" type="Node" parent="StateMachine" unique_id=764368759]
+[node name="Cast" type="Node" parent="StateMachine" unique_id=764368759 node_paths=PackedStringArray("sfx")]
 script = ExtResource("8_njpd5")
+sfx = NodePath("AudioStreamPlayer3D")
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="StateMachine/Cast" unique_id=1059433181]
+stream = ExtResource("11_8tjkp")
+volume_db = 5.0
+bus = &"SFX"
 
 [node name="Spell" type="Node" parent="StateMachine" unique_id=1793143840]
 script = ExtResource("9_vslra")

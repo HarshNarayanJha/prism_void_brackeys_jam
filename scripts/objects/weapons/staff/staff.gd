@@ -111,11 +111,9 @@ func get_mouse_world_target() -> Vector3:
 
 func enter_cast() -> void:
 	is_casting = true
-	cast_spell_sprite.play(&"show")
 
 func exit_cast() -> void:
 	is_casting = false
-	cast_spell_sprite.play(&"hide")
 
 func disable() -> void:
 	disabled = true

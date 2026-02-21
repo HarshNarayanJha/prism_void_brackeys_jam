@@ -2,32 +2,42 @@ extends StaffBaseState
 
 
 var spell_completed := false
+var active_beam: Beam = null
 
 func enter() -> void:
 	super()
+	spell_completed = false
+	active_beam = null
 
 	var current_spell = weapon_controller.current_spell
 	play(animation_name, current_spell.charge_speed)
 
-func update(_delta: float) -> State:
-	if not GameState.unlocked_beam and weapon_controller.current_spell.attack_type == AttackData.AttackType.BEAM:
+func update(delta: float) -> State:
+	var current_spell = weapon_controller.current_spell
+
+	if not GameState.unlocked_beam and current_spell.attack_type == AttackData.AttackType.BEAM:
 		return null
 
-	if spell_completed:
+	if spell_completed and current_spell.attack_type != AttackData.AttackType.BEAM:
 		return cooldown
 
-	if staff.player_anchor.current.mana_controller.is_fully_depleted():
-		if staff.is_casting:
-			return cast
-		else:
-			return default
+	if active_beam != null:
+		if not player_input.spell_secondary_held or staff.player_anchor.current.mana_controller.is_fully_depleted():
+			_end_beam()
+			return cooldown
 
-	# if player let's go of the casting key, return to default
-	if not staff.is_casting:
+		staff.player_anchor.current.mana_controller.consume_continuous(current_spell.mana_cost, delta)
+
+		active_beam.global_position = staff.projectile_spawn_point.global_position
+		var target_pos = staff.get_mouse_world_target()
+		if active_beam.global_position.distance_squared_to(target_pos) > 0.01:
+			active_beam.look_at(target_pos, Vector3.UP)
+			return null
+
+	if not staff.is_casting and active_beam == null:
 		return default
 
-	# if player let's go of the beam spell key and current attack was beam, return to previous states
-	elif not player_input.spell_secondary_held and weapon_controller.current_spell.attack_type == AttackData.AttackType.BEAM:
+	if staff.player_anchor.current.mana_controller.is_fully_depleted():
 		if staff.is_casting:
 			return cast
 		else:
@@ -38,22 +48,29 @@ func update(_delta: float) -> State:
 func exit() -> void:
 	super()
 
+	_end_beam()
 	# do not unset weapon_controller.current_spell here as cooldown state need it.
 	spell_completed = false
 	anim_player.stop()
 
+func _end_beam() -> void:
+	if active_beam != null:
+		active_beam.queue_free()
+		active_beam = null
+
 ## Connected to the AnimationPlayer's method call track
 func _on_spell_animation_finished() -> void:
-	if weapon_controller.current_spell.attack_type == AttackData.AttackType.PROJECTILE:
-		do_projectile(weapon_controller.current_spell, staff.projectile_spawn_point.global_position)
+	var current_spell = weapon_controller.current_spell
 
-	elif weapon_controller.current_spell.attack_type == AttackData.AttackType.BEAM:
-		do_beam(weapon_controller.current_spell, staff.projectile_spawn_point.global_position)
+	if current_spell.attack_type == AttackData.AttackType.PROJECTILE:
+		do_projectile(current_spell, staff.projectile_spawn_point.global_position)
+		staff.player_anchor.current.mana_controller.consume(current_spell.mana_cost)
+		spell_completed = true
+
+	elif current_spell.attack_type == AttackData.AttackType.BEAM:
+		do_beam(current_spell, staff.projectile_spawn_point.global_position)
 	else:
-		assert(false, "Unimplemented attack type %s" % str(weapon_controller.current_spell.attack_type))
-
-	staff.player_anchor.current.mana_controller.consume(weapon_controller.current_spell.mana_cost)
-	spell_completed = true
+		assert(false, "Unimplemented attack type %s" % str(current_spell.attack_type))
 
 func do_projectile(attack_data: AttackData, spawn_position: Vector3):
 	if not attack_data.projectile_spell_scene:
@@ -76,9 +93,9 @@ func do_beam(attack_data: AttackData, spawn_position: Vector3):
 	if not attack_data.beam_spell_scene:
 		assert(false, "No spell scene set for beam spell")
 
-	var spanwed: Beam = attack_data.beam_spell_scene.instantiate()
+	active_beam = attack_data.beam_spell_scene.instantiate()
+	get_tree().root.add_child(active_beam)
 
-	get_tree().root.add_child(spanwed)
-	spanwed.global_position = spawn_position
+	active_beam.global_position = spawn_position
 
-	spanwed.shoot(staff.get_forward_vector(), attack_data.beam_duration, attack_data.beam_width, attack_data.beam_range)
+	active_beam.setup(attack_data.beam_width, attack_data.beam_range, attack_data.beam_tick_rate, attack_data.base_damage)

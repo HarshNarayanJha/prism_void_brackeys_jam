@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="InteractionData" format=3 uid="uid://e2bdq7vf7jsw"]
+
+[ext_resource type="Script" uid="uid://c2bltmwyb40ol" path="res://scripts/resourses/interaction/interaction_data.gd" id="1_dolfr"]
+[ext_resource type="AudioStream" uid="uid://bjbn84pdd1rve" path="res://assets/music/sfx/get_staff_jingle_sergequadrado-happy-harp-sound-103882.mp3" id="1_kiklo"]
+
+[resource]
+script = ExtResource("1_dolfr")
+interaction_type = 3
+jingle_sfx = ExtResource("1_kiklo")
+metadata/_custom_type_script = "uid://c2bltmwyb40ol"

@@ -53,6 +53,7 @@ func _spawn_player(spawn_point: Marker3D, facing_right := true) -> void:
 
 		spawn.main_camera = main_camera
 		spawn.global_position = spawn_point.global_position
+		spawn.global_rotation = spawn_point.global_rotation
 		spawn.cam_target.global_rotation = spawn_point.global_rotation
 
 		if player_anchor:

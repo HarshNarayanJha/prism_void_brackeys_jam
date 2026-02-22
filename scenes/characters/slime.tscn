@@ -26,9 +26,9 @@
 [ext_resource type="PackedScene" uid="uid://bvjp2bbg2bnac" path="res://scenes/components/player_detection_zone.tscn" id="17_xlu1m"]
 [ext_resource type="AudioStream" uid="uid://bkfpemsckvxea" path="res://assets/music/sfx/slime-enemy-hit-sfx-03s-bibpxesw.wav" id="20_4o8xv"]
 
-[sub_resource type="CylinderShape3D" id="CylinderShape3D_v1yb0"]
-height = 1.05
-radius = 0.90000004
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_4o8xv"]
+radius = 0.49750978
+height = 0.99501956
 
 [sub_resource type="Animation" id="Animation_72r5k"]
 length = 0.001
@@ -408,8 +408,8 @@ texture = ExtResource("4_xlu1m")
 hframes = 6
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=188272509]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.525, 0)
-shape = SubResource("CylinderShape3D_v1yb0")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.50009763, 0)
+shape = SubResource("CapsuleShape3D_4o8xv")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=2097435701]
 libraries/ = SubResource("AnimationLibrary_5r2xf")
@@ -434,7 +434,7 @@ sfx = NodePath("AudioStreamPlayer3D")
 
 [node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="StateMachine/Wander" unique_id=186821293]
 stream = ExtResource("14_ihl77")
-volume_db = 15.0
+volume_db = 2.0
 bus = &"SFX"
 
 [node name="Chase" type="Node" parent="StateMachine" unique_id=1180206629]
@@ -459,7 +459,6 @@ sfx = NodePath("AudioStreamPlayer3D")
 
 [node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="StateMachine/Die" unique_id=1070353655]
 stream = ExtResource("20_4o8xv")
-volume_db = 5.0
 bus = &"SFX"
 
 [node name="Hitbox" parent="." unique_id=1090812980 instance=ExtResource("4_gh1sf")]

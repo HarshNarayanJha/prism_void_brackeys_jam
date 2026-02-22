@@ -2,8 +2,9 @@
 
 [ext_resource type="Script" uid="uid://b43x2hl62fphp" path="res://scripts/ui/main_menu.gd" id="1_1g8jr"]
 [ext_resource type="FontFile" uid="uid://dbp8phvf350ch" path="res://fonts/monogram.ttf" id="1_sl1te"]
-[ext_resource type="Texture2D" uid="uid://dlylhs0e246l3" path="res://icon.svg" id="2_fe2o3"]
 [ext_resource type="Resource" uid="uid://cexvea4dxxkf3" path="res://resourses/level/prelude_entry_td.tres" id="2_m1kxf"]
+[ext_resource type="AudioStream" uid="uid://dl4bvk6gs3ylw" path="res://assets/music/sfx/dragon-studio-sad-inspiring-music-with-violin-and-piano-316541.mp3" id="3_x2yvf"]
+[ext_resource type="Texture2D" uid="uid://nabeagu1mct5" path="res://assets/art/textures/cover.png" id="4_uhagc"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_87aya"]
 bg_color = Color(0, 0, 0, 1)
@@ -41,6 +42,7 @@ help_container = NodePath("Panel/HelpContainer")
 help_container_close = NodePath("Panel/HelpContainer/VBoxContainer/Close")
 credits_scene = "res://scenes/ui/credits.tscn"
 start_game_data = ExtResource("2_m1kxf")
+title_music = ExtResource("3_x2yvf")
 
 [node name="Panel" type="Panel" parent="." unique_id=1993452118]
 layout_mode = 1
@@ -50,6 +52,17 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_87aya")
+
+[node name="TextureRect" type="TextureRect" parent="Panel" unique_id=1866908048]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("4_uhagc")
+expand_mode = 2
+stretch_mode = 6
 
 [node name="MarginContainer" type="MarginContainer" parent="Panel" unique_id=261728411]
 layout_mode = 1
@@ -117,16 +130,6 @@ theme_override_fonts/font = ExtResource("1_sl1te")
 theme_override_font_sizes/font_size = 28
 text = "Exit"
 
-[node name="VBoxContainer2" type="VBoxContainer" parent="Panel/MarginContainer/HBoxContainer" unique_id=2041669627]
-layout_mode = 2
-size_flags_horizontal = 3
-
-[node name="TextureRect" type="TextureRect" parent="Panel/MarginContainer/HBoxContainer/VBoxContainer2" unique_id=1202025502]
-layout_mode = 2
-texture = ExtResource("2_fe2o3")
-expand_mode = 5
-stretch_mode = 3
-
 [node name="HelpContainer" type="PanelContainer" parent="Panel" unique_id=755067637]
 visible = false
 layout_mode = 1
@@ -169,7 +172,7 @@ size_flags_vertical = 3
 bbcode_enabled = true
 text = "You suddenly find yourself in a strange world full of chaos. Follow your adventure finding about you hidden mana powers and saving this strange world from the demons looming over this land.
 
-Use [color=cyan]WASD[/color] or [color=cyan]Arrow[/color] keys to move. When time comes and you wield a staff, hold [color=cyan]Shift[/color] to cast. Press [color=cyan]Left Mouse[/color] button or the [color=cyan]J[/color] key to shoot mana spells. Hold [color=cyan]K[/color] key to cast magical beams to amplify damage. When you obtain it, press [color=cyan]F[/color] while in air to use your levitate spell.
+Use [color=cyan]WASD[/color] or [color=cyan]Arrow[/color] keys to move. When time comes and you wield a staff, hold [color=cyan]Shift[/color] to cast. Press [color=cyan]Left Mouse[/color] button or the [color=cyan]J[/color] key to shoot mana spells. Hold [color=cyan]K[/color] key to cast magical beams to amplify damage. When you obtain it, press [color=cyan]F[/color] while in air to use your levitate spell. Press G to fall back down. When levitating, use I and J keys to ascend and descend.
 
 Use your powers wisely and save the land!"
 fit_content = true

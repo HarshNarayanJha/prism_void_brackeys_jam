@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="TransitionData" format=3 uid="uid://ccaj3elymu4cu"]
+
+[ext_resource type="Script" uid="uid://dpw7mcf6bdt18" path="res://scripts/resourses/level/transition_data.gd" id="1_518kf"]
+
+[resource]
+script = ExtResource("1_518kf")
+destination_scene = "uid://bsbdnnv5mpyqu"
+target_spawn = 8
+metadata/_custom_type_script = "uid://dpw7mcf6bdt18"

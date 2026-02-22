@@ -22,7 +22,7 @@ func _on_area_entered(area: Area3D) -> void:
 	if area is InteractionZone:
 		current_interaction_zone = area
 
-		UiManager.show_interaction_panel()
+		UiManager.show_interaction_panel("E")
 
 		CLogger.d(TAG, area.get_parent().name)
 

@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="InteractionData" format=3 uid="uid://cxscf4ebokbap"]
+
+[ext_resource type="Script" uid="uid://c2bltmwyb40ol" path="res://scripts/resourses/interaction/interaction_data.gd" id="1_cs7dd"]
+
+[resource]
+script = ExtResource("1_cs7dd")
+text_dialog = "But time ran out.. you saw the slimes right?"
+metadata/_custom_type_script = "uid://c2bltmwyb40ol"

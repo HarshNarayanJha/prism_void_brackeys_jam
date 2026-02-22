@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="InteractionData" format=3 uid="uid://5vdav04sajl0"]
+
+[ext_resource type="Script" uid="uid://c2bltmwyb40ol" path="res://scripts/resourses/interaction/interaction_data.gd" id="1_aesyq"]
+
+[resource]
+script = ExtResource("1_aesyq")
+text_dialog = "Now you can cross this strange forest with this spell. The beam will aid you in battle."
+metadata/_custom_type_script = "uid://c2bltmwyb40ol"

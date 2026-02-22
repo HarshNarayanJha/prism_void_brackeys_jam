@@ -18,12 +18,15 @@ func enter() -> void:
 	_coyote_timer = 0.0
 	_fall_time = 0.0
 
+	if GameState.unlocked_flight:
+		UiManager.show_interaction_panel("F")
+
 func physics_update(delta: float) -> State:
 	move(delta, true)
 
 	_fall_time += delta
 
-	if input.spell_flight_pressed:
+	if input.spell_flight_just_pressed:
 		if not GameState.unlocked_flight:
 			return null
 
@@ -61,3 +64,4 @@ func return_state_for_input() -> State:
 
 func exit() -> void:
 	super()
+	UiManager.hide_interaction_panel()

@@ -14,7 +14,6 @@
 [ext_resource type="Script" uid="uid://cj00s63fvkg0n" path="res://scripts/characters/player/fsm/states/player_run_state.gd" id="9_k4v7y"]
 [ext_resource type="Script" uid="uid://o8nxg8qeti54" path="res://scripts/characters/player/fsm/states/player_fall_state.gd" id="10_xrqxk"]
 [ext_resource type="Script" uid="uid://bbnmxpxb31la4" path="res://scripts/characters/player/fsm/states/player_cast_state.gd" id="11_g66nw"]
-[ext_resource type="Texture2D" uid="uid://dlylhs0e246l3" path="res://icon.svg" id="11_k4v7y"]
 [ext_resource type="Script" uid="uid://eo21ddqfc131" path="res://scripts/characters/player/fsm/states/player_flight_state.gd" id="12_xhtjm"]
 [ext_resource type="Script" uid="uid://bif4oqqusk1lu" path="res://scripts/components/mana_controller.gd" id="15_xrqxk"]
 [ext_resource type="PackedScene" uid="uid://cesjgarthn4ku" path="res://scenes/components/hurtbox.tscn" id="18_d6tgn"]
@@ -573,6 +572,7 @@ script = ExtResource("11_g66nw")
 script = ExtResource("12_xhtjm")
 ground_raycast = NodePath("RayCast3D")
 ground_swirl = NodePath("Decal")
+flight_mana_cost = 8.0
 
 [node name="RayCast3D" type="RayCast3D" parent="StateMachine/Flight" unique_id=1247602870]
 collision_mask = 258
@@ -580,7 +580,6 @@ debug_shape_thickness = 4
 
 [node name="Decal" type="Decal" parent="StateMachine/Flight" unique_id=1198317316]
 visible = false
-texture_albedo = ExtResource("11_k4v7y")
 
 [node name="InputHandler" type="Node" parent="." unique_id=834165419]
 script = ExtResource("5_atpat")

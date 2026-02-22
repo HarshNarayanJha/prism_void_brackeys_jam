@@ -4,7 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://cs8866oesn6gb" path="res://assets/art/models/world/asian_pack/models/platform.gltf" id="1_me5my"]
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_1dcqy"]
-height = 6.625
+height = 9.65625
 radius = 3.0
 
 [node name="FlightPad" type="Area3D" unique_id=1408977995]
@@ -12,7 +12,6 @@ collision_layer = 512
 collision_mask = 4
 monitorable = false
 gravity_space_override = 3
-gravity_point = true
 gravity_point_center = Vector3(0, 1, 0)
 gravity_direction = Vector3(0, 1, 0)
 script = ExtResource("1_1dcqy")

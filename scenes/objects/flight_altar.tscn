@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://kkph4goumsvo"]
+
+[ext_resource type="PackedScene" uid="uid://5mkappax03d5" path="res://assets/art/models/world/asian_pack/models/graves_group.gltf" id="1_cfesg"]
+[ext_resource type="PackedScene" uid="uid://ceaw2ugn0nhlc" path="res://assets/art/models/world/asian_pack/models/statue_frog.gltf" id="2_1hswu"]
+[ext_resource type="PackedScene" uid="uid://bephn5pgaecbp" path="res://scenes/components/interaction_zone.tscn" id="3_1hswu"]
+[ext_resource type="Script" uid="uid://c2bltmwyb40ol" path="res://scripts/resourses/interaction/interaction_data.gd" id="4_nixfy"]
+[ext_resource type="Resource" uid="uid://ycij4bljuqou" path="res://resourses/interaction/forest/altar/1-text.tres" id="5_a2lpi"]
+[ext_resource type="Resource" uid="uid://cvh08gmjm7n8t" path="res://resourses/interaction/forest/altar/2-text.tres" id="6_53txn"]
+[ext_resource type="Resource" uid="uid://b3rh80ifurgvt" path="res://resourses/interaction/forest/altar/3-text.tres" id="7_hfdou"]
+[ext_resource type="Resource" uid="uid://c5bgx43xknlnd" path="res://resourses/interaction/forest/altar/4-event_get_flight.tres" id="8_fu6gy"]
+[ext_resource type="Resource" uid="uid://e2bdq7vf7jsw" path="res://resourses/interaction/forest/altar/5-jingle.tres" id="9_5lx7e"]
+[ext_resource type="Resource" uid="uid://5vdav04sajl0" path="res://resourses/interaction/forest/altar/10-text.tres" id="10_0g1g0"]
+[ext_resource type="Resource" uid="uid://cl65brsvhvfqj" path="res://resourses/interaction/forest/altar/11-text.tres" id="11_p880m"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_nixfy"]
+radius = 8.435327
+
+[node name="FlightAltar" type="Node3D" unique_id=400938774]
+
+[node name="graves_group2" parent="." unique_id=962172494 instance=ExtResource("1_cfesg")]
+transform = Transform3D(13.48, 0, 0, 0, 13.48, 0, 0, 0, 13.48, 0, 0, 0)
+
+[node name="statue_frog2" parent="graves_group2" unique_id=562568930 instance=ExtResource("2_1hswu")]
+transform = Transform3D(-0.35828105, 0, 0.09600107, 0, 0.37091982, 0, -0.09600107, 0, -0.35828105, -0.17353344, 0.31157264, 0.05483914)
+
+[node name="InteractionZone" parent="." unique_id=145698856 instance=ExtResource("3_1hswu")]
+interaction_datas = Array[ExtResource("4_nixfy")]([ExtResource("5_a2lpi"), ExtResource("6_53txn"), ExtResource("7_hfdou"), ExtResource("8_fu6gy"), ExtResource("9_5lx7e"), ExtResource("10_0g1g0"), ExtResource("11_p880m")])
+
+[node name="CollisionShape3D" parent="InteractionZone" index="0" unique_id=613528771]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.099998, 5.85, 0.4499998)
+shape = SubResource("SphereShape3D_nixfy")
+
+[editable path="InteractionZone"]

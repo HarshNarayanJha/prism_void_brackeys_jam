@@ -19,6 +19,7 @@ extends Control
 # @export var controls_beam_label: Label
 
 @export var interaction_panel: Control
+@export var interaction_label: Label
 
 func _ready() -> void:
 	mana_data.mana_changed.connect(_on_mana_changed)
@@ -67,8 +68,9 @@ func _on_dialogue_shown(text: String) -> void:
 
 	dialogue_label.text = text
 
-func _set_interaction_panel(state: bool) -> void:
-	if state:
-		interaction_panel.show()
-	else:
+func _set_interaction_panel(button: String) -> void:
+	if button.is_empty():
 		interaction_panel.hide()
+	else:
+		interaction_label.set_text("Press " + button)
+		interaction_panel.show()

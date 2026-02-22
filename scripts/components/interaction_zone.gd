@@ -40,6 +40,9 @@ func interact() -> void:
 				InteractionData.InteractionType.JINGLE:
 					AudioManager.play_sfx(idata.jingle_sfx)
 
+				InteractionData.InteractionType.CHANGE_SCENE:
+					SceneManager.change_scene(idata.scene_path)
+
 		has_been_triggered = true
 
 		player_anchor.current.input.enable_inputs()
@@ -63,6 +66,9 @@ func _interact_done() -> void:
 
 			InteractionData.InteractionType.JINGLE:
 				AudioManager.play_sfx(done_idata.jingle_sfx)
+
+			InteractionData.InteractionType.CHANGE_SCENE:
+				SceneManager.change_scene(done_idata.scene_path)
 
 	player_anchor.current.input.enable_inputs()
 	interact_finished.emit()

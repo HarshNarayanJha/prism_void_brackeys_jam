@@ -32,6 +32,9 @@ func unlock_thing(which: InteractionData.Unlockable) -> void:
 	unlocked_a_thing.emit(which)
 
 func _unhandled_input(event: InputEvent) -> void:
+	if not OS.has_feature("editor"):
+		return
+
 	if event is InputEventKey and event.is_pressed():
 		if event.keycode == KEY_1:
 			unlock_thing(InteractionData.Unlockable.STAFF)

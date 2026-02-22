@@ -61,6 +61,8 @@ func enter() -> void:
 	bob_s = bob_speed
 	bob_a = bob_amplitude
 
+	UiManager.show_interaction_panel("G to fall")
+
 func update(_delta: float) -> State:
 	# print(ground_raycast.get_collider())
 
@@ -106,12 +108,14 @@ func physics_update(delta: float) -> State:
 		var target_bob_vel = sin(float_time * bob_speed) * bob_amplitude
 		player.velocity.y = move_toward(player.velocity.y, target_bob_vel, player.player_data.ACCELERATION * delta)
 
-	if input.spell_flight_pressed:
+	if input.spell_flight_cancel_just_pressed:
 		return fall
 
 	return null
 
 func exit() -> void:
 	player.staff.exit_cast()
+
+	UiManager.hide_interaction_panel()
 
 	super()

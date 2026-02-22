@@ -12,6 +12,8 @@ extends Control
 
 @export var start_game_data: TransitionData
 
+@export var title_music: AudioStream
+
 func _ready() -> void:
 	start_button.pressed.connect(_on_start_pressed)
 	help_button.pressed.connect(_on_help_pressed)
@@ -19,14 +21,12 @@ func _ready() -> void:
 	quit_button.pressed.connect(_on_quit_pressed)
 
 	help_container_close.pressed.connect(func(): help_container.hide())
-	# credits_container_close.pressed.connect(func(): credits_container.hide())
 
 	help_container.hide()
-	# credits_container.hide()
 
 	start_button.grab_focus()
 
-	# AudioManager.play_music(preload("res://audio/title_theme.ogg"))
+	AudioManager.play_music(title_music)
 
 func _on_start_pressed() -> void:
 	start_button.disabled = true

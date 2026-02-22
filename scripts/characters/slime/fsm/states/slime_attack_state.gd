@@ -1,8 +1,8 @@
 extends SlimeBaseState
 
 @export var attack_buffer: float = 0.2
-@export var lunge_forward_speed: float = 12.0
-@export var lunge_jump_force: float = 6.0
+@export var lunge_forward_speed: float = 15.0
+@export var lunge_jump_force: float = 8.0
 
 var _attack_timer: float = 0.0
 

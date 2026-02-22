@@ -2,6 +2,7 @@
 
 [ext_resource type="FontFile" uid="uid://dbp8phvf350ch" path="res://fonts/monogram.ttf" id="1_jkvjv"]
 [ext_resource type="Script" uid="uid://b8dqn5opkshn3" path="res://scripts/ui/credits.gd" id="1_pqmjv"]
+[ext_resource type="AudioStream" uid="uid://dl4bvk6gs3ylw" path="res://assets/music/sfx/dragon-studio-sad-inspiring-music-with-violin-and-piano-316541.mp3" id="2_pqmjv"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_y0bee"]
 bg_color = Color(0, 0, 0, 1)
@@ -24,6 +25,7 @@ grow_vertical = 2
 script = ExtResource("1_pqmjv")
 back_button = NodePath("Panel/MarginContainer/VBoxContainer/Close")
 main_menu_scene = "res://scenes/ui/main_menu.tscn"
+music = ExtResource("2_pqmjv")
 
 [node name="Panel" type="Panel" parent="." unique_id=552005309]
 layout_mode = 1
@@ -87,8 +89,8 @@ Magic Summons by SrZolda
 
 Music
 
-elderwood by nativica
-magical spell cast by daviddumaisaudio on pixabay
+elderwood by nativica on itch.io
+various sfx and music on pixabay by aviddumaisaudio, Dragon Studio and freesound community
 various sfx by kenney.nl
 
 Misc
@@ -97,7 +99,9 @@ Monogram font by datagoblin
 Phantom Camera
 Yūgen's Terrain Authoring Toolkit
 
-Godot Engine, YouTube game devs"
+Godot Engine and YouTube game devs
+
+Highly inspired by the Frieren: Beyond Journey's End Anime."
 fit_content = true
 horizontal_alignment = 1
 vertical_alignment = 1

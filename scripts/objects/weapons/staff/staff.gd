@@ -100,7 +100,7 @@ func get_mouse_world_target() -> Vector3:
 
 	query.exclude = [player_anchor.current.get_rid()]
 
-	query.collision_mask = 4 + 9 # enemy + terrain
+	query.collision_mask = 2 + 4 + 9 # world + enemy + terrain
 
 	var result = space_state.intersect_ray(query)
 

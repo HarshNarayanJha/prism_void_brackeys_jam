@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://btljwpy0hjy22"]
+
+[ext_resource type="Texture2D" uid="uid://dlylhs0e246l3" path="res://icon.svg" id="1_wtduj"]
+[ext_resource type="Script" uid="uid://0bb4g8xvepyf" path="res://scripts/components/health_component.gd" id="2_62mki"]
+[ext_resource type="Resource" uid="uid://d24lrl8ynobvo" path="res://resourses/characters/golem_health.tres" id="3_62mki"]
+[ext_resource type="PackedScene" uid="uid://cesjgarthn4ku" path="res://scenes/components/hurtbox.tscn" id="4_hdr37"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_yasfq"]
+height = 1.0048828
+radius = 0.6777344
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_hdr37"]
+size = Vector3(2, 1.7, 3)
+
+[node name="Golem" type="CharacterBody3D" unique_id=314519426]
+
+[node name="Sprite3D" type="Sprite3D" parent="." unique_id=1062421331]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7059002, 0)
+texture = ExtResource("1_wtduj")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1104032338]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4975586, 0)
+shape = SubResource("CylinderShape3D_yasfq")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1745398270]
+
+[node name="HealthComponent" type="Node" parent="." unique_id=1069898250]
+script = ExtResource("2_62mki")
+health_data = ExtResource("3_62mki")
+metadata/_custom_type_script = "uid://0bb4g8xvepyf"
+
+[node name="Hurtbox" parent="." unique_id=198290476 node_paths=PackedStringArray("health_component") instance=ExtResource("4_hdr37")]
+collision_layer = 8192
+health_component = NodePath("../HealthComponent")
+
+[node name="CollisionShape3D" parent="Hurtbox" index="0" unique_id=1738415843]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.85, 0)
+shape = SubResource("BoxShape3D_hdr37")
+
+[editable path="Hurtbox"]

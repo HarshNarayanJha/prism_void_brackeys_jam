@@ -13,7 +13,8 @@ var cast_held := false
 
 var spell_primary_just_pressed := false
 var spell_secondary_held := false
-var spell_flight_pressed := false
+var spell_flight_just_pressed := false
+var spell_flight_cancel_just_pressed := false
 
 signal interact_just_pressed_signal
 
@@ -41,7 +42,8 @@ func update() -> void:
 
 	spell_secondary_held = Input.is_action_pressed(&"spell_secondary")
 
-	spell_flight_pressed = Input.is_action_just_pressed(&"spell_flight")
+	spell_flight_just_pressed = Input.is_action_just_pressed(&"spell_flight")
+	spell_flight_cancel_just_pressed = Input.is_action_just_pressed(&"spell_flight_cancel")
 
 func enable_inputs() -> void:
 	CLogger.d(TAG, "Enabling Inputs")
@@ -59,4 +61,5 @@ func disable_inputs() -> void:
 	spell_primary_just_pressed = false
 	spell_secondary_held = false
 
-	spell_flight_pressed = false
+	spell_flight_just_pressed = false
+	spell_flight_cancel_just_pressed = false

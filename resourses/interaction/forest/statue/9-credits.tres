@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="InteractionData" format=3 uid="uid://b48uvpqno4dpf"]
+
+[ext_resource type="Script" uid="uid://c2bltmwyb40ol" path="res://scripts/resourses/interaction/interaction_data.gd" id="1_d2jxc"]
+
+[resource]
+script = ExtResource("1_d2jxc")
+interaction_type = 4
+scene_path = "res://scenes/ui/credits.tscn"
+metadata/_custom_type_script = "uid://c2bltmwyb40ol"

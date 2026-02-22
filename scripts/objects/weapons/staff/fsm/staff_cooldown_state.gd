@@ -17,7 +17,7 @@ func update(delta: float) -> State:
 	staff.aim_staff(delta)
 
 	if cooldown_done:
-		if staff.is_casting:
+		if staff.is_casting and not staff.player_anchor.current.mana_controller.is_fully_depleted():
 			return cast
 		else:
 			return default

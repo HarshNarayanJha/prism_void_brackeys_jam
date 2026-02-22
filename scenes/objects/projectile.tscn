@@ -93,8 +93,6 @@ shadow_enabled = true
 
 [node name="AudioStreamPlayer3DProj" type="AudioStreamPlayer3D" parent="." unique_id=1654044174]
 stream = SubResource("AudioStreamRandomizer_p4va4")
-attenuation_model = 3
-volume_db = -2.0
 bus = &"SFX"
 
 [editable path="Hitbox"]

@@ -21,6 +21,8 @@ extends Control
 @export var interaction_panel: Control
 @export var interaction_label: Label
 
+@export var reload_button: Button
+
 func _ready() -> void:
 	mana_data.mana_changed.connect(_on_mana_changed)
 	mana_progress.max_value = mana_data.max_mana
@@ -32,6 +34,8 @@ func _ready() -> void:
 
 	dialogue_box.hide()
 	interaction_panel.hide()
+
+	reload_button.pressed.connect(_reload_level)
 
 	UiManager.dialogue_shown.connect(_on_dialogue_shown)
 	UiManager.set_interaction_panel.connect(_set_interaction_panel)
@@ -74,3 +78,6 @@ func _set_interaction_panel(button: String) -> void:
 	else:
 		interaction_label.set_text("Press " + button)
 		interaction_panel.show()
+
+func _reload_level() -> void:
+	SceneManager.reload_scene()

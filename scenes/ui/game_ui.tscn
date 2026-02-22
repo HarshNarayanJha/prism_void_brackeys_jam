@@ -4,6 +4,7 @@
 [ext_resource type="Resource" uid="uid://8dmhw23giaj0" path="res://resourses/characters/player/player_mana.tres" id="2_xjfbv"]
 [ext_resource type="FontFile" uid="uid://dbp8phvf350ch" path="res://fonts/monogram.ttf" id="3_bma8u"]
 [ext_resource type="Resource" uid="uid://psbd6gc8we0" path="res://resourses/characters/player/player_health.tres" id="3_fct72"]
+[ext_resource type="Texture2D" uid="uid://b7ec7lj2qcbxf" path="res://assets/art/sprites/restoreBtn.png" id="5_ru5ln"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qrkc0"]
 bg_color = Color(1, 1, 1, 0.8039216)
@@ -73,15 +74,61 @@ shadow_size = 4
 shadow_color = Color(0, 0, 0, 0.6313726)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_k7elv"]
-bg_color = Color(1, 1, 1, 0.50980395)
-corner_radius_top_left = 18
-corner_radius_top_right = 18
-corner_radius_bottom_right = 18
-corner_radius_bottom_left = 18
-shadow_color = Color(0, 0, 0, 0.6431373)
-shadow_size = 4
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.14209999, 0.26288497, 0.29, 0.7019608)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
 
-[node name="GameUI" type="Control" unique_id=140005011 node_paths=PackedStringArray("mana_progress", "mana_container", "health_progress", "dialogue_box", "dialogue_label", "interaction_panel", "interaction_label")]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fftnl"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bxde6"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0, 0, 0, 0.79607844)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_opxtl"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0, 0, 0, 0.25882354)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_crnce"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0, 0, 0, 0.6784314)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[node name="GameUI" type="Control" unique_id=140005011 node_paths=PackedStringArray("mana_progress", "mana_container", "health_progress", "dialogue_box", "dialogue_label", "interaction_panel", "interaction_label", "reload_button")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -98,6 +145,7 @@ dialogue_box = NodePath("MarginContainer/VBoxContainer/DialogHBox")
 dialogue_label = NodePath("MarginContainer/VBoxContainer/DialogHBox/PanelContainer/Label")
 interaction_panel = NodePath("MarginContainer/VBoxContainer/HBoxContainer/InteractionPanel")
 interaction_label = NodePath("MarginContainer/VBoxContainer/HBoxContainer/InteractionPanel/MarginContainer/Label")
+reload_button = NodePath("MarginContainer/VBoxContainer/HBoxContainer/ReloadButton")
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=768140996]
 layout_mode = 1
@@ -225,40 +273,14 @@ layout_mode = 2
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 2.0
 
-[node name="ControlsPanel2" type="PanelContainer" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=175963939]
-visible = false
-custom_minimum_size = Vector2(108, 96)
+[node name="ReloadButton" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=961972683]
 layout_mode = 2
 size_flags_vertical = 8
-theme_override_styles/panel = SubResource("StyleBoxFlat_k7elv")
-
-[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/HBoxContainer/ControlsPanel2" unique_id=2073518548]
-layout_mode = 2
-alignment = 1
-
-[node name="StaffLabel" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer/ControlsPanel2/VBoxContainer" unique_id=1830920044]
-layout_mode = 2
-size_flags_horizontal = 4
-text = "Cast: SHIFT
-Spell: LMB/ / J"
-label_settings = SubResource("LabelSettings_ru5ln")
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="FlightLabel" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer/ControlsPanel2/VBoxContainer" unique_id=1005249632]
-visible = false
-layout_mode = 2
-size_flags_horizontal = 4
-text = "Levitate: F"
-label_settings = SubResource("LabelSettings_ru5ln")
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="BeamLabel" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer/ControlsPanel2/VBoxContainer" unique_id=933685120]
-visible = false
-layout_mode = 2
-size_flags_horizontal = 4
-text = "Beam: RMB / K"
-label_settings = SubResource("LabelSettings_ru5ln")
-horizontal_alignment = 1
-vertical_alignment = 1
+theme_override_constants/icon_max_width = 12
+theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = SubResource("StyleBoxFlat_k7elv")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_fftnl")
+theme_override_styles/hover = SubResource("StyleBoxFlat_bxde6")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_opxtl")
+theme_override_styles/focus = SubResource("StyleBoxFlat_crnce")
+icon = ExtResource("5_ru5ln")

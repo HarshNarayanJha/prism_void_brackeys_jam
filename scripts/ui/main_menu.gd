@@ -24,7 +24,7 @@ func _ready() -> void:
 
 	help_container.hide()
 
-	start_button.grab_focus()
+	# start_button.grab_focus()
 
 	AudioManager.play_music(title_music)
 

@@ -12,8 +12,156 @@ bg_color = Color(0, 0, 0, 1)
 [sub_resource type="LabelSettings" id="LabelSettings_87aya"]
 font = ExtResource("1_sl1te")
 font_size = 64
+font_color = Color(0.1494897, 0.99999994, 0.9620331, 1)
 outline_size = 4
-outline_color = Color(0.52064574, 0.52064574, 0.52064574, 1)
+outline_color = Color(0, 0.45332307, 0.9025734, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_uhagc"]
+font = ExtResource("1_sl1te")
+font_size = 18
+font_color = Color(0.9466667, 0.84000003, 1, 1)
+outline_size = 2
+outline_color = Color(0, 0.5552432, 0.9007902, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_x2yvf"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0, 0.58, 0.58, 0.7647059)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+corner_detail = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_uhagc"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0, 0.58, 0.58, 1)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_right = 18
+corner_radius_bottom_left = 18
+corner_detail = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btxxm"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.45759997, 0.71103996, 0.88, 0.8)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+corner_detail = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_otr3d"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0, 0.5803922, 0.5803922, 1)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_right = 18
+corner_radius_bottom_left = 18
+corner_detail = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wb0q5"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(1, 1, 1, 0.8235294)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+corner_detail = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8g5eo"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_right = 18
+corner_radius_bottom_left = 18
+corner_detail = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_q85j6"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(1, 1, 1, 0.89411765)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+corner_detail = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7suek"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_right = 18
+corner_radius_bottom_left = 18
+corner_detail = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8ekit"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(1, 1, 1, 0.12941177)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_n4uci"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_877pj"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(1, 1, 1, 0.33333334)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ayp64"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_m1kxf"]
 bg_color = Color(0.18641979, 0.18641984, 0.1864197, 1)
@@ -25,6 +173,12 @@ outline_size = 2
 outline_color = Color(0, 0, 0, 1)
 shadow_size = 2
 shadow_color = Color(0, 0, 0, 0.40392157)
+
+[sub_resource type="LabelSettings" id="LabelSettings_btxxm"]
+font = ExtResource("1_sl1te")
+font_size = 14
+outline_size = 2
+outline_color = Color(0.23712957, 0.2371296, 0.2371296, 1)
 
 [node name="MainMenu" type="Control" unique_id=1030327870 node_paths=PackedStringArray("start_button", "help_button", "credits_button", "quit_button", "help_container", "help_container_close")]
 layout_mode = 3
@@ -88,10 +242,20 @@ theme_override_constants/separation = 16
 [node name="Spacer" type="Control" parent="Panel/MarginContainer/HBoxContainer/VBoxContainer" unique_id=1800968492]
 layout_mode = 2
 
-[node name="Title" type="Label" parent="Panel/MarginContainer/HBoxContainer/VBoxContainer" unique_id=215942653]
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel/MarginContainer/HBoxContainer/VBoxContainer" unique_id=525257693]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="Title" type="Label" parent="Panel/MarginContainer/HBoxContainer/VBoxContainer/VBoxContainer" unique_id=215942653]
 layout_mode = 2
 text = "Prism Void"
 label_settings = SubResource("LabelSettings_87aya")
+horizontal_alignment = 1
+
+[node name="Subtitle" type="Label" parent="Panel/MarginContainer/HBoxContainer/VBoxContainer/VBoxContainer" unique_id=2145069040]
+layout_mode = 2
+text = "A journey through the strange"
+label_settings = SubResource("LabelSettings_uhagc")
 horizontal_alignment = 1
 
 [node name="Spacer2" type="Control" parent="Panel/MarginContainer/HBoxContainer/VBoxContainer" unique_id=1737103922]
@@ -104,30 +268,57 @@ size_flags_horizontal = 4
 size_flags_vertical = 4
 theme_override_fonts/font = ExtResource("1_sl1te")
 theme_override_font_sizes/font_size = 28
+theme_override_styles/normal = SubResource("StyleBoxFlat_x2yvf")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_uhagc")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btxxm")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_otr3d")
 text = "Play"
 
 [node name="Help" type="Button" parent="Panel/MarginContainer/HBoxContainer/VBoxContainer" unique_id=1319460030]
 custom_minimum_size = Vector2(200, 0)
 layout_mode = 2
 size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0.057690874, 0.057691, 0.0576912, 1)
+theme_override_colors/font_hover_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0.33419043, 0.3341904, 0.33419043, 1)
 theme_override_fonts/font = ExtResource("1_sl1te")
 theme_override_font_sizes/font_size = 28
+theme_override_styles/normal = SubResource("StyleBoxFlat_wb0q5")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_8g5eo")
+theme_override_styles/hover = SubResource("StyleBoxFlat_q85j6")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_7suek")
 text = "Help"
 
 [node name="Credits" type="Button" parent="Panel/MarginContainer/HBoxContainer/VBoxContainer" unique_id=2113731073]
 custom_minimum_size = Vector2(200, 0)
 layout_mode = 2
 size_flags_horizontal = 4
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_pressed_color = Color(0, 0, 0, 1)
 theme_override_fonts/font = ExtResource("1_sl1te")
 theme_override_font_sizes/font_size = 28
+theme_override_styles/normal = SubResource("StyleBoxFlat_8ekit")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_n4uci")
+theme_override_styles/hover = SubResource("StyleBoxFlat_877pj")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_ayp64")
 text = "Credits"
 
 [node name="Exit" type="Button" parent="Panel/MarginContainer/HBoxContainer/VBoxContainer" unique_id=706674725]
 custom_minimum_size = Vector2(200, 0)
 layout_mode = 2
 size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.875, 0.875, 0.875, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_pressed_color = Color(0, 0, 0, 1)
 theme_override_fonts/font = ExtResource("1_sl1te")
 theme_override_font_sizes/font_size = 28
+theme_override_styles/normal = SubResource("StyleBoxFlat_8ekit")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_n4uci")
+theme_override_styles/hover = SubResource("StyleBoxFlat_877pj")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_ayp64")
 text = "Exit"
 
 [node name="HelpContainer" type="PanelContainer" parent="Panel" unique_id=755067637]
@@ -172,7 +363,7 @@ size_flags_vertical = 3
 bbcode_enabled = true
 text = "You suddenly find yourself in a strange world full of chaos. Follow your adventure finding about you hidden mana powers and saving this strange world from the demons looming over this land.
 
-Use [color=cyan]WASD[/color] or [color=cyan]Arrow[/color] keys to move. When time comes and you wield a staff, hold [color=cyan]Shift[/color] to cast. Press [color=cyan]Left Mouse[/color] button or the [color=cyan]J[/color] key to shoot mana spells. Hold [color=cyan]K[/color] key to cast magical beams to amplify damage. When you obtain it, press [color=cyan]F[/color] while in air to use your levitate spell. Press G to fall back down. When levitating, use I and J keys to ascend and descend.
+Use [color=cyan]WASD[/color] or [color=cyan]Arrow[/color] keys to move. When time comes and you wield a staff, hold [color=cyan]Space[/color] to cast. Press [color=cyan]Left Mouse[/color] button or the [color=cyan]J[/color] key to shoot mana spells. Hold [color=cyan]K[/color] key to cast magical beams to amplify damage. When you obtain it, press [color=cyan]F[/color] while in air to use your levitate spell. Press G to fall back down. When levitating, use I and J keys to ascend and descend.
 
 Use your powers wisely and save the land!"
 fit_content = true
@@ -182,3 +373,18 @@ vertical_alignment = 1
 [node name="Close" type="Button" parent="Panel/HelpContainer/VBoxContainer" unique_id=2056593318]
 layout_mode = 2
 text = "Close"
+
+[node name="Bottom" type="Label" parent="Panel" unique_id=527800002]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 6.0
+offset_top = -16.0
+offset_right = 270.0
+offset_bottom = -6.0
+grow_vertical = 0
+size_flags_horizontal = 0
+size_flags_vertical = 8
+text = "© 2026 Harsh Narayan Jha. For the Brackeys Game Jam 2026.1"
+label_settings = SubResource("LabelSettings_btxxm")

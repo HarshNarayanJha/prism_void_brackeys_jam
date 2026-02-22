@@ -19,6 +19,7 @@ glow_normalized = true
 glow_intensity = 1.2
 glow_bloom = 0.05
 glow_blend_mode = 2
+fog_enabled = true
 fog_mode = 1
 fog_light_energy = 1.5
 fog_sun_scatter = 0.2

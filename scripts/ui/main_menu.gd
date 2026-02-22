@@ -7,8 +7,8 @@ extends Control
 
 @export var help_container: Control
 @export var help_container_close: Button
-@export var credits_container: Control
-@export var credits_container_close: Button
+
+@export_file_path("*.tscn") var credits_scene: String
 
 @export var start_game_data: TransitionData
 
@@ -19,10 +19,10 @@ func _ready() -> void:
 	quit_button.pressed.connect(_on_quit_pressed)
 
 	help_container_close.pressed.connect(func(): help_container.hide())
-	credits_container_close.pressed.connect(func(): credits_container.hide())
+	# credits_container_close.pressed.connect(func(): credits_container.hide())
 
 	help_container.hide()
-	credits_container.hide()
+	# credits_container.hide()
 
 	start_button.grab_focus()
 
@@ -37,7 +37,7 @@ func _on_help_pressed() -> void:
 	help_container.show()
 
 func _on_credits_pressed() -> void:
-	credits_container.show()
+	SceneManager.change_scene(credits_scene)
 
 func _on_quit_pressed() -> void:
 	get_tree().quit()

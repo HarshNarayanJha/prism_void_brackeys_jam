@@ -493,7 +493,7 @@ _data = {
 [sub_resource type="BoxShape3D" id="BoxShape3D_kmyvj"]
 size = Vector3(1.9, 3.2, 1)
 
-[node name="Player" type="CharacterBody3D" unique_id=74210434 node_paths=PackedStringArray("sprite", "animation_player", "input", "state_machine", "mana_controller", "staff_socket", "staff", "interaction_socket", "interaction_controller", "hurtbox", "cam_target")]
+[node name="Player" type="CharacterBody3D" unique_id=74210434 node_paths=PackedStringArray("sprite", "animation_player", "input", "state_machine", "mana_controller", "staff_socket", "staff", "health_component", "interaction_socket", "interaction_controller", "hurtbox", "cam_target")]
 collision_layer = 4
 collision_mask = 778
 script = ExtResource("1_dyp2m")
@@ -505,6 +505,7 @@ mana_controller = NodePath("ManaController")
 player_data = ExtResource("2_7vyk4")
 staff_socket = NodePath("Sprite3D/StaffSocket")
 staff = NodePath("Sprite3D/StaffSocket/Staff")
+health_component = NodePath("HealthComponent")
 interaction_socket = NodePath("InteractionSocket")
 interaction_controller = NodePath("InteractionSocket/InteractionController")
 hurtbox = NodePath("Hurtbox")

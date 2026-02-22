@@ -14,6 +14,8 @@ extends CharacterBody3D
 @export var staff_socket: Node3D
 @export var staff: Staff
 
+@export var health_component: HealthComponent
+
 @export var interaction_socket: Node3D
 @export var interaction_controller: InteractionController
 
@@ -46,6 +48,8 @@ func _ready() -> void:
 	state_machine.init(self)
 	hurtbox.set_active(true)
 
+	health_component.health_data.died.connect(_on_died)
+
 func _process(_delta: float) -> void:
 	input.update()
 
@@ -69,3 +73,9 @@ func update_tilt(dir: Vector2) -> void:
 		# face RIGHT when just moving up or down
 		direction = Vector2.RIGHT
 		sprite.set_rotation_degrees(Vector3(0, -tilt_angle - extra_tilt_angle if dir.y > 0 else tilt_angle + extra_tilt_angle, 0))
+
+func _on_died() -> void:
+	SceneManager.reload_scene()
+
+func _exit_tree() -> void:
+	health_component.health_data.died.disconnect(_on_died)

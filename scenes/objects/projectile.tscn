@@ -57,7 +57,7 @@ material = SubResource("StandardMaterial3D_hxao0")
 size = Vector2(0.2, 0.2)
 
 [sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_p4va4"]
-random_pitch = 1.3348398
+random_pitch = 1.1553527
 random_volume_offset_db = 2.0
 streams_count = 1
 stream_0/stream = ExtResource("5_ceqx5")
@@ -93,6 +93,8 @@ shadow_enabled = true
 
 [node name="AudioStreamPlayer3DProj" type="AudioStreamPlayer3D" parent="." unique_id=1654044174]
 stream = SubResource("AudioStreamRandomizer_p4va4")
+attenuation_model = 3
+max_distance = 50.0
 bus = &"SFX"
 
 [editable path="Hitbox"]

@@ -1,0 +1,107 @@
+[gd_scene format=3 uid="uid://brynt0tbs57lo"]
+
+[ext_resource type="FontFile" uid="uid://dbp8phvf350ch" path="res://fonts/monogram.ttf" id="1_jkvjv"]
+[ext_resource type="Script" uid="uid://b8dqn5opkshn3" path="res://scripts/ui/credits.gd" id="1_pqmjv"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_y0bee"]
+bg_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_e5ls7"]
+font = ExtResource("1_jkvjv")
+font_size = 48
+outline_size = 2
+outline_color = Color(0, 0, 0, 1)
+shadow_size = 2
+shadow_color = Color(0, 0, 0, 0.40392157)
+
+[node name="Credits" type="Control" unique_id=1528658879 node_paths=PackedStringArray("back_button")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_pqmjv")
+back_button = NodePath("Panel/MarginContainer/VBoxContainer/Close")
+main_menu_scene = "res://scenes/ui/main_menu.tscn"
+
+[node name="Panel" type="Panel" parent="." unique_id=552005309]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_y0bee")
+
+[node name="MarginContainer" type="MarginContainer" parent="Panel" unique_id=188005383]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 32
+theme_override_constants/margin_bottom = 16
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel/MarginContainer" unique_id=1059296043]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="ScrollContainer" type="ScrollContainer" parent="Panel/MarginContainer/VBoxContainer" unique_id=70696280]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel/MarginContainer/VBoxContainer/ScrollContainer" unique_id=1740812792]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Label" type="Label" parent="Panel/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer" unique_id=1629532138]
+layout_mode = 2
+size_flags_vertical = 1
+text = "Credits"
+label_settings = SubResource("LabelSettings_e5ls7")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label2" type="RichTextLabel" parent="Panel/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer" unique_id=748675714]
+layout_mode = 2
+size_flags_vertical = 3
+bbcode_enabled = true
+text = "Developer, Designer and Director
+Harsh Narayan Jha
+
+Art
+
+Red hood pixel character by Legnops
+Lowpoly stylized fantasy enviroment pack by WizP
+Slime Enemy by elesrech
+Witches pack by 9E0
+Knight Hero by Gabry Pixel
+Random NPCs by markvelyx
+Magic Staff's by kinkoo7
+Magic Summons by SrZolda
+
+Music
+
+elderwood by nativica
+magical spell cast by daviddumaisaudio on pixabay
+various sfx by kenney.nl
+
+Misc
+
+Monogram font by datagoblin
+Phantom Camera
+Yūgen's Terrain Authoring Toolkit
+
+Godot Engine, YouTube game devs"
+fit_content = true
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Close" type="Button" parent="Panel/MarginContainer/VBoxContainer" unique_id=1773436088]
+layout_mode = 2
+text = "Close"

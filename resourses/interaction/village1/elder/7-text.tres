@@ -4,5 +4,5 @@
 
 [resource]
 script = ExtResource("1_1ndhb")
-text_dialog = "Go and defeat the demon"
+text_dialog = "Hold SHIFT to cast and LMB / J to shoot "
 metadata/_custom_type_script = "uid://c2bltmwyb40ol"

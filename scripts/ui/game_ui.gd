@@ -13,6 +13,11 @@ extends Control
 @export var dialogue_box: Control
 @export var dialogue_label: Label
 
+# @export_category("Controls")
+# @export var controls_staff_label: Label
+# @export var controls_flight_label: Label
+# @export var controls_beam_label: Label
+
 @export var interaction_panel: Control
 
 func _ready() -> void:
@@ -36,6 +41,11 @@ func _ready() -> void:
 	GameState.unlocked_a_thing.connect(func(thing: InteractionData.Unlockable):
 		if thing == InteractionData.Unlockable.STAFF:
 			mana_container.show()
+		# 	controls_staff_label.show()
+		# elif thing == InteractionData.Unlockable.FLIGHT:
+		# 	controls_flight_label.show()
+		# elif thing == InteractionData.Unlockable.BEAM:
+		# 	controls_beam_label.show()
 	)
 
 func _on_mana_changed(current: float, max_mana: float) -> void:

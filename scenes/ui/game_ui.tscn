@@ -72,6 +72,15 @@ outline_color = Color(0, 0, 0, 1)
 shadow_size = 4
 shadow_color = Color(0, 0, 0, 0.6313726)
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_k7elv"]
+bg_color = Color(1, 1, 1, 0.50980395)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_right = 18
+corner_radius_bottom_left = 18
+shadow_color = Color(0, 0, 0, 0.6431373)
+shadow_size = 4
+
 [node name="GameUI" type="Control" unique_id=140005011 node_paths=PackedStringArray("mana_progress", "mana_container", "health_progress", "dialogue_box", "dialogue_label", "interaction_panel")]
 layout_mode = 3
 anchors_preset = 15
@@ -143,6 +152,7 @@ layout_mode = 2
 
 [node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=1296782645]
 layout_mode = 2
+alignment = 2
 
 [node name="ManaHBox" type="HBoxContainer" parent="MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer" unique_id=841096100]
 layout_mode = 2
@@ -191,11 +201,12 @@ size_flags_horizontal = 3
 [node name="InteractionPanel" type="PanelContainer" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=1710024572]
 custom_minimum_size = Vector2(64, 18)
 layout_mode = 2
-size_flags_vertical = 4
+size_flags_vertical = 8
 theme_override_styles/panel = SubResource("StyleBoxFlat_yvtb5")
 
 [node name="Label" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer/InteractionPanel" unique_id=1424205327]
 layout_mode = 2
+size_flags_horizontal = 4
 text = "Press E"
 label_settings = SubResource("LabelSettings_ru5ln")
 horizontal_alignment = 1
@@ -205,3 +216,41 @@ vertical_alignment = 1
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 2.0
+
+[node name="ControlsPanel2" type="PanelContainer" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=175963939]
+visible = false
+custom_minimum_size = Vector2(108, 96)
+layout_mode = 2
+size_flags_vertical = 8
+theme_override_styles/panel = SubResource("StyleBoxFlat_k7elv")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/HBoxContainer/ControlsPanel2" unique_id=2073518548]
+layout_mode = 2
+alignment = 1
+
+[node name="StaffLabel" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer/ControlsPanel2/VBoxContainer" unique_id=1830920044]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Cast: SHIFT
+Spell: LMB/ / J"
+label_settings = SubResource("LabelSettings_ru5ln")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="FlightLabel" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer/ControlsPanel2/VBoxContainer" unique_id=1005249632]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Levitate: F"
+label_settings = SubResource("LabelSettings_ru5ln")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BeamLabel" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer/ControlsPanel2/VBoxContainer" unique_id=933685120]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Beam: RMB / K"
+label_settings = SubResource("LabelSettings_ru5ln")
+horizontal_alignment = 1
+vertical_alignment = 1

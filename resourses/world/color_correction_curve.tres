@@ -1,7 +1,8 @@
 [gd_resource type="GradientTexture1D" format=3 uid="uid://brk8amxvnjn6q"]
 
 [sub_resource type="Gradient" id="Gradient_8e1uq"]
-offsets = PackedFloat32Array(0.146291, 0.88053066)
+interpolation_mode = 2
+offsets = PackedFloat32Array(0.04197346, 1)
 
 [resource]
 gradient = SubResource("Gradient_8e1uq")

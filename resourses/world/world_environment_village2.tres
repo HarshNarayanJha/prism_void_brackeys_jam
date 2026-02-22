@@ -1,0 +1,31 @@
+[gd_resource type="Environment" format=3 uid="uid://c0l7ytl87263d"]
+
+[ext_resource type="Texture2D" uid="uid://brk8amxvnjn6q" path="res://resourses/world/color_correction_curve.tres" id="1_ky416"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_tgu15"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_2dtlv"]
+sky_material = SubResource("ProceduralSkyMaterial_tgu15")
+
+[resource]
+background_mode = 2
+sky = SubResource("Sky_2dtlv")
+ambient_light_source = 2
+ambient_light_color = Color(0.42651215, 0.3115662, 0.17051834, 1)
+ssao_enabled = true
+glow_enabled = true
+glow_normalized = true
+glow_intensity = 1.2
+glow_bloom = 0.05
+glow_blend_mode = 2
+fog_enabled = true
+fog_mode = 1
+fog_light_energy = 1.5
+fog_sun_scatter = 0.2
+fog_density = 0.5
+fog_height = 0.87
+fog_height_density = 0.2
+adjustment_enabled = true
+adjustment_color_correction = ExtResource("1_ky416")

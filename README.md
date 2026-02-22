@@ -2,7 +2,7 @@
 
 ![cover.png](./assets/art/textures/cover_full.png)
 
-This 2.5D Pixel Art adventure takes you on a strange adventure of saving a world, that is incomplete. Made in the Godot game engine.
+This 2.5D Pixel Art adventure takes you on a strange adventure of saving an incomplete world. Made in the Godot game engine in 7 days.
 
 [Submission](https://itch.io/jam/brackeys-15/rate/4310949) to the Brackeys Game Jam 2026.1
 
